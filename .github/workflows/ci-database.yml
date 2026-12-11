@@ -1,0 +1,78 @@
+name: Base de Datos CI (PostgreSQL 16)
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+    paths:
+      - "database/**"
+      - "docs/database/schema.sql"
+      - ".github/workflows/ci-database.yml"
+  pull_request:
+    branches:
+      - main
+      - develop
+    paths:
+      - "database/**"
+      - "docs/database/schema.sql"
+      - ".github/workflows/ci-database.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify-migrations-and-seeds:
+    name: Ejecutar Migraciones, Semillas e Integridad PostgreSQL 16
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: odontologia_erp
+          POSTGRES_USER: clinica_admin
+          POSTGRES_PASSWORD: ci_test_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U clinica_admin -d odontologia_erp"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Instalar cliente postgresql
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+
+      - name: Ejecutar migraciones modulares
+        env:
+          PGPASSWORD: ci_test_password
+        run: |
+          for f in database/migrations/*.sql; do
+            echo "Aplicando $f"
+            psql -h localhost -U clinica_admin -d odontologia_erp -v ON_ERROR_STOP=1 -f "$f"
+          done
+
+      - name: Ejecutar semillas iniciales
+        env:
+          PGPASSWORD: ci_test_password
+        run: |
+          for f in database/seeds/*.sql; do
+            echo "Aplicando $f"
+            psql -h localhost -U clinica_admin -d odontologia_erp -v ON_ERROR_STOP=1 -f "$f"
+          done
+
+      - name: Verificar conteos y esquemas
+        env:
+          PGPASSWORD: ci_test_password
+        run: |
+          ROLES=$(psql -h localhost -U clinica_admin -d odontologia_erp -tAc "SELECT COUNT(*) FROM seguridad.roles;")
+          OPS=$(psql -h localhost -U clinica_admin -d odontologia_erp -tAc "SELECT COUNT(*) FROM agenda.operatorios;")
+          PROCS=$(psql -h localhost -U clinica_admin -d odontologia_erp -tAc "SELECT COUNT(*) FROM clinica.catalogo_procedimientos;")
+          echo "Roles=$ROLES Operatorios=$OPS Procedimientos=$PROCS"
+          test "$ROLES" -eq 5
+          test "$OPS" -eq 4
+          test "$PROCS" -eq 18

@@ -1,0 +1,44 @@
+/* Teoria del Color Clinica: Confianza Medica (Azul Marino), Bioseguridad (Turquesa Clinico) y Precision (Dorado Calido) */
+:root {
+  --color-fondo-primario: #f8fafc;
+  --color-fondo-secundario: #ffffff;
+  --color-fondo-acento: #f0fdfa;
+  --color-texto-primario: #0b1f3a;
+  --color-texto-secundario: #475569;
+  --color-borde: #e2e8f0;
+
+  --color-marca-primario: #0d9488;
+  --color-marca-primario-hover: #0f766e;
+  --color-marca-profundo: #0b1f3a;
+  --color-oro-precision: #d97706;
+  --color-menta-suave: #ccfbf1;
+
+  --color-estado-exito: #059669;
+  --color-estado-alerta: #d97706;
+  --color-estado-peligro: #dc2626;
+
+  --sombra-suave: 0 4px 20px rgba(11, 31, 58, 0.06);
+  --sombra-elevada: 0 16px 40px rgba(11, 31, 58, 0.12);
+  --radio-tarjeta: 16px;
+  --radio-boton: 10px;
+  --transicion-base: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Modo Oscuro Clinico de Alto Contraste */
+[data-tema="oscuro"] {
+  --color-fondo-primario: #06101e;
+  --color-fondo-secundario: #0d1b2e;
+  --color-fondo-acento: #0b2b30;
+  --color-texto-primario: #f1f5f9;
+  --color-texto-secundario: #94a3b8;
+  --color-borde: #1e293b;
+
+  --color-marca-primario: #14b8a6;
+  --color-marca-primario-hover: #2dd4bf;
+  --color-marca-profundo: #020813;
+  --color-oro-precision: #f59e0b;
+  --color-menta-suave: #134e4a;
+
+  --sombra-suave: 0 4px 24px rgba(0, 0, 0, 0.35);
+  --sombra-elevada: 0 18px 44px rgba(0, 0, 0, 0.55);
+}

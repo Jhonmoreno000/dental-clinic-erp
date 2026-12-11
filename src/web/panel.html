@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Clinico | Clinica Dental Integral</title>
+  <link rel="stylesheet" href="assets/estilos/estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <nav class="contenedor barra-navegacion" aria-label="Navegacion del panel">
+      <a href="index.html" class="marca-clinica">
+        <span class="marca-distintivo" aria-hidden="true">CD</span>
+        <span>Panel Clinico</span>
+      </a>
+      <div class="acciones-nav">
+        <span id="etiqueta-rol-activo" class="etiqueta-clinica" style="margin: 0;">Rol: Odontologo</span>
+        <button id="boton-tema" class="boton boton-secundario" type="button">Modo Oscuro</button>
+        <a href="login.html" id="boton-cerrar-sesion" class="boton boton-secundario">Salir</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="contenedor seccion">
+    <div class="rejilla-tarjetas">
+      <section class="tarjeta" aria-labelledby="titulo-alertas">
+        <span class="insignia-especialidad">Automatizaciones WhatsApp</span>
+        <h2 id="titulo-alertas">Alertas y Seguimiento de Citas</h2>
+        <p style="margin-bottom: 1rem;">Citas proximas sin confirmar (24h), solicitudes de posponer y cancelaciones automaticas.</p>
+        <button id="boton-cargar-alertas" class="boton boton-primario" type="button">Consultar Alertas en API</button>
+        <pre id="resultado-alertas" style="margin-top: 1rem; font-size: 0.82rem; white-space: pre-wrap; color: var(--color-texto-secundario);">Sin consultas recientes.</pre>
+      </section>
+
+      <section class="tarjeta" aria-labelledby="titulo-odontograma">
+        <span class="insignia-especialidad">Norma ISO 3950 (FDI)</span>
+        <h2 id="titulo-odontograma">Odontograma Interactivo</h2>
+        <p>Selecciona un organo dental para registrar hallazgo clinico en el encuentro activo.</p>
+        <div id="contenedor-odontograma" class="rejilla-odontograma" role="group" aria-label="Arcada superior permanente FDI"></div>
+        <p id="diente-seleccionado" style="margin-top: 1rem; font-weight: 600; color: var(--color-marca-primario);">
+          Diente seleccionado: Ninguno
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="dist/js/aplicacion.js"></script>
+</body>
+</html>

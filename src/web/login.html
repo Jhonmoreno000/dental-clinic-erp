@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio de Sesion | Clinica Dental Integral</title>
+  <link rel="stylesheet" href="assets/estilos/estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <nav class="contenedor barra-navegacion" aria-label="Navegacion de acceso">
+      <a href="index.html" class="marca-clinica">
+        <span class="marca-distintivo" aria-hidden="true">CD</span>
+        <span>Clinica Dental Integral</span>
+      </a>
+      <div class="acciones-nav">
+        <button id="boton-tema" class="boton boton-secundario" type="button">Modo Oscuro</button>
+        <a href="index.html" class="boton boton-secundario">Volver al Sitio</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="contenedor-login">
+    <section class="tarjeta-login revelar-scroll visible" aria-labelledby="titulo-login">
+      <span class="etiqueta-clinica">Acceso Clinico Seguro</span>
+      <h1 id="titulo-login" style="font-size: 1.65rem; margin-bottom: 0.4rem;">Portal Operativo</h1>
+      <p style="color: var(--color-texto-secundario); font-size: 0.92rem; margin-bottom: 1.5rem;">
+        Autenticacion basada en roles RBAC con auditoria de acceso a Historia Clinica.
+      </p>
+
+      <form id="formulario-login">
+        <div class="campo-formulario">
+          <label for="correo">Correo Institucional</label>
+          <input id="correo" name="correo" type="email" required placeholder="odontologo@clinicadental.local" autocomplete="username">
+        </div>
+        <div class="campo-formulario">
+          <label for="contrasena">Contrasena</label>
+          <input id="contrasena" name="contrasena" type="password" required placeholder="Ingresa tu contrasena" autocomplete="current-password">
+        </div>
+        <div class="campo-formulario">
+          <label for="rol">Perfil Operativo</label>
+          <select id="rol" name="rol">
+            <option value="ODONTOLOGO">Odontologo / Especialista</option>
+            <option value="RECEPCION">Recepcion y Agenda</option>
+            <option value="AUXILIAR">Auxiliar / Esterilizacion</option>
+            <option value="FACTURACION">Facturacion y Seguros</option>
+            <option value="ADMIN">Administrador de Clinica</option>
+          </select>
+        </div>
+        <button type="submit" class="boton boton-primario" style="width: 100%; margin-top: 0.5rem;">
+          Ingresar al Panel Clinico
+        </button>
+      </form>
+      <p id="mensaje-login" role="status" style="margin-top: 1rem; font-size: 0.88rem; color: var(--color-marca-primario);"></p>
+    </section>
+  </main>
+
+  <script type="module" src="dist/js/aplicacion.js"></script>
+</body>
+</html>

@@ -1,63 +1,63 @@
-# Security Architecture and Compliance Specification
+# Arquitectura de Seguridad y Cumplimiento Normativo
 
-Aligned with **ISO/IEC 27001** (Information Security Management), **OWASP ASVS Level 2** (Application Security Verification Standard), and healthcare data protection principles (HIPAA / GDPR).
+Alineado con **ISO/IEC 27001** (Gestión de Seguridad de la Información), **OWASP ASVS Nivel 2** (Application Security Verification Standard) y principios de protección de datos en salud (HIPAA / GDPR).
 
-## 1. Data Classification
+## 1. Clasificación de la Información
 
-| Classification | Examples | Storage and Transport Controls |
+| Clasificación | Ejemplos | Controles en Tránsito y Reposo |
 | :--- | :--- | :--- |
-| **Restricted (PHI / PII)** | Patient national ID, medical anamnesis, clinical notes, radiographs, prescriptions | TLS 1.3 in transit; AES-256-GCM envelope encryption at rest; masked in logs |
-| **Confidential (Financial)** | Invoices, payment transactions, insurance claims, practitioner fees | TLS 1.3; strict RBAC; immutable ledger entries |
-| **Internal (Operational)** | Procedure catalog, operatory schedules, sterilization logs | Authenticated access; role-scoped visibility |
+| **Restringida (PHI / PII)** | Documento nacional del paciente, anamnesis médica, notas clínicas, radiografías, fórmulas médicas | TLS 1.3 en tránsito; cifrado de envolvente AES-256-GCM en reposo; enmascarado en logs |
+| **Confidencial (Financiera)** | Facturas, transacciones de pago, reclamaciones a aseguradoras, honorarios | TLS 1.3; RBAC estricto; asientos contables inmutables |
+| **Interna (Operativa)** | Catálogo de procedimientos, agendas de operatorios, bitácoras de esterilización | Acceso autenticado; visibilidad acotada por rol |
 
-## 2. Authentication and Authorization
+## 2. Autenticación y Autorización
 
-### 2.1 Authentication
+### 2.1 Autenticación
 
-- Passwords hashed using **Argon2id** (minimum 64 MiB memory, 3 iterations, 1 parallelism).
-- Short-lived **JWT Access Tokens** (15 minutes) signed with RS256/EdDSA and **Refresh Tokens** stored hashed with rotation and reuse detection.
-- Mandatory **Multi-Factor Authentication (TOTP / WebAuthn)** for `Administrator` and `Dentist` roles.
-- Account lockout and exponential backoff after 5 consecutive failed attempts.
+- Contraseñas derivadas con **Argon2id** (mínimo 64 MiB de memoria, 3 iteraciones, paralelismo 1).
+- **Tokens de Acceso JWT** de corta duración (15 minutos) firmados con RS256/EdDSA y **Refresh Tokens** almacenados con hash, rotación obligatoria y detección de reutilización.
+- **Autenticación Multifactor (TOTP / WebAuthn)** obligatoria para los roles `Administrator` y `Dentist`.
+- Bloqueo temporal de cuenta y retroceso exponencial tras 5 intentos fallidos consecutivos.
 
-### 2.2 Role-Based Access Control (RBAC) Matrix
+### 2.2 Matriz de Control de Acceso Basado en Roles (RBAC)
 
-| Resource / Action | Admin | Dentist | Hygienist / Assistant | Receptionist | Billing |
+| Recurso / Acción | Admin | Odontólogo | Higienista / Auxiliar | Recepcionista | Facturación |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Patient Demographics (R/W) | R/W | R/W | R | R/W | R |
-| Medical History and Allergies | R | R/W | R | Denied | Denied |
-| Odontogram / Clinical Notes | R | R/W | R (Draft) | Denied | Denied |
-| Sign Clinical Encounter | Denied | Execute | Denied | Denied | Denied |
-| Sterilization Logs | R/W | R | R/W | Denied | Denied |
-| Appointments (Schedule/Cancel) | R/W | R | R | R/W | R |
-| Invoices and Payments | R/W | R | Denied | R/W | R/W |
-| Security Audit Logs | R | Denied | Denied | Denied | Denied |
+| Demografía del Paciente (L/E) | L/E | L/E | L | L/E | L |
+| Anamnesis Médica y Alergias | L | L/E | L | Denegado | Denegado |
+| Odontograma / Notas Clínicas | L | L/E | L (Borrador) | Denegado | Denegado |
+| Firmar Encuentro Clínico | Denegado | Ejecutar | Denegado | Denegado | Denegado |
+| Bitácoras de Esterilización | L/E | L | L/E | Denegado | Denegado |
+| Citas (Programar / Cancelar) | L/E | L | L | L/E | L |
+| Facturas y Pagos | L/E | L | Denegado | L/E | L/E |
+| Registros de Auditoría | L | Denegado | Denegado | Denegado | Denegado |
 
-## 3. Immutable Audit Trail
+## 3. Pista de Auditoría Inmutable
 
-All access to Protected Health Information (PHI) and all state mutations emit an append-only record in `security.audit_logs`:
+Todo acceso a Información Protegida de Salud (PHI) y toda mutación de estado emiten un registro de solo inserción en `security.audit_logs`:
 
 - `event_id` (UUIDv7)
 - `occurred_at_utc` (TIMESTAMPTZ)
 - `actor_user_id`, `actor_role`, `source_ip`, `user_agent`
 - `action` (`READ`, `CREATE`, `UPDATE`, `SIGN`, `EXPORT`, `LOGIN_FAILED`)
 - `resource_type`, `resource_id`
-- `previous_hash` and `entry_hash` (SHA-256 hash chain for tamper detection)
+- `previous_hash` y `entry_hash` (cadena de hashes SHA-256 para detección de manipulación)
 
-Database roles for the application runtime are granted `INSERT` and `SELECT` only on `security.audit_logs` (`UPDATE` and `DELETE` are revoked).
+El rol de base de datos de la aplicación únicamente posee privilegios `INSERT` y `SELECT` sobre `security.audit_logs` (`UPDATE` y `DELETE` están revocados).
 
-## 4. STRIDE Threat Model Summary
+## 4. Resumen del Modelo de Amenazas STRIDE
 
-| Threat Category | Vector | Mitigation |
+| Categoría | Vector de Amenaza | Mitigación |
 | :--- | :--- | :--- |
-| **Spoofing** | Stolen session or weak credentials | Argon2id, MFA, short-lived JWT, refresh token rotation |
-| **Tampering** | Altering past clinical notes or invoices | Signed encounters are immutable; addendums only; SHA-256 hash-chained audit logs |
-| **Repudiation** | Practitioner denying a clinical action | Digital sign-off with timestamp, user ID, and immutable audit trail |
-| **Information Disclosure** | SQL injection, IDOR, unencrypted backups | Parameterized queries (EF Core/Dapper), ownership/role checks on every endpoint, encrypted DB backups |
-| **Denial of Service** | Scheduling/API flooding | Rate limiting per IP/user, pagination caps, query timeouts |
-| **Elevation of Privilege** | Receptionist accessing EHR clinical notes | Default-deny authorization policies enforced at Application layer handlers |
+| **Suplantación (Spoofing)** | Sesión robada o credenciales débiles | Argon2id, MFA, JWT de vida corta y rotación de refresh tokens |
+| **Manipulación (Tampering)** | Alteración de notas clínicas o facturas previas | Encuentros firmados inmutables; solo addendums; auditoría encadenada por SHA-256 |
+| **Repudio (Repudiation)** | Profesional que niega una acción clínica | Firma digital con marca de tiempo, identificador de usuario y auditoría inmutable |
+| **Divulgación (Info Disclosure)** | Inyección SQL, IDOR, respaldos sin cifrar | Consultas parametrizadas (EF Core/Dapper), validación de permisos por recurso y respaldos cifrados |
+| **Denegación de Servicio (DoS)** | Saturación de agenda o endpoints API | Limitación de tasa por IP/usuario, paginación acotada y timeouts de consulta |
+| **Elevación de Privilegios** | Recepción accediendo a notas clínicas HCE | Políticas de autorización por denegación por defecto en la capa de Aplicación |
 
-## 5. Secure SDLC Controls
+## 5. Controles de Desarrollo Seguro (Secure SDLC)
 
-- No secrets, connection strings, or certificates committed to Git (`.gitignore` + CI scanning).
-- Static code analysis (`/warnaserror`, Roslyn security analyzers) enforced in GitHub Actions.
-- Content Security Policy (CSP), `HttpOnly`, `Secure`, `SameSite=Strict` cookies, and strict CORS origins.
+- Prohibido versionar secretos, cadenas de conexión o certificados (`.gitignore` + análisis en CI).
+- Análisis estático (`/warnaserror`, analizadores de seguridad Roslyn) obligatorio en GitHub Actions.
+- Cabeceras estrictas: Content Security Policy (CSP), cookies `HttpOnly`, `Secure`, `SameSite=Strict` y CORS restringido.

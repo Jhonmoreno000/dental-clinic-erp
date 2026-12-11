@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terminos de Uso y Politica de Seguridad | Clinica Dental Integral</title>
+  <link rel="stylesheet" href="assets/estilos/estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <nav class="contenedor barra-navegacion" aria-label="Navegacion de terminos">
+      <a href="index.html" class="marca-clinica">
+        <span class="marca-distintivo" aria-hidden="true">CD</span>
+        <span>Clinica Dental Integral</span>
+      </a>
+      <div class="acciones-nav">
+        <button id="boton-tema" class="boton boton-secundario" type="button">Modo Oscuro</button>
+        <a href="index.html" class="boton boton-primario">Volver al Inicio</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="contenedor seccion">
+    <article class="tarjeta" style="max-width: 880px; margin-inline: auto;">
+      <span class="etiqueta-clinica">Seguridad de la Informacion y Uso</span>
+      <h1 style="font-size: 1.9rem; margin-bottom: 1rem;">Terminos de Uso y Politica de Seguridad Clinica</h1>
+
+      <h2>1. Consentimiento Informado Obligatorio</h2>
+      <p style="margin-bottom: 1rem;">
+        Todo procedimiento odontologico invasivo requiere la firma previa del consentimiento informado por parte del paciente o acudiente legal. El sistema bloquea tecnicamente el cierre clinico sin este requisito.
+      </p>
+
+      <h2>2. Confirmacion y Cancelacion Automatizada por WhatsApp</h2>
+      <p style="margin-bottom: 1rem;">
+        Al aceptar el envio de recordatorios, el paciente recibe notificaciones 24 horas y 2 horas antes de la cita. Responder RECHAZAR libera automaticamente el sillón y el horario asignado.
+      </p>
+
+      <h2>3. Politica de Seguridad de la Informacion (ISO/IEC 27001 y OWASP ASVS)</h2>
+      <p>
+        El acceso al portal clinico esta restringido por Control de Acceso Basado en Roles (RBAC), cabeceras HTTP de endurecimiento (CSP, X-Frame-Options, nosniff) y registro inmutable de operaciones criticas.
+      </p>
+    </article>
+  </main>
+
+  <footer class="pie-pagina">
+    <div class="contenedor" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+      <span>Clinica Dental Integral -- Terminos y Seguridad</span>
+      <span><a href="privacidad.html">Politica de Privacidad y Cookies</a> | <a href="terminos.html">Terminos y Seguridad</a></span>
+    </div>
+  </footer>
+
+  <script type="module" src="dist/js/aplicacion.js"></script>
+</body>
+</html>

@@ -1,9 +1,25 @@
 export function renderizarGraficasFinancieras(ingresosMesActualMillones: number): void {
-  dibujarGraficaProyeccion(ingresosMesActualMillones);
-  dibujarGraficaEspecialidades();
+  animarProgreso((factor) => {
+    dibujarGraficaProyeccion(ingresosMesActualMillones, factor);
+    dibujarGraficaEspecialidades(factor);
+  });
 }
 
-function dibujarGraficaProyeccion(ingresosMesActualMillones: number): void {
+function animarProgreso(alDibujar: (factor: number) => void): void {
+  const duracionMs = 700;
+  const inicio = performance.now();
+
+  const paso = (ahora: number): void => {
+    const t = Math.min(1, (ahora - inicio) / duracionMs);
+    const easeOut = 1 - Math.pow(1 - t, 3);
+    alDibujar(easeOut);
+    if (t < 1) window.requestAnimationFrame(paso);
+  };
+
+  window.requestAnimationFrame(paso);
+}
+
+function dibujarGraficaProyeccion(ingresosMesActualMillones: number, factor: number): void {
   const canvas = document.getElementById("grafica-proyeccion") as HTMLCanvasElement | null;
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
@@ -38,10 +54,13 @@ function dibujarGraficaProyeccion(ingresosMesActualMillones: number): void {
 
   meses.forEach((mes, i) => {
     const xCentro = margenIzq + pasoX * i + pasoX / 2;
-    const altoReal = (reales[i] / maxValor) * altoUtil;
+    const altoReal = ((reales[i] * factor) / maxValor) * altoUtil;
     const yReal = 20 + altoUtil - altoReal;
 
-    ctx.fillStyle = "#0d9488";
+    const grad = ctx.createLinearGradient(0, yReal, 0, 20 + altoUtil);
+    grad.addColorStop(0, "#14b8a6");
+    grad.addColorStop(1, "#0f766e");
+    ctx.fillStyle = grad;
     ctx.fillRect(xCentro - 16, yReal, 32, altoReal);
 
     ctx.fillStyle = "#64748b";
@@ -53,14 +72,14 @@ function dibujarGraficaProyeccion(ingresosMesActualMillones: number): void {
   ctx.lineWidth = 3;
   proyeccion.forEach((valor, i) => {
     const x = margenIzq + pasoX * i + pasoX / 2;
-    const y = 20 + altoUtil - (valor / maxValor) * altoUtil;
+    const y = 20 + altoUtil - ((valor * factor) / maxValor) * altoUtil;
     if (i === 0) ctx.moveTo(x, y);
     else ctx.lineTo(x, y);
   });
   ctx.stroke();
 }
 
-function dibujarGraficaEspecialidades(): void {
+function dibujarGraficaEspecialidades(factor: number): void {
   const canvas = document.getElementById("grafica-especialidades") as HTMLCanvasElement | null;
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
@@ -86,6 +105,6 @@ function dibujarGraficaEspecialidades(): void {
     ctx.fillRect(8, y + 8, canvas.width - 24, 14);
 
     ctx.fillStyle = item.color;
-    ctx.fillRect(8, y + 8, ((canvas.width - 24) * item.porcentaje) / 40, 14);
+    ctx.fillRect(8, y + 8, ((canvas.width - 24) * item.porcentaje * factor) / 40, 14);
   });
 }

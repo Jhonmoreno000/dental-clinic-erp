@@ -1,5 +1,6 @@
 import { inicializarAnimacionesScroll, inicializarComparadorMicrodiseno } from "./animaciones.js";
 import { obtenerAlertasSeguimiento } from "./clienteApi.js";
+import { inicializarBannerCookies } from "./cookies.js";
 import { inicializarOdontograma } from "./odontograma.js";
 import { inicializarTema } from "./tema.js";
 
@@ -54,6 +55,7 @@ function inicializarPanelClinico(): void {
 
 document.addEventListener("DOMContentLoaded", () => {
   inicializarTema();
+  inicializarBannerCookies();
   inicializarAnimacionesScroll();
   inicializarComparadorMicrodiseno();
   inicializarOdontograma();

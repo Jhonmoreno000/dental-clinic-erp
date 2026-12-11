@@ -16,6 +16,7 @@ public sealed class ClinicaDbContext : DbContext, IUnidadDeTrabajo
     public DbSet<EncuentroClinico> EncuentrosClinicos => Set<EncuentroClinico>();
     public DbSet<Factura> Facturas => Set<Factura>();
     public DbSet<NotificacionCita> Notificaciones => Set<NotificacionCita>();
+    public DbSet<AlertaOperativa> AlertasOperativas => Set<AlertaOperativa>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -119,6 +120,22 @@ public sealed class ClinicaDbContext : DbContext, IUnidadDeTrabajo
             e.Property(n => n.EnviadaEn).HasColumnName("enviada_en");
             e.Property(n => n.Version).HasColumnName("version").IsConcurrencyToken();
             e.Ignore(n => n.EventosDominio);
+        });
+
+        modelBuilder.Entity<AlertaOperativa>(e =>
+        {
+            e.ToTable("alertas_operativas", "agenda");
+            e.HasKey(a => a.Id);
+            e.Property(a => a.Id).HasColumnName("id");
+            e.Property(a => a.TipoAlerta).HasColumnName("tipo_alerta").HasConversion<string>();
+            e.Property(a => a.Severidad).HasColumnName("severidad").HasConversion<string>();
+            e.Property(a => a.EntidadTipo).HasColumnName("entidad_tipo").HasMaxLength(48);
+            e.Property(a => a.EntidadId).HasColumnName("entidad_id");
+            e.Property(a => a.Titulo).HasColumnName("titulo").HasMaxLength(160);
+            e.Property(a => a.Descripcion).HasColumnName("descripcion").HasMaxLength(500);
+            e.Property(a => a.Resuelta).HasColumnName("resuelta");
+            e.Property(a => a.CreadaEn).HasColumnName("creada_en");
+            e.Property(a => a.ResueltaEn).HasColumnName("resuelta_en");
         });
     }
 

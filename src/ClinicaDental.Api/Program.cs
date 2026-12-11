@@ -1,23 +1,47 @@
+using ClinicaDental.Api.Middleware;
+using ClinicaDental.Aplicacion.Agenda;
+using ClinicaDental.Aplicacion.Clinica;
+using ClinicaDental.Aplicacion.Facturacion;
+using ClinicaDental.Aplicacion.Pacientes;
+using ClinicaDental.Aplicacion.Puertos;
+using ClinicaDental.Infraestructura.Persistencia;
+using ClinicaDental.Infraestructura.Seguridad;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+var cadenaConexion = builder.Configuration.GetConnectionString("ClinicaDb")
+    ?? "Host=localhost;Port=5432;Database=odontologia_erp;Username=clinica_admin;Password=cambiar_esta_clave_en_local";
+
+builder.Services.AddDbContext<ClinicaDbContext>(opts => opts.UseNpgsql(cadenaConexion));
+builder.Services.AddScoped<IUnidadDeTrabajo>(sp => sp.GetRequiredService<ClinicaDbContext>());
+
+builder.Services.AddScoped<IRepositorioPacientes, RepositorioPacientesPg>();
+builder.Services.AddScoped<IRepositorioCitas, RepositorioCitasPg>();
+builder.Services.AddScoped<IRepositorioEncuentros, RepositorioEncuentrosPg>();
+builder.Services.AddScoped<IRepositorioFacturas, RepositorioFacturasPg>();
+builder.Services.AddSingleton<IServicioCifrado, ServicioCifradoSha>();
+builder.Services.AddScoped<IServicioAuditoria, ServicioAuditoriaLog>();
+
+builder.Services.AddScoped<RegistrarPacienteManejador>();
+builder.Services.AddScoped<ProgramarCitaManejador>();
+builder.Services.AddScoped<FirmarEncuentroManejador>();
+builder.Services.AddScoped<RegistrarPagoManejador>();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+app.UseMiddleware<ManejadorExcepcionesMiddleware>();
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
 
 app.UseHttpsRedirection();
-
 app.UseAuthorization();
-
 app.MapControllers();
 
 app.Run();

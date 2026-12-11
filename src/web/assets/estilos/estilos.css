@@ -134,6 +134,16 @@ a {
   color: var(--color-marca-primario);
 }
 
+.menu-movil a.boton-primario {
+  color: #ffffff;
+  text-align: center;
+}
+
+.menu-movil a.boton-primario:hover {
+  background-color: var(--color-marca-primario-hover);
+  color: #ffffff;
+}
+
 .marca-clinica {
   display: flex;
   align-items: center;
@@ -181,16 +191,27 @@ a {
 }
 
 .boton-primario {
-  --angulo-boton: 120deg;
-  background: linear-gradient(var(--angulo-boton), #0d9488 0%, #0284c7 52%, #0f766e 100%);
+  background-color: var(--color-marca-primario);
   color: #ffffff;
-  box-shadow: 0 6px 18px rgba(13, 148, 136, 0.25);
+  box-shadow: 0 4px 14px rgba(13, 148, 136, 0.22);
 }
 
 .boton-primario:hover {
-  --angulo-boton: 300deg;
-  background: linear-gradient(var(--angulo-boton), #14b8a6 0%, #0d9488 45%, #d97706 100%);
-  box-shadow: 0 10px 26px rgba(13, 148, 136, 0.36);
+  background-color: var(--color-marca-primario-hover);
+  box-shadow: 0 8px 22px rgba(13, 148, 136, 0.32);
+}
+
+.boton-panel-acento {
+  --angulo-boton: 120deg;
+  background: linear-gradient(var(--angulo-boton), #0d9488 0%, #0284c7 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(13, 148, 136, 0.26);
+}
+
+.boton-panel-acento:hover {
+  --angulo-boton: 280deg;
+  background: linear-gradient(var(--angulo-boton), #14b8a6 0%, #0369a1 100%);
+  box-shadow: 0 10px 24px rgba(2, 132, 199, 0.32);
 }
 
 .boton-secundario {
@@ -683,6 +704,95 @@ a {
   padding: 2.5rem 1.5rem;
 }
 
+/* Dashboard con Menu Lateral y Vistas Independientes */
+.layout-dashboard {
+  width: min(1260px, 94%);
+  margin: 1.75rem auto 3rem;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.barra-lateral {
+  position: sticky;
+  top: 5.75rem;
+  background-color: var(--vidrio-fondo);
+  backdrop-filter: var(--vidrio-desenfoque);
+  -webkit-backdrop-filter: var(--vidrio-desenfoque);
+  border: 1px solid var(--vidrio-borde);
+  border-radius: var(--radio-tarjeta);
+  padding: 1.15rem;
+  box-shadow: var(--sombra-suave);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.barra-lateral-titulo {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-texto-secundario);
+  padding: 0.35rem 0.75rem 0.5rem;
+}
+
+.nav-lateral-btn {
+  width: 100%;
+  text-align: left;
+  padding: 0.72rem 0.95rem;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-texto-primario);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transicion-base);
+}
+
+.nav-lateral-btn:hover {
+  background-color: var(--color-menta-suave);
+  color: var(--color-marca-primario);
+}
+
+.nav-lateral-btn.activo {
+  background-color: var(--color-marca-primario);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(13, 148, 136, 0.25);
+}
+
+.contenido-dashboard {
+  min-width: 0;
+}
+
+.vista-panel {
+  display: none;
+  animation: aparecerSuave 0.32s ease;
+}
+
+.vista-panel.activa {
+  display: block;
+}
+
+@keyframes aparecerSuave {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.acciones-celda {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
 /* Dashboard Clinico Completo */
 .rejilla-kpis {
   display: grid;
@@ -827,8 +937,25 @@ dialog.modal-clinico::backdrop {
   .rejilla-microdiseno,
   .rejilla-ubicacion,
   .rejilla-login-dividida,
-  .rejilla-graficas {
+  .rejilla-graficas,
+  .layout-dashboard {
     grid-template-columns: 1fr;
+  }
+
+  .barra-lateral {
+    position: static;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 0.65rem;
+  }
+
+  .barra-lateral-titulo {
+    display: none;
+  }
+
+  .nav-lateral-btn {
+    width: auto;
+    white-space: nowrap;
   }
 
   .panel-visual-login {

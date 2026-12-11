@@ -11,9 +11,11 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: clip;
 }
 
 body {
+  overflow-x: clip;
   font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   background-color: var(--color-fondo-primario);
   background-image:
@@ -63,25 +65,27 @@ a {
 }
 
 .barra-navegacion {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 0.65rem 1.25rem;
+  gap: 0.75rem;
+  padding: 0.6rem 1.15rem;
 }
 
 .enlaces-nav {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.25rem;
   list-style: none;
 }
 
 .enlaces-nav a {
-  padding: 0.45rem 0.9rem;
+  padding: 0.45rem 0.75rem;
   border-radius: 999px;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 500;
+  white-space: nowrap;
   color: var(--color-texto-secundario);
   transition: color var(--transicion-base), background-color var(--transicion-base);
 }
@@ -804,7 +808,7 @@ dialog.modal-clinico::backdrop {
   margin-bottom: 1.15rem;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   .encabezado {
     border-radius: 22px;
   }
@@ -816,6 +820,7 @@ dialog.modal-clinico::backdrop {
 
   .boton-menu-movil {
     display: inline-flex;
+    flex-shrink: 0;
   }
 
   .rejilla-hero,
@@ -833,6 +838,41 @@ dialog.modal-clinico::backdrop {
 }
 
 @media (max-width: 560px) {
+  .encabezado {
+    width: 96%;
+    top: 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .barra-navegacion {
+    padding: 0.5rem 0.75rem;
+    gap: 0.45rem;
+  }
+
+  .marca-clinica {
+    font-size: 0.9rem;
+    gap: 0.45rem;
+  }
+
+  .icono-marca {
+    width: 30px;
+    height: 30px;
+  }
+
+  .acciones-nav {
+    gap: 0.4rem;
+  }
+
+  .acciones-nav .boton {
+    padding: 0.42rem 0.7rem;
+    font-size: 0.76rem;
+  }
+
+  .boton-menu-movil {
+    width: 36px;
+    height: 36px;
+  }
+
   .metricas-hero {
     grid-template-columns: 1fr;
   }
@@ -841,12 +881,8 @@ dialog.modal-clinico::backdrop {
     grid-template-columns: repeat(4, 1fr);
   }
 
-  .barra-navegacion {
-    padding: 0.6rem 0.9rem;
-  }
-
   .seccion-hero {
-    padding: 2.5rem 0 2.5rem;
+    padding: 2.25rem 0 2.25rem;
   }
 }
 

@@ -9,127 +9,160 @@
 </head>
 <body>
   <header class="encabezado">
-    <nav class="contenedor barra-navegacion" aria-label="Navegacion del panel">
+    <nav class="barra-navegacion" aria-label="Navegacion del panel">
       <a href="index.html" class="marca-clinica">
         <img src="assets/imagenes/icono-clinica.svg" class="icono-marca" alt="Logo AURA Dental Studio">
         <span>AURA Dental Studio</span>
       </a>
       <div class="acciones-nav">
-        <span id="etiqueta-rol-activo" class="etiqueta-clinica" style="margin: 0;">Perfil: Odontologo</span>
+        <span id="etiqueta-rol-activo" class="etiqueta-clinica ocultar-movil" style="margin: 0;">Perfil: Odontologo</span>
         <button id="boton-tema" class="boton boton-secundario" type="button">Modo Oscuro</button>
         <a href="login.html" id="boton-cerrar-sesion" class="boton boton-secundario">Cerrar Sesion</a>
       </div>
     </nav>
   </header>
 
-  <main class="contenedor seccion">
-    <section class="barra-acciones-panel" aria-label="Acciones rapidas del consultorio">
-      <button id="btn-abrir-modal-paciente" class="boton boton-primario" type="button">+ Nuevo Paciente</button>
-      <button id="btn-abrir-modal-cita" class="boton boton-primario" type="button">+ Agendar Cita con WhatsApp</button>
-      <button id="btn-abrir-modal-pago" class="boton boton-secundario" type="button">+ Registrar Pago</button>
-      <button id="boton-cargar-alertas" class="boton boton-secundario" type="button">Actualizar Recordatorios</button>
-    </section>
+  <div class="layout-dashboard">
+    <aside class="barra-lateral" aria-label="Menu del consultorio">
+      <span class="barra-lateral-titulo">Menu Principal</span>
+      <button type="button" class="nav-lateral-btn activo" data-vista="vista-resumen">Resumen General</button>
+      <button type="button" class="nav-lateral-btn" data-vista="vista-citas">Agenda y WhatsApp</button>
+      <button type="button" class="nav-lateral-btn" data-vista="vista-finanzas">Finanzas y Facturas</button>
+      <button type="button" class="nav-lateral-btn" data-vista="vista-odontograma">Mapa Dental</button>
+      <hr style="border: 0; border-top: 1px solid var(--color-borde); margin: 0.5rem 0;">
+      <button id="btn-abrir-modal-cita" class="boton boton-panel-acento" type="button" style="width: 100%;">+ Agendar Cita</button>
+      <button id="btn-abrir-modal-paciente" class="boton boton-secundario" type="button" style="width: 100%;">+ Nuevo Paciente</button>
+    </aside>
 
-    <section class="rejilla-kpis" aria-label="Indicadores clinicos y financieros">
-      <article class="tarjeta-kpi">
-        <span class="kpi-titulo">Ingresos Mes Actual</span>
-        <span id="kpi-ingresos" class="kpi-numero">$18.450.000</span>
-        <span class="metrica-etiqueta">+14% frente al mes anterior</span>
-      </article>
-      <article class="tarjeta-kpi kpi-con-anillo">
-        <div>
-          <span class="kpi-titulo">Proyeccion Odontologo</span>
-          <span id="kpi-proyeccion" class="kpi-numero">$24.000.000</span>
-          <span class="metrica-etiqueta">Meta mensual al 77%</span>
+    <main class="contenido-dashboard">
+      <!-- VISTA 1: RESUMEN GENERAL -->
+      <section id="vista-resumen" class="vista-panel activa" aria-label="Resumen general">
+        <div class="rejilla-kpis">
+          <article class="tarjeta-kpi">
+            <span class="kpi-titulo">Ingresos Cobrados</span>
+            <span id="kpi-ingresos" class="kpi-numero">$18.450.000</span>
+            <span class="metrica-etiqueta">Pagos recibidos este mes</span>
+          </article>
+          <article class="tarjeta-kpi kpi-con-anillo">
+            <div>
+              <span class="kpi-titulo">Proyeccion Citas</span>
+              <span id="kpi-proyeccion" class="kpi-numero">$24.000.000</span>
+              <span class="metrica-etiqueta">Valor acumulado en agenda</span>
+            </div>
+            <div id="anillo-meta" class="anillo-progreso" data-objetivo="77%" data-etiqueta="77%" aria-label="Progreso de meta"></div>
+          </article>
+          <article class="tarjeta-kpi kpi-con-anillo">
+            <div>
+              <span class="kpi-titulo">Confirmacion WhatsApp</span>
+              <span id="kpi-confirmacion" class="kpi-numero">92%</span>
+              <span class="metrica-etiqueta">Recordatorios 24h y 2h</span>
+            </div>
+            <div class="anillo-progreso" data-objetivo="92%" data-etiqueta="92%" aria-label="Confirmacion WhatsApp"></div>
+          </article>
         </div>
-        <div class="anillo-progreso" data-objetivo="77%" data-etiqueta="77%" aria-label="Meta al 77 por ciento"></div>
-      </article>
-      <article class="tarjeta-kpi kpi-con-anillo">
-        <div>
-          <span class="kpi-titulo">Confirmacion WhatsApp</span>
-          <span id="kpi-confirmacion" class="kpi-numero">92%</span>
-          <span class="metrica-etiqueta">Recordatorios 24h / 2h</span>
-        </div>
-        <div class="anillo-progreso" data-objetivo="92%" data-etiqueta="92%" aria-label="Confirmacion al 92 por ciento"></div>
-      </article>
-      <article class="tarjeta-kpi">
-        <span class="kpi-titulo">Alertas Operativas</span>
-        <span id="kpi-alertas" class="kpi-numero">2</span>
-        <span class="metrica-etiqueta">Solicitudes de reprogramacion</span>
-      </article>
-    </section>
 
-    <section class="rejilla-graficas" aria-label="Finanzas y proyeccion del odontologo">
-      <article class="tarjeta">
-        <span class="insignia-especialidad">Finanzas y Proyeccion</span>
-        <h2>Ingresos Reales vs Proyeccion del Odontologo</h2>
-        <p style="margin-bottom: 1rem;">Seguimiento semestral automatizado por procedimientos ejecutados y planes aprobados.</p>
-        <canvas id="grafica-proyeccion" class="lienzo-grafica" width="640" height="240"></canvas>
-      </article>
-
-      <article class="tarjeta">
-        <span class="insignia-especialidad">Rentabilidad Clinica</span>
-        <h2>Produccion por Especialidad</h2>
-        <p style="margin-bottom: 1rem;">Distribucion de ingresos segun catalogo de especialidades.</p>
-        <canvas id="grafica-especialidades" class="lienzo-grafica" width="420" height="240"></canvas>
-      </article>
-    </section>
-
-    <div class="rejilla-tarjetas" style="margin-bottom: 1.75rem;">
-      <section class="tarjeta" aria-labelledby="titulo-citas-wa">
-        <span class="insignia-especialidad">Automatizacion WhatsApp</span>
-        <h2 id="titulo-citas-wa">Seguimiento de Citas y Respuestas</h2>
-        <p style="margin-bottom: 1rem;">Gestion automatizada sin cuadernos: confirma, pospone o rechaza liberando sillon al instante.</p>
-        <div class="tabla-clinica-contenedor">
-          <table class="tabla-clinica">
-            <thead>
-              <tr>
-                <th>Paciente</th>
-                <th>Fecha / Hora</th>
-                <th>Estado</th>
-                <th>Accion WhatsApp</th>
-              </tr>
-            </thead>
-            <tbody id="tabla-citas-body"></tbody>
-          </table>
-        </div>
-        <pre id="resultado-alertas" style="margin-top: 1rem; font-size: 0.8rem; white-space: pre-wrap; color: var(--color-texto-secundario);"></pre>
+        <article class="tarjeta" style="margin-bottom: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;">
+            <div>
+              <span class="insignia-especialidad">Proyeccion Financiera</span>
+              <h2>Ingresos Reales vs Proyeccion de Consultas</h2>
+            </div>
+            <button id="boton-cargar-alertas" class="boton boton-secundario" type="button">Actualizar Recordatorios</button>
+          </div>
+          <p id="resultado-alertas" style="font-size: 0.88rem; color: var(--color-marca-primario); margin-bottom: 1rem;"></p>
+          <canvas id="grafica-proyeccion" class="lienzo-grafica" width="760" height="240"></canvas>
+        </article>
       </section>
 
-      <section class="tarjeta" aria-labelledby="titulo-finanzas">
-        <span class="insignia-especialidad">Cartera y Recaudo</span>
-        <h2 id="titulo-finanzas">Facturas Recientes</h2>
-        <p style="margin-bottom: 1rem;">Control automatico de saldos, pagos parciales y copagos.</p>
-        <div class="tabla-clinica-contenedor">
-          <table class="tabla-clinica">
-            <thead>
-              <tr>
-                <th>Factura</th>
-                <th>Paciente</th>
-                <th>Total</th>
-                <th>Estado</th>
-              </tr>
-            </thead>
-            <tbody id="tabla-facturas-body"></tbody>
-          </table>
-        </div>
+      <!-- VISTA 2: AGENDA Y WHATSAPP -->
+      <section id="vista-citas" class="vista-panel" aria-label="Agenda y recordatorios WhatsApp">
+        <article class="tarjeta">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;">
+            <div>
+              <span class="insignia-especialidad">Seguimiento Automatico</span>
+              <h2>Agenda de Citas y Valor por Consulta</h2>
+              <p>Cada cita programada proyecta su valor en tus metricas y envia recordatorio por WhatsApp.</p>
+            </div>
+            <button id="btn-abrir-modal-cita-2" class="boton boton-panel-acento" type="button">+ Nueva Cita</button>
+          </div>
+          <div class="tabla-clinica-contenedor">
+            <table class="tabla-clinica">
+              <thead>
+                <tr>
+                  <th>Paciente</th>
+                  <th>Procedimiento</th>
+                  <th>Valor Consulta</th>
+                  <th>Fecha / Hora</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-citas-body"></tbody>
+            </table>
+          </div>
+        </article>
       </section>
-    </div>
 
-    <section class="tarjeta" aria-labelledby="titulo-odontograma">
-      <span class="insignia-especialidad">Historia Dental Digital</span>
-      <h2 id="titulo-odontograma">Mapa Dental Interactivo (32 Dientes)</h2>
-      <p>Toca cualquier diente para anotar su estado o el tratamiento realizado, sin necesidad de cuadernos.</p>
-      <div id="contenedor-odontograma" class="rejilla-odontograma" role="group" aria-label="Mapa dental completo"></div>
-      <p id="diente-seleccionado" style="margin-top: 1rem; font-weight: 600; color: var(--color-marca-primario);">
-        Diente seleccionado: Ninguno
-      </p>
-    </section>
-  </main>
+      <!-- VISTA 3: FINANZAS Y FACTURAS PDF -->
+      <section id="vista-finanzas" class="vista-panel" aria-label="Finanzas y facturacion PDF">
+        <div class="rejilla-graficas">
+          <article class="tarjeta">
+            <span class="insignia-especialidad">Rentabilidad</span>
+            <h2>Produccion por Especialidad</h2>
+            <p style="margin-bottom: 1rem;">Participacion de cada especialidad en los ingresos del consultorio.</p>
+            <canvas id="grafica-especialidades" class="lienzo-grafica" width="440" height="240"></canvas>
+          </article>
+          <article class="tarjeta" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <span class="insignia-especialidad">Caja y Recibos</span>
+              <h2>Facturacion Instantanea en PDF</h2>
+              <p style="margin-bottom: 1.25rem;">Registra pagos de consultas y descarga el comprobante oficial en PDF con un solo clic.</p>
+            </div>
+            <button id="btn-abrir-modal-pago" class="boton boton-panel-acento" type="button" style="width: 100%;">+ Registrar Pago y Generar Factura</button>
+          </article>
+        </div>
 
+        <article class="tarjeta">
+          <span class="insignia-especialidad">Comprobantes Emitidos</span>
+          <h2 style="margin-bottom: 1rem;">Facturas y Descarga PDF</h2>
+          <div class="tabla-clinica-contenedor">
+            <table class="tabla-clinica">
+              <thead>
+                <tr>
+                  <th>Factura</th>
+                  <th>Paciente</th>
+                  <th>Procedimiento</th>
+                  <th>Metodo</th>
+                  <th>Monto Pagado</th>
+                  <th>Estado</th>
+                  <th>Comprobante</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-facturas-body"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- VISTA 4: MAPA DENTAL -->
+      <section id="vista-odontograma" class="vista-panel" aria-label="Mapa dental interactivo">
+        <article class="tarjeta">
+          <span class="insignia-especialidad">Historia Dental Digital</span>
+          <h2>Mapa Dental Interactivo (32 Dientes)</h2>
+          <p>Toca cualquier diente para anotar su estado o el tratamiento realizado, sin necesidad de cuadernos.</p>
+          <div id="contenedor-odontograma" class="rejilla-odontograma" role="group" aria-label="Mapa dental completo"></div>
+          <p id="diente-seleccionado" style="margin-top: 1.25rem; font-weight: 600; color: var(--color-marca-primario);">
+            Diente seleccionado: Ninguno
+          </p>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODALES -->
   <dialog id="modal-paciente" class="modal-clinico" aria-labelledby="titulo-modal-paciente">
     <div class="modal-cabecera">
-      <h2 id="titulo-modal-paciente">Registrar Nuevo Paciente (HCE)</h2>
+      <h2 id="titulo-modal-paciente">Registrar Nuevo Paciente</h2>
       <button type="button" class="boton boton-secundario" data-cerrar-modal="modal-paciente">Cerrar</button>
     </div>
     <form id="form-modal-paciente">
@@ -142,20 +175,20 @@
         <input id="pac-doc" required placeholder="Ej. 1020304050">
       </div>
       <div class="campo-formulario">
-        <label for="pac-wa">Telefono WhatsApp</label>
+        <label for="pac-wa">Numero de WhatsApp</label>
         <input id="pac-wa" required placeholder="Ej. +57 300 123 4567">
       </div>
       <div class="campo-formulario">
-        <label for="pac-alergias">Alertas Medicas / Alergias</label>
+        <label for="pac-alergias">Alertas Medicas o Alergias</label>
         <input id="pac-alergias" placeholder="Ej. Alergia a penicilina / Ninguna">
       </div>
-      <button type="submit" class="boton boton-primario" style="width: 100%;">Guardar en Historia Clinica</button>
+      <button type="submit" class="boton boton-primario" style="width: 100%;">Guardar Paciente</button>
     </form>
   </dialog>
 
   <dialog id="modal-cita" class="modal-clinico" aria-labelledby="titulo-modal-cita">
     <div class="modal-cabecera">
-      <h2 id="titulo-modal-cita">Programar Cita con Recordatorio WhatsApp</h2>
+      <h2 id="titulo-modal-cita">Agendar Cita con WhatsApp</h2>
       <button type="button" class="boton boton-secundario" data-cerrar-modal="modal-cita">Cerrar</button>
     </div>
     <form id="form-modal-cita">
@@ -168,21 +201,21 @@
         <input id="cita-fecha" type="datetime-local" required>
       </div>
       <div class="campo-formulario">
-        <label for="cita-proc">Especialidad / Procedimiento</label>
+        <label for="cita-proc">Procedimiento y Valor de Consulta</label>
         <select id="cita-proc">
-          <option value="Micro-Diseno DSD">Micro-Diseno DSD (Carillas)</option>
-          <option value="Endodoncia">Endodoncia Unirradicular</option>
-          <option value="Implantologia">Implantologia Guiada 3D</option>
-          <option value="Ortodoncia">Control Ortodoncia</option>
+          <option value="Micro-Diseno DSD|1250000">Micro-Diseno DSD ($1.250.000)</option>
+          <option value="Endodoncia Unirradicular|420000">Endodoncia Unirradicular ($420.000)</option>
+          <option value="Implantologia Guiada 3D|2400000">Implantologia Guiada 3D ($2.400.000)</option>
+          <option value="Valoracion Odontologica|80000">Valoracion Odontologica ($80.000)</option>
         </select>
       </div>
-      <button type="submit" class="boton boton-primario" style="width: 100%;">Agendar y Activar WhatsApp 24h / 2h</button>
+      <button type="submit" class="boton boton-primario" style="width: 100%;">Agendar y Proyectar Valor</button>
     </form>
   </dialog>
 
   <dialog id="modal-pago" class="modal-clinico" aria-labelledby="titulo-modal-pago">
     <div class="modal-cabecera">
-      <h2 id="titulo-modal-pago">Registrar Pago / Abono</h2>
+      <h2 id="titulo-modal-pago">Registrar Pago y Factura PDF</h2>
       <button type="button" class="boton boton-secundario" data-cerrar-modal="modal-pago">Cerrar</button>
     </div>
     <form id="form-modal-pago">
@@ -191,7 +224,11 @@
         <input id="pago-paciente" required placeholder="Nombre del paciente">
       </div>
       <div class="campo-formulario">
-        <label for="pago-monto">Monto Recibido (COP)</label>
+        <label for="pago-procedimiento">Procedimiento / Consulta</label>
+        <input id="pago-procedimiento" required placeholder="Ej. Micro-Diseno DSD">
+      </div>
+      <div class="campo-formulario">
+        <label for="pago-monto">Monto Pagado (COP)</label>
         <input id="pago-monto" type="number" min="1000" step="1000" required placeholder="420000">
       </div>
       <div class="campo-formulario">
@@ -203,38 +240,38 @@
           <option value="Aseguradora">Aseguradora</option>
         </select>
       </div>
-      <button type="submit" class="boton boton-primario" style="width: 100%;">Emitir Recibo y Actualizar Proyeccion</button>
+      <button type="submit" class="boton boton-primario" style="width: 100%;">Guardar Pago y Descargar Factura PDF</button>
     </form>
   </dialog>
 
   <dialog id="modal-odontograma" class="modal-clinico" aria-labelledby="titulo-modal-odontograma">
     <div class="modal-cabecera">
-      <h2 id="titulo-modal-odontograma">Hallazgo Dental FDI <span id="modal-diente-codigo"></span></h2>
+      <h2 id="titulo-modal-odontograma">Diente <span id="modal-diente-codigo"></span></h2>
       <button type="button" class="boton boton-secundario" data-cerrar-modal="modal-odontograma">Cerrar</button>
     </div>
     <form id="form-modal-odontograma">
       <div class="campo-formulario">
-        <label for="odo-superficie">Superficie Dental</label>
+        <label for="odo-superficie">Zona del Diente</label>
         <select id="odo-superficie">
-          <option value="O">Oclusal / Incisal (O/I)</option>
-          <option value="M">Mesial (M)</option>
-          <option value="D">Distal (D)</option>
-          <option value="V">Vestibular (V)</option>
-          <option value="L">Lingual / Palatina (L)</option>
-          <option value="COMPLETO">Organo Completo</option>
+          <option value="O">Cara Masticatoria (O/I)</option>
+          <option value="M">Lado Mesial (M)</option>
+          <option value="D">Lado Distal (D)</option>
+          <option value="V">Cara Frontal (V)</option>
+          <option value="L">Cara Interna (L)</option>
+          <option value="COMPLETO">Diente Completo</option>
         </select>
       </div>
       <div class="campo-formulario">
-        <label for="odo-condicion">Condicion / Procedimiento</label>
+        <label for="odo-condicion">Estado o Tratamiento</label>
         <select id="odo-condicion">
-          <option value="CARIES">Caries Activa</option>
-          <option value="RESINA">Restauracion en Resina</option>
-          <option value="CARILLA_DSD">Micro-Diseno Carilla Ceramica</option>
-          <option value="ENDODONCIA">Tratamiento de Conductos</option>
-          <option value="IMPLANTE">Implante Osteointegrado</option>
+          <option value="CARIES">Caries por tratar</option>
+          <option value="RESINA">Restauracion en resina</option>
+          <option value="CARILLA_DSD">Carilla de micro-diseno</option>
+          <option value="ENDODONCIA">Tratamiento de conductos</option>
+          <option value="IMPLANTE">Implante dental</option>
         </select>
       </div>
-      <button type="submit" class="boton boton-primario" style="width: 100%;">Guardar en Odontograma</button>
+      <button type="submit" class="boton boton-primario" style="width: 100%;">Guardar en Mapa Dental</button>
     </form>
   </dialog>
 

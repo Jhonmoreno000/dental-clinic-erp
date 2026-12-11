@@ -16,6 +16,11 @@ html {
 body {
   font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   background-color: var(--color-fondo-primario);
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(13, 148, 136, 0.18) 0%, transparent 38%),
+    radial-gradient(circle at 86% 20%, rgba(217, 119, 6, 0.12) 0%, transparent 34%),
+    radial-gradient(circle at 50% 92%, rgba(14, 165, 233, 0.14) 0%, transparent 42%);
+  background-attachment: fixed;
   color: var(--color-texto-primario);
   line-height: 1.6;
   transition: background-color var(--transicion-base), color var(--transicion-base);
@@ -42,9 +47,10 @@ a {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: color-mix(in srgb, var(--color-fondo-secundario) 88%, transparent);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--color-borde);
+  background-color: var(--vidrio-fondo);
+  backdrop-filter: var(--vidrio-desenfoque);
+  -webkit-backdrop-filter: var(--vidrio-desenfoque);
+  border-bottom: 1px solid var(--vidrio-borde);
 }
 
 .barra-navegacion {
@@ -259,8 +265,10 @@ a {
 }
 
 .tarjeta {
-  background-color: var(--color-fondo-secundario);
-  border: 1px solid var(--color-borde);
+  background-color: var(--vidrio-fondo);
+  backdrop-filter: var(--vidrio-desenfoque);
+  -webkit-backdrop-filter: var(--vidrio-desenfoque);
+  border: 1px solid var(--vidrio-borde);
   border-radius: var(--radio-tarjeta);
   padding: 1.65rem;
   box-shadow: var(--sombra-suave);
@@ -382,8 +390,10 @@ a {
 
 .tarjeta-login {
   width: min(460px, 94%);
-  background-color: var(--color-fondo-secundario);
-  border: 1px solid var(--color-borde);
+  background-color: var(--vidrio-fondo);
+  backdrop-filter: var(--vidrio-desenfoque);
+  -webkit-backdrop-filter: var(--vidrio-desenfoque);
+  border: 1px solid var(--vidrio-borde);
   border-radius: var(--radio-tarjeta);
   padding: 2.25rem;
   box-shadow: var(--sombra-elevada);
@@ -590,8 +600,10 @@ a {
 }
 
 .tarjeta-kpi {
-  background-color: var(--color-fondo-secundario);
-  border: 1px solid var(--color-borde);
+  background-color: var(--vidrio-fondo);
+  backdrop-filter: var(--vidrio-desenfoque);
+  -webkit-backdrop-filter: var(--vidrio-desenfoque);
+  border: 1px solid var(--vidrio-borde);
   border-radius: var(--radio-tarjeta);
   padding: 1.25rem 1.4rem;
   box-shadow: var(--sombra-suave);
@@ -683,9 +695,9 @@ a {
 /* Modales Clinicos Accesibles */
 dialog.modal-clinico {
   margin: auto;
-  border: 1px solid var(--color-borde);
+  border: 1px solid var(--vidrio-borde);
   border-radius: var(--radio-tarjeta);
-  background-color: var(--color-fondo-secundario);
+  background-color: var(--color-fondo-solido);
   color: var(--color-texto-primario);
   padding: 1.75rem;
   width: min(520px, 92%);

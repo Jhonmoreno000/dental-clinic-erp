@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Panel Clinico y Financiero | Clinica Dental Integral</title>
+  <title>Mi Consultorio | AURA Dental Studio</title>
   <link rel="icon" type="image/svg+xml" href="assets/imagenes/icono-clinica.svg">
   <link rel="stylesheet" href="assets/estilos/estilos.css">
 </head>
@@ -11,23 +11,23 @@
   <header class="encabezado">
     <nav class="contenedor barra-navegacion" aria-label="Navegacion del panel">
       <a href="index.html" class="marca-clinica">
-        <img src="assets/imagenes/icono-clinica.svg" class="icono-marca" alt="Logo Clinica Dental Integral">
-        <span>Panel Clinico Integral</span>
+        <img src="assets/imagenes/icono-clinica.svg" class="icono-marca" alt="Logo AURA Dental Studio">
+        <span>AURA Dental Studio</span>
       </a>
       <div class="acciones-nav">
-        <span id="etiqueta-rol-activo" class="etiqueta-clinica" style="margin: 0;">Rol: Odontologo</span>
+        <span id="etiqueta-rol-activo" class="etiqueta-clinica" style="margin: 0;">Perfil: Odontologo</span>
         <button id="boton-tema" class="boton boton-secundario" type="button">Modo Oscuro</button>
-        <a href="login.html" id="boton-cerrar-sesion" class="boton boton-secundario">Salir</a>
+        <a href="login.html" id="boton-cerrar-sesion" class="boton boton-secundario">Cerrar Sesion</a>
       </div>
     </nav>
   </header>
 
   <main class="contenedor seccion">
-    <section class="barra-acciones-panel" aria-label="Acciones rapidas automatizadas">
-      <button id="btn-abrir-modal-paciente" class="boton boton-primario" type="button">+ Nuevo Paciente (HCE)</button>
-      <button id="btn-abrir-modal-cita" class="boton boton-primario" type="button">+ Programar Cita + WhatsApp</button>
-      <button id="btn-abrir-modal-pago" class="boton boton-secundario" type="button">+ Registrar Pago / Factura</button>
-      <button id="boton-cargar-alertas" class="boton boton-secundario" type="button">Sincronizar Alertas API</button>
+    <section class="barra-acciones-panel" aria-label="Acciones rapidas del consultorio">
+      <button id="btn-abrir-modal-paciente" class="boton boton-primario" type="button">+ Nuevo Paciente</button>
+      <button id="btn-abrir-modal-cita" class="boton boton-primario" type="button">+ Agendar Cita con WhatsApp</button>
+      <button id="btn-abrir-modal-pago" class="boton boton-secundario" type="button">+ Registrar Pago</button>
+      <button id="boton-cargar-alertas" class="boton boton-secundario" type="button">Actualizar Recordatorios</button>
     </section>
 
     <section class="rejilla-kpis" aria-label="Indicadores clinicos y financieros">
@@ -111,10 +111,10 @@
     </div>
 
     <section class="tarjeta" aria-labelledby="titulo-odontograma">
-      <span class="insignia-especialidad">Norma ISO 3950 (FDI)</span>
-      <h2 id="titulo-odontograma">Odontograma Digital Interactivo (32 Organos Dentales)</h2>
-      <p>Haz clic sobre cualquier diente para abrir el modal de hallazgo clinico por superficie.</p>
-      <div id="contenedor-odontograma" class="rejilla-odontograma" role="group" aria-label="Odontograma FDI completo"></div>
+      <span class="insignia-especialidad">Historia Dental Digital</span>
+      <h2 id="titulo-odontograma">Mapa Dental Interactivo (32 Dientes)</h2>
+      <p>Toca cualquier diente para anotar su estado o el tratamiento realizado, sin necesidad de cuadernos.</p>
+      <div id="contenedor-odontograma" class="rejilla-odontograma" role="group" aria-label="Mapa dental completo"></div>
       <p id="diente-seleccionado" style="margin-top: 1rem; font-weight: 600; color: var(--color-marca-primario);">
         Diente seleccionado: Ninguno
       </p>

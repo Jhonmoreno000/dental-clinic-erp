@@ -7,23 +7,23 @@ interface FrameClinico {
 const FRAMES_FLUJO_DIGITAL: readonly FrameClinico[] = [
   {
     src: "assets/imagenes/dsd-escaneo-previo.jpg",
-    alt: "Escaneo intraoral 3D y grilla aurea",
-    descripcion: "Frame 1 de 4: Escaneo intraoral 3D y proporcion aurea antes de la restauracion."
+    alt: "Escaneo digital 3D de la sonrisa",
+    descripcion: "Paso 1 de 4: Escaneamos tu sonrisa en 3D sin moldes incomodos."
   },
   {
     src: "assets/imagenes/microdiseno-dental.jpg",
     alt: "Micro-diseno dental con carillas ceramicas",
-    descripcion: "Frame 2 de 4: Calibracion de micro-diseno ceramico y armonia dental."
+    descripcion: "Paso 2 de 4: Disenamos carillas y restauraciones a la medida de tu rostro."
   },
   {
     src: "assets/imagenes/implantologia-3d.jpg",
-    alt: "Implantologia guiada 3D y endodoncia",
-    descripcion: "Frame 3 de 4: Planificacion 3D de implantes osteointegrados y rehabilitacion."
+    alt: "Planificacion 3D de implantes y rehabilitacion",
+    descripcion: "Paso 3 de 4: Planificamos implantes y tratamientos con maxima precision."
   },
   {
     src: "assets/imagenes/clinica-operatorio.jpg",
-    alt: "Operatorio odontologico digital",
-    descripcion: "Frame 4 de 4: Ejecucion en operatorio con trazabilidad de esterilizacion y WhatsApp."
+    alt: "Consultorio moderno AURA Dental Studio",
+    descripcion: "Paso 4 de 4: Te atendemos en espacios comodos, seguros y con seguimiento por WhatsApp."
   }
 ];
 

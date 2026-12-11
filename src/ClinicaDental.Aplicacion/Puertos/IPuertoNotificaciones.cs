@@ -25,3 +25,8 @@ public interface IRepositorioNotificaciones
 
     Task AgregarAsync(NotificacionCita notificacion, CancellationToken cancellationToken = default);
 }
+
+public interface IRepositorioAlertas
+{
+    Task AgregarAsync(AlertaOperativa alerta, CancellationToken cancellationToken = default);
+}

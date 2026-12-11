@@ -1,9 +1,13 @@
+using System.Text;
+using System.Text.Json;
 using ClinicaDental.Aplicacion.Notificaciones;
 using ClinicaDental.Aplicacion.Puertos;
 using ClinicaDental.Dominio.Agenda;
+using ClinicaDental.Infraestructura.Notificaciones;
 using ClinicaDental.Infraestructura.Persistencia;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 
 namespace ClinicaDental.Api.Controllers;
 
@@ -14,24 +18,24 @@ public sealed class AutomatizacionesController : ControllerBase
     private readonly ClinicaDbContext _db;
     private readonly ProgramarRecordatoriosCitaManejador _programarRecordatorios;
     private readonly ProcesarColaNotificacionesManejador _procesarCola;
+    private readonly ProcesarRespuestaWhatsAppManejador _procesarRespuesta;
     private readonly IRepositorioCitas _repositorioCitas;
-    private readonly IRepositorioNotificaciones _repositorioNotificaciones;
-    private readonly IUnidadDeTrabajo _unidadDeTrabajo;
+    private readonly OpcionesWhatsApp _opcionesWhatsApp;
 
     public AutomatizacionesController(
         ClinicaDbContext db,
         ProgramarRecordatoriosCitaManejador programarRecordatorios,
         ProcesarColaNotificacionesManejador procesarCola,
+        ProcesarRespuestaWhatsAppManejador procesarRespuesta,
         IRepositorioCitas repositorioCitas,
-        IRepositorioNotificaciones repositorioNotificaciones,
-        IUnidadDeTrabajo unidadDeTrabajo)
+        IOptions<OpcionesWhatsApp> opcionesWhatsApp)
     {
         _db = db;
         _programarRecordatorios = programarRecordatorios;
         _procesarCola = procesarCola;
+        _procesarRespuesta = procesarRespuesta;
         _repositorioCitas = repositorioCitas;
-        _repositorioNotificaciones = repositorioNotificaciones;
-        _unidadDeTrabajo = unidadDeTrabajo;
+        _opcionesWhatsApp = opcionesWhatsApp.Value;
     }
 
     [HttpGet("alertas")]
@@ -44,10 +48,16 @@ public sealed class AutomatizacionesController : ControllerBase
             .Select(c => new { c.Id, c.PacienteId, c.OdontologoId, c.FechaInicio, Alerta = "CitaSinConfirmar24h" })
             .ToListAsync(ct);
 
+        var alertasActivas = await _db.AlertasOperativas
+            .Where(a => !a.Resuelta)
+            .OrderByDescending(a => a.CreadaEn)
+            .Take(50)
+            .ToListAsync(ct);
+
         var notificacionesPendientes = await _db.Notificaciones
             .CountAsync(n => n.Estado == Dominio.Notificaciones.EstadoNotificacion.Pendiente, ct);
 
-        return Ok(new { citasSinConfirmar, notificacionesPendientes });
+        return Ok(new { citasSinConfirmar, alertasActivas, notificacionesPendientes });
     }
 
     [HttpPost("citas/{citaId:guid}/recordatorio-whatsapp")]
@@ -65,7 +75,7 @@ public sealed class AutomatizacionesController : ControllerBase
                 cita.Id,
                 cita.PacienteId,
                 solicitud.NombrePaciente,
-                System.Text.Encoding.UTF8.GetBytes(solicitud.TelefonoWhatsApp),
+                Encoding.UTF8.GetBytes(solicitud.TelefonoWhatsApp),
                 cita.FechaInicio,
                 solicitud.NombreOdontologo,
                 solicitud.NombreOperatorio),
@@ -81,24 +91,43 @@ public sealed class AutomatizacionesController : ControllerBase
         return Ok(new { procesadas });
     }
 
-    [HttpPost("webhook/whatsapp")]
-    public async Task<IActionResult> RecibirConfirmacionWhatsApp(
-        [FromBody] WebhookConfirmacionWhatsApp solicitud,
-        CancellationToken ct)
+    [HttpGet("webhook/whatsapp")]
+    public IActionResult VerificarWebhookMeta(
+        [FromQuery(Name = "hub.mode")] string? mode,
+        [FromQuery(Name = "hub.verify_token")] string? verifyToken,
+        [FromQuery(Name = "hub.challenge")] string? challenge)
     {
-        if (!string.Equals(solicitud.TextoRespuesta.Trim(), "CONFIRMAR", StringComparison.OrdinalIgnoreCase))
-            return Ok(new { procesado = false, motivo = "Palabra clave no reconocida" });
+        if (mode == "subscribe" && !string.IsNullOrWhiteSpace(_opcionesWhatsApp.VerifyToken)
+            && verifyToken == _opcionesWhatsApp.VerifyToken)
+        {
+            return Content(challenge ?? string.Empty, "text/plain");
+        }
 
-        var cita = await _repositorioCitas.ObtenerPorIdAsync(solicitud.CitaId, ct);
-        if (cita is null)
-            return NotFound(new { codigo = "CITA_NO_ENCONTRADA" });
+        return Unauthorized(new { codigo = "WEBHOOK_TOKEN_INVALIDO" });
+    }
 
-        cita.Confirmar();
-        var notificacion = await _repositorioNotificaciones.ObtenerUltimaPorCitaAsync(solicitud.CitaId, ct);
-        notificacion?.ConfirmarPorPaciente();
+    [HttpPost("webhook/whatsapp")]
+    public async Task<IActionResult> RecibirRespuestaWhatsApp(CancellationToken ct)
+    {
+        using var reader = new StreamReader(Request.Body, Encoding.UTF8);
+        var cuerpoCrudo = await reader.ReadToEndAsync(ct);
 
-        await _unidadDeTrabajo.GuardarCambiosAsync(ct);
-        return Ok(new { citaId = cita.Id, nuevoEstado = cita.Estado.ToString() });
+        var firma = Request.Headers["X-Hub-Signature-256"].FirstOrDefault();
+        if (!ValidadorFirmaMeta.EsFirmaValida(cuerpoCrudo, firma, _opcionesWhatsApp.AppSecret))
+            return Unauthorized(new { codigo = "FIRMA_META_INVALIDA" });
+
+        var solicitud = JsonSerializer.Deserialize<WebhookRespuestaWhatsApp>(
+            cuerpoCrudo,
+            new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+
+        if (solicitud is null || solicitud.CitaId == Guid.Empty || string.IsNullOrWhiteSpace(solicitud.TextoRespuesta))
+            return BadRequest(new { codigo = "PAYLOAD_WEBHOOK_INVALIDO" });
+
+        var resultado = await _procesarRespuesta.EjecutarAsync(
+            new RespuestaWhatsAppComando(solicitud.CitaId, solicitud.TelefonoRemitente ?? string.Empty, solicitud.TextoRespuesta),
+            ct);
+
+        return Ok(resultado);
     }
 }
 
@@ -108,4 +137,4 @@ public sealed record ProgramarRecordatorioSolicitud(
     string NombreOdontologo,
     string NombreOperatorio);
 
-public sealed record WebhookConfirmacionWhatsApp(Guid CitaId, string TextoRespuesta);
+public sealed record WebhookRespuestaWhatsApp(Guid CitaId, string? TelefonoRemitente, string TextoRespuesta);

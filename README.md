@@ -1,8 +1,8 @@
-<div align="center">
-
 # Dental Clinic ERP -- Plataforma de Gestión Clínica Odontológica
 
-**Sistema empresarial integral para consultorios y clínicas odontológicas multi-especialidad**
+<div align="center">
+
+<p><strong>Sistema empresarial integral para consultorios y clínicas odontológicas multi-especialidad</strong></p>
 
 [![Estado](https://img.shields.io/badge/Estado-Fase%20Documentación%20v0.1.1-0A66C2?style=for-the-badge)](#estado-del-proyecto)
 [![Arquitectura](https://img.shields.io/badge/Arquitectura-Clean%20Architecture%20%2B%20DDD-1E293B?style=for-the-badge)](docs/04-architecture-and-patterns.md)

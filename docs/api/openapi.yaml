@@ -1,0 +1,155 @@
+openapi: 3.0.3
+info:
+  title: Dental Clinic ERP API
+  version: 1.0.0
+  description: Contrato formal de interfaz REST para gestión clínica odontológica, agenda, inventario, esterilización y facturación.
+servers:
+  - url: https://api.dental-clinic-erp.local/api/v1
+    description: Servidor de producción
+security:
+  - bearerAuth: []
+paths:
+  /patients:
+    post:
+      summary: Registrar un nuevo paciente (UC-01)
+      tags: [Patients]
+      responses:
+        "201":
+          description: Paciente creado
+        "409":
+          description: Documento nacional duplicado
+  /patients/{patientId}/medical-history:
+    put:
+      summary: Actualizar anamnesis médica y alertas sistémicas
+      tags: [Patients]
+      parameters:
+        - name: patientId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Anamnesis actualizada
+  /appointments:
+    post:
+      summary: Programar cita con detección de conflictos (UC-02)
+      tags: [Scheduling]
+      responses:
+        "201":
+          description: Cita programada
+        "409":
+          description: Conflicto de horario en profesional o sillón
+  /appointments/{appointmentId}/status:
+    patch:
+      summary: Transicionar estado de la cita
+      tags: [Scheduling]
+      parameters:
+        - name: appointmentId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Estado actualizado
+        "422":
+          description: Transición de estado inválida
+  /encounters/{encounterId}/odontogram:
+    post:
+      summary: Registrar instantánea de hallazgos en odontograma FDI (UC-03)
+      tags: [Clinical]
+      parameters:
+        - name: encounterId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "201":
+          description: Hallazgos registrados
+  /encounters/{encounterId}/consents:
+    post:
+      summary: Adjuntar consentimiento informado firmado
+      tags: [Clinical]
+      parameters:
+        - name: encounterId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "201":
+          description: Consentimiento registrado
+  /encounters/{encounterId}/sterilization:
+    post:
+      summary: Vincular lote de esterilización vigente al encuentro
+      tags: [Inventory]
+      parameters:
+        - name: encounterId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Lote vinculado
+        "422":
+          description: Lote vencido o indicador biológico fallido
+  /encounters/{encounterId}/sign:
+    post:
+      summary: Firmar y bloquear encuentro clínico como inmutable (UC-05)
+      tags: [Clinical]
+      parameters:
+        - name: encounterId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Encuentro firmado
+        "422":
+          description: Falta consentimiento informado obligatorio
+  /treatment-plans:
+    post:
+      summary: Crear plan de tratamiento multifase (UC-04)
+      tags: [Clinical]
+      responses:
+        "201":
+          description: Plan de tratamiento creado
+  /invoices:
+    post:
+      summary: Emitir factura a partir de procedimientos completados (UC-06)
+      tags: [Billing]
+      responses:
+        "201":
+          description: Factura emitida
+  /invoices/{invoiceId}/payments:
+    post:
+      summary: Registrar pago parcial o total sobre una factura
+      tags: [Billing]
+      parameters:
+        - name: invoiceId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Pago aplicado
+        "422":
+          description: Monto excede saldo pendiente
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

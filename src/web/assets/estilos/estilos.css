@@ -1,0 +1,457 @@
+@import url("./tokens-color.css");
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background-color: var(--color-fondo-primario);
+  color: var(--color-texto-primario);
+  line-height: 1.6;
+  transition: background-color var(--transicion-base), color var(--transicion-base);
+}
+
+img,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.contenedor {
+  width: min(1220px, 92%);
+  margin-inline: auto;
+}
+
+/* Barra de Navegacion */
+.encabezado {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: color-mix(in srgb, var(--color-fondo-secundario) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.barra-navegacion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.95rem 0;
+}
+
+.marca-clinica {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.marca-distintivo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--color-marca-primario), var(--color-marca-profundo));
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.enlaces-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.enlaces-nav a {
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--color-texto-secundario);
+  transition: color var(--transicion-base);
+}
+
+.enlaces-nav a:hover {
+  color: var(--color-marca-primario);
+}
+
+.acciones-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Botones */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.68rem 1.25rem;
+  border-radius: var(--radio-boton);
+  font-weight: 600;
+  font-size: 0.92rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform var(--transicion-base), background-color var(--transicion-base), box-shadow var(--transicion-base);
+}
+
+.boton:active {
+  transform: translateY(1px);
+}
+
+.boton-primario {
+  background-color: var(--color-marca-primario);
+  color: #ffffff;
+}
+
+.boton-primario:hover {
+  background-color: var(--color-marca-primario-hover);
+  box-shadow: 0 8px 22px rgba(13, 148, 136, 0.28);
+}
+
+.boton-secundario {
+  background-color: var(--color-fondo-secundario);
+  color: var(--color-texto-primario);
+  border-color: var(--color-borde);
+}
+
+.boton-secundario:hover {
+  border-color: var(--color-marca-primario);
+  color: var(--color-marca-primario);
+}
+
+/* Hero Principal */
+.seccion-hero {
+  padding: 4.5rem 0 4rem;
+}
+
+.rejilla-hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.etiqueta-clinica {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background-color: var(--color-menta-suave);
+  color: var(--color-marca-primario);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 1.1rem;
+}
+
+.titulo-hero {
+  font-size: clamp(2.1rem, 4vw, 3.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.2rem;
+}
+
+.subtitulo-hero {
+  font-size: 1.08rem;
+  color: var(--color-texto-secundario);
+  margin-bottom: 2rem;
+  max-width: 56ch;
+}
+
+.grupo-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.metricas-hero {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-borde);
+}
+
+.metrica-valor {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--color-marca-primario);
+}
+
+.metrica-etiqueta {
+  font-size: 0.84rem;
+  color: var(--color-texto-secundario);
+}
+
+.marco-visual-hero {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--sombra-elevada);
+  border: 1px solid var(--color-borde);
+}
+
+.marco-visual-hero img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.marco-visual-hero:hover img {
+  transform: scale(1.03);
+}
+
+/* Secciones Generales */
+.seccion {
+  padding: 4.5rem 0;
+}
+
+.seccion-alterna {
+  background-color: var(--color-fondo-secundario);
+  border-top: 1px solid var(--color-borde);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.encabezado-seccion {
+  max-width: 680px;
+  margin-bottom: 2.75rem;
+}
+
+.encabezado-seccion h2 {
+  font-size: clamp(1.65rem, 3vw, 2.3rem);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.65rem;
+}
+
+.encabezado-seccion p {
+  color: var(--color-texto-secundario);
+}
+
+/* Rejilla de Tarjetas */
+.rejilla-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.tarjeta {
+  background-color: var(--color-fondo-secundario);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-tarjeta);
+  padding: 1.65rem;
+  box-shadow: var(--sombra-suave);
+  transition: transform var(--transicion-base), border-color var(--transicion-base), box-shadow var(--transicion-base);
+}
+
+.tarjeta:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-marca-primario);
+  box-shadow: var(--sombra-elevada);
+}
+
+.tarjeta h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.55rem;
+}
+
+.tarjeta p {
+  font-size: 0.93rem;
+  color: var(--color-texto-secundario);
+}
+
+.insignia-especialidad {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-oro-precision);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.65rem;
+}
+
+/* Micro-Disenos y Comparador Interactivo */
+.rejilla-microdiseno {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.comparador-dsd {
+  position: relative;
+  border-radius: var(--radio-tarjeta);
+  overflow: hidden;
+  border: 1px solid var(--color-borde);
+  box-shadow: var(--sombra-elevada);
+  aspect-ratio: 4 / 3;
+}
+
+.comparador-dsd img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.capa-antes {
+  position: absolute;
+  inset: 0;
+  filter: saturate(0.45) contrast(0.9);
+  clip-path: inset(0 50% 0 0);
+}
+
+.control-comparador {
+  width: 100%;
+  margin-top: 1rem;
+  accent-color: var(--color-marca-primario);
+  cursor: ew-resize;
+}
+
+/* Reproductor de Video Clinico */
+.marco-video {
+  border-radius: var(--radio-tarjeta);
+  overflow: hidden;
+  border: 1px solid var(--color-borde);
+  background-color: var(--color-marca-profundo);
+  box-shadow: var(--sombra-elevada);
+}
+
+.marco-video video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* Ubicacion y Mapa */
+.rejilla-ubicacion {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.mapa-embebido {
+  width: 100%;
+  min-height: 360px;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-tarjeta);
+}
+
+/* Animaciones de Entrada por Scroll */
+.revelar-scroll {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.revelar-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Panel Clinico y Login */
+.contenedor-login {
+  min-height: calc(100vh - 80px);
+  display: grid;
+  place-items: center;
+  padding: 2rem 0;
+}
+
+.tarjeta-login {
+  width: min(460px, 94%);
+  background-color: var(--color-fondo-secundario);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-tarjeta);
+  padding: 2.25rem;
+  box-shadow: var(--sombra-elevada);
+}
+
+.campo-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.15rem;
+}
+
+.campo-formulario label {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.campo-formulario input,
+.campo-formulario select {
+  padding: 0.72rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid var(--color-borde);
+  background-color: var(--color-fondo-primario);
+  color: var(--color-texto-primario);
+  font-size: 0.95rem;
+}
+
+/* Odontograma FDI */
+.rejilla-odontograma {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 0.45rem;
+  margin-top: 1rem;
+}
+
+.diente-btn {
+  padding: 0.65rem 0.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--color-borde);
+  background-color: var(--color-fondo-primario);
+  color: var(--color-texto-primario);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all var(--transicion-base);
+}
+
+.diente-btn.seleccionado {
+  background-color: var(--color-marca-primario);
+  color: #ffffff;
+  border-color: var(--color-marca-primario);
+}
+
+.pie-pagina {
+  padding: 2.25rem 0;
+  border-top: 1px solid var(--color-borde);
+  color: var(--color-texto-secundario);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 900px) {
+  .rejilla-hero,
+  .rejilla-microdiseno,
+  .rejilla-ubicacion {
+    grid-template-columns: 1fr;
+  }
+
+  .enlaces-nav {
+    display: none;
+  }
+}

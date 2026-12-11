@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ClinicaDental.Api/ClinicaDental.Api.csproj" />
+    <Project Path="src/ClinicaDental.Aplicacion/ClinicaDental.Aplicacion.csproj" />
+    <Project Path="src/ClinicaDental.Dominio/ClinicaDental.Dominio.csproj" />
+    <Project Path="src/ClinicaDental.Infraestructura/ClinicaDental.Infraestructura.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ClinicaDental.Dominio.Pruebas/ClinicaDental.Dominio.Pruebas.csproj" />
+  </Folder>
+</Solution>

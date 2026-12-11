@@ -18,7 +18,11 @@
 
 ## Propósito del Proyecto
 
-Plataforma clínica, operativa y financiera diseñada bajo estándares de ingeniería de software empresarial para gestionar todos los procedimientos de un consultorio odontológico con trazabilidad clínica completa, control de infecciones, cumplimiento normativo y auditoría inmutable de Historia Clínica Electrónica (HCE).
+Plataforma clínica, operativa y financiera diseñada bajo estándares de ingeniería de software empresarial para **AURA Dental Studio**, orientada a gestionar todos los procedimientos de un consultorio odontológico con trazabilidad clínica completa, control de infecciones, cumplimiento normativo y auditoría inmutable de Historia Clínica Electrónica (HCE).
+
+## Vista Previa de la Plataforma
+
+![Vista principal de AURA Dental Studio](docs/assets/vista-principal-aura.jpg)
 
 ---
 
@@ -160,6 +164,7 @@ Consulta las reglas de ramas, formato de commits y lista de verificación de Pul
 
 | Fase | Estado | Entregable |
 | :--- | :--- | :--- |
-| **Fase 1: Ingeniería y Documentación** | Completada | SRS, Casos de Uso, Arquitectura, Seguridad, Modelo ER y DDL PostgreSQL |
-| **Fase 2: Esqueleto Clean Architecture** | Pendiente | Solución `.NET 10` (`Domain`, `Application`, `Infrastructure`, `Api`) y pruebas unitarias |
-| **Fase 3: Módulos Clínicos y Frontend** | Pendiente | API REST, odontograma interactivo en HTML5/CSS3/TS y migraciones EF Core |
+| **Fase 1: Ingeniería y Documentación** | Completada | SRS, Casos de Uso, Arquitectura C4, Seguridad, Modelo ER y OpenAPI v3.0 |
+| **Fase 2: Base de Datos PostgreSQL 16** | Completada | 9 migraciones modulares, semillas, triggers de inmutabilidad y CI PostgreSQL |
+| **Fase 3: Backend .NET 10 + WhatsApp** | Completada | Clean Architecture, EF Core, Meta WhatsApp Cloud API, worker y pruebas xUnit |
+| **Fase 4: Frontend AURA Dental Studio** | Completada | HTML5/CSS3/TypeScript + Vite, Glassmorphism, Chart.js, Lucide Icons y facturas jsPDF |

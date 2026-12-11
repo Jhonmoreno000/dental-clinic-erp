@@ -46,6 +46,7 @@ builder.Services.AddHostedService<WorkerRecordatoriosWhatsApp>();
 
 var app = builder.Build();
 
+app.UseMiddleware<CabecerasSeguridadMiddleware>();
 app.UseMiddleware<ManejadorExcepcionesMiddleware>();
 
 if (app.Environment.IsDevelopment())

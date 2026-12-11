@@ -444,6 +444,47 @@ a {
   font-size: 0.88rem;
 }
 
+/* Banner de Cookies */
+.banner-cookies {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(960px, 94%);
+  z-index: 200;
+  background-color: var(--color-fondo-secundario);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-tarjeta);
+  padding: 1.15rem 1.4rem;
+  box-shadow: var(--sombra-elevada);
+}
+
+.banner-cookies-contenido {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.banner-cookies-contenido p {
+  font-size: 0.88rem;
+  color: var(--color-texto-secundario);
+  max-width: 66ch;
+}
+
+.banner-cookies-acciones {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.enlace-legal {
+  color: var(--color-marca-primario);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 @media (max-width: 900px) {
   .rejilla-hero,
   .rejilla-microdiseno,

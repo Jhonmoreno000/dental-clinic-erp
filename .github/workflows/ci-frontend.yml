@@ -1,0 +1,45 @@
+name: Frontend CI (HTML5, CSS3 y TypeScript)
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+    paths:
+      - "src/web/**"
+      - ".github/workflows/ci-frontend.yml"
+  pull_request:
+    branches:
+      - main
+      - develop
+    paths:
+      - "src/web/**"
+      - ".github/workflows/ci-frontend.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  typecheck-and-build:
+    name: Compilar TypeScript Estricto
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/web
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Instalar dependencias TypeScript
+        run: npm install --no-audit --no-fund
+
+      - name: Verificar tipos estrictos
+        run: npm run typecheck
+
+      - name: Compilar modulos TypeScript
+        run: npm run build

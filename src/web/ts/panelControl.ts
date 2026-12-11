@@ -54,7 +54,7 @@ function configurarNavegacionSidebar(): void {
       vistas.forEach((v) => v.classList.toggle("activa", v.id === destino));
 
       if (destino === "vista-resumen" || destino === "vista-finanzas") {
-        renderizarGraficasFinancieras(ingresosMesCop / 1000000);
+        renderizarGraficasFinancieras(ingresosMesCop / 1000000, proyeccionMesCop / 1000000);
       }
     });
   });
@@ -76,7 +76,7 @@ function actualizarMetricasYTablas(): void {
 
   renderizarTablaCitas();
   renderizarTablaFacturas();
-  renderizarGraficasFinancieras(ingresosMesCop / 1000000);
+  renderizarGraficasFinancieras(ingresosMesCop / 1000000, proyeccionMesCop / 1000000);
 }
 
 function renderizarTablaCitas(): void {

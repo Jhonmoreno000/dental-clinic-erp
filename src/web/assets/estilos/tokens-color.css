@@ -1,44 +1,54 @@
-/* Teoria del Color Clinica: Confianza Medica (Azul Marino), Bioseguridad (Turquesa Clinico) y Precision (Dorado Calido) */
+/* AURA Dental Studio - Teoria del Color Clinica + Glassmorphism */
 :root {
-  --color-fondo-primario: #f8fafc;
-  --color-fondo-secundario: #ffffff;
-  --color-fondo-acento: #f0fdfa;
+  --color-fondo-primario: #eef6f7;
+  --color-fondo-secundario: rgba(255, 255, 255, 0.72);
+  --color-fondo-solido: #ffffff;
+  --color-fondo-acento: rgba(204, 251, 241, 0.55);
   --color-texto-primario: #0b1f3a;
   --color-texto-secundario: #475569;
-  --color-borde: #e2e8f0;
+  --color-borde: rgba(15, 118, 110, 0.14);
+
+  --vidrio-fondo: rgba(255, 255, 255, 0.66);
+  --vidrio-borde: rgba(255, 255, 255, 0.62);
+  --vidrio-desenfoque: blur(22px) saturate(165%);
 
   --color-marca-primario: #0d9488;
   --color-marca-primario-hover: #0f766e;
   --color-marca-profundo: #0b1f3a;
-  --color-oro-precision: #d97706;
-  --color-menta-suave: #ccfbf1;
+  --color-oro-precision: #c27803;
+  --color-menta-suave: rgba(13, 148, 136, 0.12);
 
   --color-estado-exito: #059669;
   --color-estado-alerta: #d97706;
   --color-estado-peligro: #dc2626;
 
-  --sombra-suave: 0 4px 20px rgba(11, 31, 58, 0.06);
-  --sombra-elevada: 0 16px 40px rgba(11, 31, 58, 0.12);
-  --radio-tarjeta: 16px;
-  --radio-boton: 10px;
+  --sombra-suave: 0 8px 32px rgba(11, 31, 58, 0.08);
+  --sombra-elevada: 0 20px 48px rgba(11, 31, 58, 0.14);
+  --radio-tarjeta: 20px;
+  --radio-boton: 12px;
   --transicion-base: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Modo Oscuro Clinico de Alto Contraste */
+/* Modo Oscuro Glassmorphism */
 [data-tema="oscuro"] {
-  --color-fondo-primario: #06101e;
-  --color-fondo-secundario: #0d1b2e;
-  --color-fondo-acento: #0b2b30;
+  --color-fondo-primario: #050d1a;
+  --color-fondo-secundario: rgba(13, 27, 46, 0.68);
+  --color-fondo-solido: #0d1b2e;
+  --color-fondo-acento: rgba(13, 148, 136, 0.16);
   --color-texto-primario: #f1f5f9;
   --color-texto-secundario: #94a3b8;
-  --color-borde: #1e293b;
+  --color-borde: rgba(255, 255, 255, 0.12);
+
+  --vidrio-fondo: rgba(15, 29, 50, 0.62);
+  --vidrio-borde: rgba(255, 255, 255, 0.14);
+  --vidrio-desenfoque: blur(24px) saturate(150%);
 
   --color-marca-primario: #14b8a6;
   --color-marca-primario-hover: #2dd4bf;
   --color-marca-profundo: #020813;
   --color-oro-precision: #f59e0b;
-  --color-menta-suave: #134e4a;
+  --color-menta-suave: rgba(20, 184, 166, 0.18);
 
-  --sombra-suave: 0 4px 24px rgba(0, 0, 0, 0.35);
-  --sombra-elevada: 0 18px 44px rgba(0, 0, 0, 0.55);
+  --sombra-suave: 0 10px 34px rgba(0, 0, 0, 0.42);
+  --sombra-elevada: 0 22px 54px rgba(0, 0, 0, 0.62);
 }

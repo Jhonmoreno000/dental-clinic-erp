@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear Cuenta | AURA Dental Studio</title>
+  <link rel="icon" type="image/svg+xml" href="assets/imagenes/icono-clinica.svg">
+  <link rel="stylesheet" href="assets/estilos/estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <nav class="contenedor barra-navegacion" aria-label="Navegacion de registro">
+      <a href="index.html" class="marca-clinica">
+        <img src="assets/imagenes/icono-clinica.svg" class="icono-marca" alt="Logo AURA Dental Studio">
+        <span>AURA Dental Studio</span>
+      </a>
+      <div class="acciones-nav">
+        <button id="boton-tema" class="boton boton-secundario" type="button">Modo Oscuro</button>
+        <a href="login.html" class="boton boton-secundario">Ya tengo cuenta</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="rejilla-login-dividida">
+    <section class="panel-visual-login" aria-label="Experiencia AURA Dental Studio">
+      <img src="assets/imagenes/microdiseno-dental.jpg" alt="Diseno de sonrisa en AURA Dental Studio">
+      <div class="panel-visual-contenido">
+        <span class="etiqueta-clinica">Registro de Pacientes y Equipo</span>
+        <h2 style="font-size: 1.85rem; line-height: 1.2; margin-bottom: 0.75rem;">
+          Tu salud oral organizada en un solo lugar
+        </h2>
+        <p style="font-size: 0.95rem; opacity: 0.92;">
+          Al crear tu cuenta podras agendar citas en linea, confirmar asistencia desde tu WhatsApp y revisar tus tratamientos y recibos facilmente.
+        </p>
+      </div>
+    </section>
+
+    <section class="panel-formulario-login" aria-labelledby="titulo-registro">
+      <div class="tarjeta-login revelar-scroll visible">
+        <span class="etiqueta-clinica">Nueva cuenta</span>
+        <h1 id="titulo-registro" style="font-size: 1.65rem; margin-bottom: 0.4rem;">Crea tu cuenta</h1>
+        <p style="color: var(--color-texto-secundario); font-size: 0.92rem; margin-bottom: 1.35rem;">
+          Completa tus datos en menos de un minuto.
+        </p>
+
+        <form id="formulario-registro">
+          <div class="campo-formulario">
+            <label for="reg-nombre">Nombre completo</label>
+            <input id="reg-nombre" type="text" required placeholder="Ej. Mariana Lopez Silva">
+          </div>
+          <div class="campo-formulario">
+            <label for="reg-correo">Correo electronico</label>
+            <input id="reg-correo" type="email" required placeholder="tu.correo@ejemplo.com">
+          </div>
+          <div class="campo-formulario">
+            <label for="reg-whatsapp">Numero de WhatsApp (para recordatorios)</label>
+            <input id="reg-whatsapp" type="tel" required placeholder="Ej. +57 300 456 7890">
+          </div>
+          <div class="campo-formulario">
+            <label for="reg-clave">Crea una contrasena</label>
+            <input id="reg-clave" type="password" minlength="8" required placeholder="Minimo 8 caracteres">
+          </div>
+          <div class="campo-formulario">
+            <label for="reg-confirmar">Confirma tu contrasena</label>
+            <input id="reg-confirmar" type="password" minlength="8" required placeholder="Repite tu contrasena">
+          </div>
+          <label style="display: flex; align-items: flex-start; gap: 0.55rem; font-size: 0.84rem; color: var(--color-texto-secundario); margin-bottom: 1.1rem;">
+            <input id="reg-politicas" type="checkbox" required style="margin-top: 0.25rem;">
+            <span>Acepto la <a href="privacidad.html" class="enlace-legal">Politica de Privacidad</a> y los <a href="terminos.html" class="enlace-legal">Terminos de Uso</a>.</span>
+          </label>
+          <button type="submit" class="boton boton-primario" style="width: 100%;">
+            Crear mi cuenta
+          </button>
+        </form>
+
+        <p id="mensaje-registro" role="status" style="margin-top: 1rem; font-size: 0.88rem; color: var(--color-marca-primario);"></p>
+        <p style="margin-top: 1.15rem; text-align: center; font-size: 0.9rem; color: var(--color-texto-secundario);">
+          ¿Ya tienes una cuenta? <a href="login.html" class="enlace-legal">Iniciar sesion</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="dist/js/aplicacion.js"></script>
+</body>
+</html>

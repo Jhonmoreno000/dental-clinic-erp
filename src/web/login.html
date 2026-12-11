@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inicio de Sesion | Clinica Dental Integral</title>
+  <title>Iniciar Sesion | AURA Dental Studio</title>
   <link rel="icon" type="image/svg+xml" href="assets/imagenes/icono-clinica.svg">
   <link rel="stylesheet" href="assets/estilos/estilos.css">
 </head>
@@ -11,62 +11,69 @@
   <header class="encabezado">
     <nav class="contenedor barra-navegacion" aria-label="Navegacion de acceso">
       <a href="index.html" class="marca-clinica">
-        <img src="assets/imagenes/icono-clinica.svg" class="icono-marca" alt="Logo Clinica Dental Integral">
-        <span>Clinica Dental Integral</span>
+        <img src="assets/imagenes/icono-clinica.svg" class="icono-marca" alt="Logo AURA Dental Studio">
+        <span>AURA Dental Studio</span>
       </a>
       <div class="acciones-nav">
         <button id="boton-tema" class="boton boton-secundario" type="button">Modo Oscuro</button>
-        <a href="index.html" class="boton boton-secundario">Volver al Sitio</a>
+        <a href="index.html" class="boton boton-secundario">Volver al Inicio</a>
       </div>
     </nav>
   </header>
 
   <main class="rejilla-login-dividida">
-    <section class="panel-visual-login" aria-label="Ambiente clinico odontologico">
-      <img src="assets/imagenes/clinica-operatorio.jpg" alt="Consultorio odontologico equipado con tecnologia digital">
+    <section class="panel-visual-login" aria-label="Consultorio AURA Dental Studio">
+      <img src="assets/imagenes/clinica-operatorio.jpg" alt="Consultorio odontologico AURA Dental Studio">
       <div class="panel-visual-contenido">
-        <span class="etiqueta-clinica">Historia Clinica Electronica ISO 27001</span>
-        <h2 style="font-size: 1.85rem; line-height: 1.2; margin-bottom: 0.75rem;">
-          Gestion clinica automatizada, sin cuadernos ni registros manuales
+        <span class="etiqueta-clinica">AURA Dental Studio</span>
+        <h2 style="font-size: 1.9rem; line-height: 1.2; margin-bottom: 0.75rem;">
+          Sonrisas disenadas con precision y calidez humana
         </h2>
-        <p style="font-size: 0.94rem; opacity: 0.9;">
-          Control de odontograma FDI, proyeccion financiera del odontologo, esterilizacion trazable y confirmacion automatica de citas por WhatsApp.
+        <p style="font-size: 0.95rem; opacity: 0.92;">
+          Gestiona tus citas, recibe recordatorios automaticos por WhatsApp y consulta tu historia odontologica desde cualquier lugar, sin papeles ni esperas.
         </p>
       </div>
     </section>
 
     <section class="panel-formulario-login" aria-labelledby="titulo-login">
       <div class="tarjeta-login revelar-scroll visible">
-        <span class="etiqueta-clinica">Acceso Clinico Seguro</span>
-        <h1 id="titulo-login" style="font-size: 1.65rem; margin-bottom: 0.4rem;">Portal Operativo</h1>
+        <span class="etiqueta-clinica">Bienvenido de nuevo</span>
+        <h1 id="titulo-login" style="font-size: 1.65rem; margin-bottom: 0.4rem;">Inicia sesion</h1>
         <p style="color: var(--color-texto-secundario); font-size: 0.92rem; margin-bottom: 1.5rem;">
-          Autenticacion basada en roles RBAC con auditoria de acceso a Historia Clinica.
+          Ingresa tus datos para acceder a tu agenda, historia clinica y seguimiento.
         </p>
 
         <form id="formulario-login">
           <div class="campo-formulario">
-            <label for="correo">Correo Institucional</label>
-            <input id="correo" name="correo" type="email" required placeholder="odontologo@clinicadental.local" autocomplete="username">
+            <label for="correo">Correo electronico</label>
+            <input id="correo" name="correo" type="email" required placeholder="tu.correo@ejemplo.com" autocomplete="username">
           </div>
           <div class="campo-formulario">
             <label for="contrasena">Contrasena</label>
-            <input id="contrasena" name="contrasena" type="password" required placeholder="Ingresa tu contrasena" autocomplete="current-password">
+            <input id="contrasena" name="contrasena" type="password" required placeholder="Escribe tu contrasena" autocomplete="current-password">
           </div>
           <div class="campo-formulario">
-            <label for="rol">Perfil Operativo</label>
+            <label for="rol">¿Como deseas ingresar?</label>
             <select id="rol" name="rol">
-              <option value="ODONTOLOGO">Odontologo / Especialista</option>
-              <option value="RECEPCION">Recepcion y Agenda</option>
-              <option value="AUXILIAR">Auxiliar / Esterilizacion</option>
-              <option value="FACTURACION">Facturacion y Seguros</option>
-              <option value="ADMIN">Administrador de Clinica</option>
+              <option value="Odontologo">Odontologo / Especialista</option>
+              <option value="Recepcion">Recepcion y Citas</option>
+              <option value="Auxiliar">Auxiliar Clinico</option>
+              <option value="Administracion">Administracion y Finanzas</option>
+              <option value="Paciente">Paciente</option>
             </select>
           </div>
-          <button type="submit" class="boton boton-primario" style="width: 100%; margin-top: 0.5rem;">
-            Ingresar al Panel Clinico
+          <div style="display: flex; justify-content: flex-end; margin-bottom: 1rem;">
+            <a href="recuperar.html" class="enlace-legal" style="font-size: 0.86rem;">¿Olvidaste tu contrasena?</a>
+          </div>
+          <button type="submit" class="boton boton-primario" style="width: 100%;">
+            Ingresar a mi espacio
           </button>
         </form>
+
         <p id="mensaje-login" role="status" style="margin-top: 1rem; font-size: 0.88rem; color: var(--color-marca-primario);"></p>
+        <p style="margin-top: 1.25rem; text-align: center; font-size: 0.9rem; color: var(--color-texto-secundario);">
+          ¿Aun no tienes cuenta? <a href="registro.html" class="enlace-legal">Crear cuenta gratis</a>
+        </p>
       </div>
     </section>
   </main>

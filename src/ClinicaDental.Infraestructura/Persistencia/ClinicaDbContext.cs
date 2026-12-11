@@ -2,6 +2,7 @@ using ClinicaDental.Aplicacion.Puertos;
 using ClinicaDental.Dominio.Agenda;
 using ClinicaDental.Dominio.Clinica;
 using ClinicaDental.Dominio.Facturacion;
+using ClinicaDental.Dominio.Notificaciones;
 using Microsoft.EntityFrameworkCore;
 
 namespace ClinicaDental.Infraestructura.Persistencia;
@@ -14,6 +15,7 @@ public sealed class ClinicaDbContext : DbContext, IUnidadDeTrabajo
     public DbSet<Cita> Citas => Set<Cita>();
     public DbSet<EncuentroClinico> EncuentrosClinicos => Set<EncuentroClinico>();
     public DbSet<Factura> Facturas => Set<Factura>();
+    public DbSet<NotificacionCita> Notificaciones => Set<NotificacionCita>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -94,6 +96,29 @@ public sealed class ClinicaDbContext : DbContext, IUnidadDeTrabajo
             e.Ignore(f => f.EventosDominio);
             e.Ignore(f => f.Lineas);
             e.Ignore(f => f.Pagos);
+        });
+
+        modelBuilder.Entity<NotificacionCita>(e =>
+        {
+            e.ToTable("cola_notificaciones", "agenda");
+            e.HasKey(n => n.Id);
+            e.Property(n => n.Id).HasColumnName("id");
+            e.Property(n => n.CitaId).HasColumnName("cita_id");
+            e.Property(n => n.PacienteId).HasColumnName("paciente_id");
+            e.Property(n => n.TipoAutomatizacion).HasColumnName("tipo_automatizacion").HasConversion<string>();
+            e.Property(n => n.Canal).HasColumnName("canal").HasConversion<string>();
+            e.Property(n => n.TelefonoDestinoCifrado).HasColumnName("telefono_destino_cifrado");
+            e.Property(n => n.MensajeRenderizado).HasColumnName("mensaje_renderizado");
+            e.Property(n => n.ProgramadaPara).HasColumnName("programada_para");
+            e.Property(n => n.Estado).HasColumnName("estado").HasConversion<string>();
+            e.Property(n => n.Intentos).HasColumnName("intentos");
+            e.Property(n => n.MaxIntentos).HasColumnName("max_intentos");
+            e.Property(n => n.IdExternoProveedor).HasColumnName("id_externo_proveedor");
+            e.Property(n => n.UltimoError).HasColumnName("ultimo_error");
+            e.Property(n => n.CreadaEn).HasColumnName("creada_en");
+            e.Property(n => n.EnviadaEn).HasColumnName("enviada_en");
+            e.Property(n => n.Version).HasColumnName("version").IsConcurrencyToken();
+            e.Ignore(n => n.EventosDominio);
         });
     }
 

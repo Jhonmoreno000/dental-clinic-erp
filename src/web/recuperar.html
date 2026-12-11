@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recuperar Contrasena | AURA Dental Studio</title>
+  <link rel="icon" type="image/svg+xml" href="assets/imagenes/icono-clinica.svg">
+  <link rel="stylesheet" href="assets/estilos/estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <nav class="contenedor barra-navegacion" aria-label="Navegacion de recuperacion">
+      <a href="index.html" class="marca-clinica">
+        <img src="assets/imagenes/icono-clinica.svg" class="icono-marca" alt="Logo AURA Dental Studio">
+        <span>AURA Dental Studio</span>
+      </a>
+      <div class="acciones-nav">
+        <button id="boton-tema" class="boton boton-secundario" type="button">Modo Oscuro</button>
+        <a href="login.html" class="boton boton-secundario">Volver a Iniciar Sesion</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="contenedor-login">
+    <section class="tarjeta-login revelar-scroll visible" aria-labelledby="titulo-recuperar">
+      <span class="etiqueta-clinica">Recuperacion Segura</span>
+      <h1 id="titulo-recuperar" style="font-size: 1.6rem; margin-bottom: 0.4rem;">Recupera tu contrasena</h1>
+      <p style="color: var(--color-texto-secundario); font-size: 0.92rem; margin-bottom: 1.4rem;">
+        Ingresa tu correo o WhatsApp registrado y te enviaremos un codigo de 6 digitos para restablecer tu acceso.
+      </p>
+
+      <form id="formulario-recuperar-paso1">
+        <div class="campo-formulario">
+          <label for="rec-contacto">Correo electronico o WhatsApp</label>
+          <input id="rec-contacto" type="text" required placeholder="tu.correo@ejemplo.com o +57 300...">
+        </div>
+        <button type="submit" class="boton boton-primario" style="width: 100%;">
+          Enviar codigo de verificacion
+        </button>
+      </form>
+
+      <form id="formulario-recuperar-paso2" style="display: none; margin-top: 1.25rem;">
+        <div class="campo-formulario">
+          <label for="rec-codigo">Codigo de 6 digitos</label>
+          <input id="rec-codigo" type="text" maxlength="6" required placeholder="Ej. 482910">
+        </div>
+        <div class="campo-formulario">
+          <label for="rec-nueva-clave">Nueva contrasena</label>
+          <input id="rec-nueva-clave" type="password" minlength="8" required placeholder="Minimo 8 caracteres">
+        </div>
+        <button type="submit" class="boton boton-primario" style="width: 100%;">
+          Guardar nueva contrasena
+        </button>
+      </form>
+
+      <p id="mensaje-recuperar" role="status" style="margin-top: 1rem; font-size: 0.88rem; color: var(--color-marca-primario);"></p>
+      <p style="margin-top: 1.25rem; text-align: center; font-size: 0.9rem; color: var(--color-texto-secundario);">
+        <a href="login.html" class="enlace-legal">Regresar al inicio de sesion</a>
+      </p>
+    </section>
+  </main>
+
+  <script type="module" src="dist/js/aplicacion.js"></script>
+</body>
+</html>

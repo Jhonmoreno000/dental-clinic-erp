@@ -485,6 +485,237 @@ a {
   text-decoration: underline;
 }
 
+.icono-marca {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* Visor Frame a Frame (DSD y Flujo Digital) */
+.visor-frames {
+  position: relative;
+  border-radius: var(--radio-tarjeta);
+  overflow: hidden;
+  border: 1px solid var(--color-borde);
+  background-color: var(--color-marca-profundo);
+  box-shadow: var(--sombra-elevada);
+}
+
+.visor-frames img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: opacity 0.45s ease;
+}
+
+.barra-controles-frame {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 1.25rem;
+  background-color: var(--color-fondo-secundario);
+  border-top: 1px solid var(--color-borde);
+}
+
+.lista-frames-btn {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.boton-frame {
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--color-borde);
+  background-color: var(--color-fondo-primario);
+  color: var(--color-texto-secundario);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.boton-frame.activo {
+  background-color: var(--color-marca-primario);
+  border-color: var(--color-marca-primario);
+  color: #ffffff;
+}
+
+/* Login Dividido con Imagen Clinica */
+.rejilla-login-dividida {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  min-height: calc(100vh - 74px);
+}
+
+.panel-visual-login {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 3rem;
+  background-color: var(--color-marca-profundo);
+  overflow: hidden;
+}
+
+.panel-visual-login img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.48;
+}
+
+.panel-visual-contenido {
+  position: relative;
+  z-index: 2;
+  color: #ffffff;
+  max-width: 46ch;
+}
+
+.panel-formulario-login {
+  display: grid;
+  place-items: center;
+  padding: 2.5rem 1.5rem;
+}
+
+/* Dashboard Clinico Completo */
+.rejilla-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1.15rem;
+  margin-bottom: 1.75rem;
+}
+
+.tarjeta-kpi {
+  background-color: var(--color-fondo-secundario);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-tarjeta);
+  padding: 1.25rem 1.4rem;
+  box-shadow: var(--sombra-suave);
+}
+
+.kpi-titulo {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-texto-secundario);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.kpi-numero {
+  display: block;
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--color-marca-primario);
+  margin: 0.25rem 0;
+}
+
+.barra-acciones-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.rejilla-graficas {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.lienzo-grafica {
+  width: 100%;
+  height: 240px;
+  display: block;
+}
+
+.tabla-clinica-contenedor {
+  overflow-x: auto;
+}
+
+.tabla-clinica {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.tabla-clinica th,
+.tabla-clinica td {
+  padding: 0.75rem 0.85rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.tabla-clinica th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  color: var(--color-texto-secundario);
+  letter-spacing: 0.04em;
+}
+
+.insignia-estado {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.estado-confirmada {
+  background-color: rgba(5, 150, 105, 0.14);
+  color: var(--color-estado-exito);
+}
+
+.estado-pendiente {
+  background-color: rgba(217, 119, 6, 0.14);
+  color: var(--color-estado-alerta);
+}
+
+.estado-cancelada {
+  background-color: rgba(220, 38, 38, 0.14);
+  color: var(--color-estado-peligro);
+}
+
+/* Modales Clinicos Accesibles */
+dialog.modal-clinico {
+  margin: auto;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-tarjeta);
+  background-color: var(--color-fondo-secundario);
+  color: var(--color-texto-primario);
+  padding: 1.75rem;
+  width: min(520px, 92%);
+  box-shadow: var(--sombra-elevada);
+}
+
+dialog.modal-clinico::backdrop {
+  background-color: rgba(2, 8, 19, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+.modal-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.15rem;
+}
+
+@media (max-width: 900px) {
+  .rejilla-login-dividida,
+  .rejilla-graficas {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-visual-login {
+    min-height: 240px;
+    padding: 1.75rem;
+  }
+}
+
 @media (max-width: 900px) {
   .rejilla-hero,
   .rejilla-microdiseno,

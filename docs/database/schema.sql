@@ -1,293 +1,293 @@
--- Dental Clinic ERP - PostgreSQL 16 Relational Schema
--- Enforces 3NF, bounded-context schema isolation, auditability, and scheduling exclusion constraints.
+-- Dental Clinic ERP - Esquema Relacional PostgreSQL 16 (Identificadores en Español)
+-- Aplica 3FN, aislamiento por esquemas, auditoría inmutable y exclusión de traslapes en citas.
 
 CREATE EXTENSION IF NOT EXISTS btree_gist;
 
-CREATE SCHEMA IF NOT EXISTS security;
-CREATE SCHEMA IF NOT EXISTS clinical;
-CREATE SCHEMA IF NOT EXISTS scheduling;
-CREATE SCHEMA IF NOT EXISTS inventory;
-CREATE SCHEMA IF NOT EXISTS billing;
+CREATE SCHEMA IF NOT EXISTS seguridad;
+CREATE SCHEMA IF NOT EXISTS clinica;
+CREATE SCHEMA IF NOT EXISTS agenda;
+CREATE SCHEMA IF NOT EXISTS inventario;
+CREATE SCHEMA IF NOT EXISTS facturacion;
 
 -- ============================================================================
--- SECURITY SCHEMA
+-- ESQUEMA: SEGURIDAD
 -- ============================================================================
 
-CREATE TABLE security.roles (
+CREATE TABLE seguridad.roles (
     id              UUID PRIMARY KEY,
-    code            VARCHAR(32) NOT NULL UNIQUE,
-    name            VARCHAR(64) NOT NULL,
-    description     TEXT
+    codigo          VARCHAR(32) NOT NULL UNIQUE,
+    nombre          VARCHAR(64) NOT NULL,
+    descripcion     TEXT
 );
 
-CREATE TABLE security.users (
-    id              UUID PRIMARY KEY,
-    email           VARCHAR(255) NOT NULL UNIQUE,
-    password_hash   TEXT NOT NULL,
-    mfa_enabled     BOOLEAN NOT NULL DEFAULT FALSE,
-    mfa_secret_enc  BYTEA,
-    is_active       BOOLEAN NOT NULL DEFAULT TRUE,
-    failed_attempts SMALLINT NOT NULL DEFAULT 0,
-    locked_until    TIMESTAMPTZ,
-    created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    version         INTEGER NOT NULL DEFAULT 1
-);
-
-CREATE TABLE security.user_roles (
-    user_id         UUID NOT NULL REFERENCES security.users(id) ON DELETE CASCADE,
-    role_id         UUID NOT NULL REFERENCES security.roles(id) ON DELETE CASCADE,
-    assigned_at     TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    PRIMARY KEY (user_id, role_id)
-);
-
-CREATE TABLE security.audit_logs (
-    event_id        UUID NOT NULL,
-    occurred_at_utc TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    actor_user_id   UUID REFERENCES security.users(id),
-    actor_role      VARCHAR(32) NOT NULL,
-    source_ip       INET,
-    action          VARCHAR(32) NOT NULL,
-    resource_type   VARCHAR(64) NOT NULL,
-    resource_id     VARCHAR(64) NOT NULL,
-    payload_diff    JSONB,
-    previous_hash   CHAR(64) NOT NULL,
-    entry_hash      CHAR(64) NOT NULL,
-    PRIMARY KEY (event_id, occurred_at_utc)
-);
-
--- ============================================================================
--- CLINICAL SCHEMA
--- ============================================================================
-
-CREATE TABLE clinical.patients (
+CREATE TABLE seguridad.usuarios (
     id                  UUID PRIMARY KEY,
-    national_id_hash    CHAR(64) NOT NULL UNIQUE,
-    national_id_enc     BYTEA NOT NULL,
-    first_name          VARCHAR(100) NOT NULL,
-    last_name           VARCHAR(100) NOT NULL,
-    date_of_birth       DATE NOT NULL,
-    biological_sex      VARCHAR(16) NOT NULL CHECK (biological_sex IN ('Female', 'Male', 'Intersex', 'Unspecified')),
-    phone_enc           BYTEA NOT NULL,
-    email_enc           BYTEA,
-    guardian_name       VARCHAR(200),
-    guardian_phone_enc  BYTEA,
-    created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    updated_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    correo              VARCHAR(255) NOT NULL UNIQUE,
+    contrasena_hash     TEXT NOT NULL,
+    mfa_habilitado      BOOLEAN NOT NULL DEFAULT FALSE,
+    mfa_secreto_cifrado BYTEA,
+    activo              BOOLEAN NOT NULL DEFAULT TRUE,
+    intentos_fallidos   SMALLINT NOT NULL DEFAULT 0,
+    bloqueado_hasta     TIMESTAMPTZ,
+    creado_en           TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     version             INTEGER NOT NULL DEFAULT 1
 );
 
-CREATE TABLE clinical.medical_histories (
-    id                  UUID PRIMARY KEY,
-    patient_id          UUID NOT NULL UNIQUE REFERENCES clinical.patients(id),
-    allergies           JSONB NOT NULL DEFAULT '[]'::jsonb,
-    systemic_conditions JSONB NOT NULL DEFAULT '[]'::jsonb,
-    current_medications JSONB NOT NULL DEFAULT '[]'::jsonb,
-    has_high_risk_alert BOOLEAN NOT NULL DEFAULT FALSE,
-    alert_summary       VARCHAR(500),
-    updated_by          UUID NOT NULL REFERENCES security.users(id),
-    updated_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    version             INTEGER NOT NULL DEFAULT 1
+CREATE TABLE seguridad.usuarios_roles (
+    usuario_id      UUID NOT NULL REFERENCES seguridad.usuarios(id) ON DELETE CASCADE,
+    rol_id          UUID NOT NULL REFERENCES seguridad.roles(id) ON DELETE CASCADE,
+    asignado_en     TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    PRIMARY KEY (usuario_id, rol_id)
 );
 
-CREATE TABLE clinical.procedure_catalog (
-    id                  UUID PRIMARY KEY,
-    standard_code       VARCHAR(24) NOT NULL UNIQUE,
-    specialty           VARCHAR(48) NOT NULL,
-    name                VARCHAR(160) NOT NULL,
-    default_duration_min SMALLINT NOT NULL CHECK (default_duration_min > 0),
-    base_price          NUMERIC(12, 2) NOT NULL CHECK (base_price >= 0),
-    requires_consent    BOOLEAN NOT NULL DEFAULT FALSE,
-    is_active           BOOLEAN NOT NULL DEFAULT TRUE
-);
-
-CREATE TABLE clinical.treatment_plans (
-    id                  UUID PRIMARY KEY,
-    patient_id          UUID NOT NULL REFERENCES clinical.patients(id),
-    created_by          UUID NOT NULL REFERENCES security.users(id),
-    title               VARCHAR(160) NOT NULL,
-    status              VARCHAR(24) NOT NULL CHECK (status IN ('Draft', 'Proposed', 'Approved', 'InProgress', 'Completed', 'Cancelled')),
-    total_estimated     NUMERIC(12, 2) NOT NULL DEFAULT 0,
-    created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    approved_at         TIMESTAMPTZ,
-    version             INTEGER NOT NULL DEFAULT 1
-);
-
-CREATE TABLE clinical.treatment_plan_items (
-    id                  UUID PRIMARY KEY,
-    treatment_plan_id   UUID NOT NULL REFERENCES clinical.treatment_plans(id) ON DELETE CASCADE,
-    procedure_id        UUID NOT NULL REFERENCES clinical.procedure_catalog(id),
-    phase_number        SMALLINT NOT NULL DEFAULT 1 CHECK (phase_number >= 1),
-    fdi_tooth_code      SMALLINT CHECK (fdi_tooth_code BETWEEN 11 AND 85),
-    surfaces            VARCHAR(10),
-    quoted_price        NUMERIC(12, 2) NOT NULL CHECK (quoted_price >= 0),
-    status              VARCHAR(24) NOT NULL CHECK (status IN ('Planned', 'Scheduled', 'Completed', 'Cancelled'))
+CREATE TABLE seguridad.registros_auditoria (
+    evento_id           UUID NOT NULL,
+    ocurrido_en_utc     TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    usuario_actor_id    UUID REFERENCES seguridad.usuarios(id),
+    rol_actor           VARCHAR(32) NOT NULL,
+    ip_origen           INET,
+    accion              VARCHAR(32) NOT NULL,
+    tipo_recurso        VARCHAR(64) NOT NULL,
+    recurso_id          VARCHAR(64) NOT NULL,
+    diferencia_json     JSONB,
+    hash_anterior       CHAR(64) NOT NULL,
+    hash_entrada        CHAR(64) NOT NULL,
+    PRIMARY KEY (evento_id, ocurrido_en_utc)
 );
 
 -- ============================================================================
--- SCHEDULING SCHEMA
+-- ESQUEMA: CLINICA
 -- ============================================================================
 
-CREATE TABLE scheduling.practitioners (
-    id                  UUID PRIMARY KEY,
-    user_id             UUID NOT NULL UNIQUE REFERENCES security.users(id),
-    license_number      VARCHAR(64) NOT NULL UNIQUE,
-    specialty           VARCHAR(64) NOT NULL,
-    is_active           BOOLEAN NOT NULL DEFAULT TRUE
+CREATE TABLE clinica.pacientes (
+    id                          UUID PRIMARY KEY,
+    documento_identidad_hash    CHAR(64) NOT NULL UNIQUE,
+    documento_identidad_cifrado BYTEA NOT NULL,
+    nombres                     VARCHAR(100) NOT NULL,
+    apellidos                   VARCHAR(100) NOT NULL,
+    fecha_nacimiento            DATE NOT NULL,
+    sexo_biologico              VARCHAR(16) NOT NULL CHECK (sexo_biologico IN ('Femenino', 'Masculino', 'Intersexual', 'NoEspecificado')),
+    telefono_cifrado            BYTEA NOT NULL,
+    correo_cifrado              BYTEA,
+    nombre_acudiente            VARCHAR(200),
+    telefono_acudiente_cifrado  BYTEA,
+    creado_en                   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    actualizado_en              TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    version                     INTEGER NOT NULL DEFAULT 1
 );
 
-CREATE TABLE scheduling.operatories (
-    id                  UUID PRIMARY KEY,
-    code                VARCHAR(16) NOT NULL UNIQUE,
-    name                VARCHAR(64) NOT NULL,
-    is_active           BOOLEAN NOT NULL DEFAULT TRUE
+CREATE TABLE clinica.historias_clinicas (
+    id                      UUID PRIMARY KEY,
+    paciente_id             UUID NOT NULL UNIQUE REFERENCES clinica.pacientes(id),
+    alergias                JSONB NOT NULL DEFAULT '[]'::jsonb,
+    condiciones_sistemicas  JSONB NOT NULL DEFAULT '[]'::jsonb,
+    medicacion_actual       JSONB NOT NULL DEFAULT '[]'::jsonb,
+    tiene_alerta_riesgo     BOOLEAN NOT NULL DEFAULT FALSE,
+    resumen_alerta          VARCHAR(500),
+    actualizado_por         UUID NOT NULL REFERENCES seguridad.usuarios(id),
+    actualizado_en          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    version                 INTEGER NOT NULL DEFAULT 1
 );
 
-CREATE TABLE scheduling.appointments (
+CREATE TABLE clinica.catalogo_procedimientos (
+    id                      UUID PRIMARY KEY,
+    codigo_estandar         VARCHAR(24) NOT NULL UNIQUE,
+    especialidad            VARCHAR(48) NOT NULL,
+    nombre                  VARCHAR(160) NOT NULL,
+    duracion_base_min       SMALLINT NOT NULL CHECK (duracion_base_min > 0),
+    tarifa_base             NUMERIC(12, 2) NOT NULL CHECK (tarifa_base >= 0),
+    requiere_consentimiento BOOLEAN NOT NULL DEFAULT FALSE,
+    activo                  BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+CREATE TABLE clinica.planes_tratamiento (
     id                  UUID PRIMARY KEY,
-    patient_id          UUID NOT NULL REFERENCES clinical.patients(id),
-    practitioner_id     UUID NOT NULL REFERENCES scheduling.practitioners(id),
-    operatory_id        UUID NOT NULL REFERENCES scheduling.operatories(id),
-    starts_at           TIMESTAMPTZ NOT NULL,
-    ends_at             TIMESTAMPTZ NOT NULL,
-    status              VARCHAR(24) NOT NULL CHECK (status IN ('Scheduled', 'Confirmed', 'CheckedIn', 'InProgress', 'Completed', 'Cancelled', 'NoShow')),
-    cancellation_reason VARCHAR(255),
-    created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    paciente_id         UUID NOT NULL REFERENCES clinica.pacientes(id),
+    creado_por          UUID NOT NULL REFERENCES seguridad.usuarios(id),
+    titulo              VARCHAR(160) NOT NULL,
+    estado              VARCHAR(24) NOT NULL CHECK (estado IN ('Borrador', 'Propuesto', 'Aprobado', 'EnProgreso', 'Completado', 'Cancelado')),
+    total_estimado      NUMERIC(12, 2) NOT NULL DEFAULT 0,
+    creado_en           TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    aprobado_en         TIMESTAMPTZ,
+    version             INTEGER NOT NULL DEFAULT 1
+);
+
+CREATE TABLE clinica.items_plan_tratamiento (
+    id                      UUID PRIMARY KEY,
+    plan_tratamiento_id     UUID NOT NULL REFERENCES clinica.planes_tratamiento(id) ON DELETE CASCADE,
+    procedimiento_id        UUID NOT NULL REFERENCES clinica.catalogo_procedimientos(id),
+    numero_fase             SMALLINT NOT NULL DEFAULT 1 CHECK (numero_fase >= 1),
+    codigo_diente_fdi       SMALLINT CHECK (codigo_diente_fdi BETWEEN 11 AND 85),
+    superficies             VARCHAR(10),
+    precio_cotizado         NUMERIC(12, 2) NOT NULL CHECK (precio_cotizado >= 0),
+    estado                  VARCHAR(24) NOT NULL CHECK (estado IN ('Planificado', 'Programado', 'Completado', 'Cancelado'))
+);
+
+-- ============================================================================
+-- ESQUEMA: AGENDA
+-- ============================================================================
+
+CREATE TABLE agenda.odontologos (
+    id                  UUID PRIMARY KEY,
+    usuario_id          UUID NOT NULL UNIQUE REFERENCES seguridad.usuarios(id),
+    registro_profesional VARCHAR(64) NOT NULL UNIQUE,
+    especialidad        VARCHAR(64) NOT NULL,
+    activo              BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+CREATE TABLE agenda.operatorios (
+    id                  UUID PRIMARY KEY,
+    codigo              VARCHAR(16) NOT NULL UNIQUE,
+    nombre              VARCHAR(64) NOT NULL,
+    activo              BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+CREATE TABLE agenda.citas (
+    id                  UUID PRIMARY KEY,
+    paciente_id         UUID NOT NULL REFERENCES clinica.pacientes(id),
+    odontologo_id       UUID NOT NULL REFERENCES agenda.odontologos(id),
+    operatorio_id       UUID NOT NULL REFERENCES agenda.operatorios(id),
+    fecha_inicio        TIMESTAMPTZ NOT NULL,
+    fecha_fin           TIMESTAMPTZ NOT NULL,
+    estado              VARCHAR(24) NOT NULL CHECK (estado IN ('Programada', 'Confirmada', 'EnSala', 'EnAtencion', 'Completada', 'Cancelada', 'Inasistencia')),
+    motivo_cancelacion  VARCHAR(255),
+    creado_en           TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     version             INTEGER NOT NULL DEFAULT 1,
-    CHECK (ends_at > starts_at),
+    CHECK (fecha_fin > fecha_inicio),
     EXCLUDE USING gist (
-        practitioner_id WITH =,
-        tstzrange(starts_at, ends_at, '[)') WITH &&
-    ) WHERE (status NOT IN ('Cancelled', 'NoShow')),
+        odontologo_id WITH =,
+        tstzrange(fecha_inicio, fecha_fin, '[)') WITH &&
+    ) WHERE (estado NOT IN ('Cancelada', 'Inasistencia')),
     EXCLUDE USING gist (
-        operatory_id WITH =,
-        tstzrange(starts_at, ends_at, '[)') WITH &&
-    ) WHERE (status NOT IN ('Cancelled', 'NoShow'))
+        operatorio_id WITH =,
+        tstzrange(fecha_inicio, fecha_fin, '[)') WITH &&
+    ) WHERE (estado NOT IN ('Cancelada', 'Inasistencia'))
 );
 
 -- ============================================================================
--- CLINICAL ENCOUNTERS AND CHARTING
+-- ENCUENTROS CLINICOS Y ODONTOGRAMA
 -- ============================================================================
 
-CREATE TABLE clinical.clinical_encounters (
+CREATE TABLE clinica.encuentros_clinicos (
     id                  UUID PRIMARY KEY,
-    patient_id          UUID NOT NULL REFERENCES clinical.patients(id),
-    appointment_id      UUID UNIQUE REFERENCES scheduling.appointments(id),
-    practitioner_id     UUID NOT NULL REFERENCES scheduling.practitioners(id),
-    soap_subjective     TEXT NOT NULL,
-    soap_objective      TEXT NOT NULL,
-    soap_assessment     TEXT NOT NULL,
-    soap_plan           TEXT NOT NULL,
-    is_signed           BOOLEAN NOT NULL DEFAULT FALSE,
-    signed_at           TIMESTAMPTZ,
-    signature_hash      CHAR(64),
-    created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    paciente_id         UUID NOT NULL REFERENCES clinica.pacientes(id),
+    cita_id             UUID UNIQUE REFERENCES agenda.citas(id),
+    odontologo_id       UUID NOT NULL REFERENCES agenda.odontologos(id),
+    nota_subjetiva      TEXT NOT NULL,
+    nota_objetiva       TEXT NOT NULL,
+    nota_evaluacion     TEXT NOT NULL,
+    nota_plan           TEXT NOT NULL,
+    esta_firmado        BOOLEAN NOT NULL DEFAULT FALSE,
+    firmado_en          TIMESTAMPTZ,
+    hash_firma          CHAR(64),
+    creado_en           TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE TABLE clinical.odontogram_entries (
+CREATE TABLE clinica.registros_odontograma (
     id                  UUID PRIMARY KEY,
-    patient_id          UUID NOT NULL REFERENCES clinical.patients(id),
-    encounter_id        UUID NOT NULL REFERENCES clinical.clinical_encounters(id),
-    fdi_tooth_code      SMALLINT NOT NULL CHECK (fdi_tooth_code BETWEEN 11 AND 85),
-    surface             VARCHAR(12) NOT NULL CHECK (surface IN ('M', 'D', 'O', 'I', 'V', 'L', 'ROOT', 'WHOLE')),
-    condition_code      VARCHAR(32) NOT NULL,
-    clinical_notes      VARCHAR(255),
-    recorded_at         TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    paciente_id         UUID NOT NULL REFERENCES clinica.pacientes(id),
+    encuentro_id        UUID NOT NULL REFERENCES clinica.encuentros_clinicos(id),
+    codigo_diente_fdi   SMALLINT NOT NULL CHECK (codigo_diente_fdi BETWEEN 11 AND 85),
+    superficie          VARCHAR(12) NOT NULL CHECK (superficie IN ('M', 'D', 'O', 'I', 'V', 'L', 'RAIZ', 'COMPLETO')),
+    codigo_condicion    VARCHAR(32) NOT NULL,
+    notas_clinicas      VARCHAR(255),
+    registrado_en       TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE TABLE clinical.informed_consents (
+CREATE TABLE clinica.consentimientos_informados (
     id                  UUID PRIMARY KEY,
-    patient_id          UUID NOT NULL REFERENCES clinical.patients(id),
-    encounter_id        UUID NOT NULL REFERENCES clinical.clinical_encounters(id),
-    document_hash       CHAR(64) NOT NULL,
-    signer_name         VARCHAR(200) NOT NULL,
-    signer_relationship VARCHAR(32) NOT NULL CHECK (signer_relationship IN ('Patient', 'LegalGuardian')),
-    signed_at           TIMESTAMPTZ NOT NULL,
-    source_ip           INET
+    paciente_id         UUID NOT NULL REFERENCES clinica.pacientes(id),
+    encuentro_id        UUID NOT NULL REFERENCES clinica.encuentros_clinicos(id),
+    hash_documento      CHAR(64) NOT NULL,
+    nombre_firmante     VARCHAR(200) NOT NULL,
+    parentesco_firmante VARCHAR(32) NOT NULL CHECK (parentesco_firmante IN ('Paciente', 'TutorLegal')),
+    firmado_en          TIMESTAMPTZ NOT NULL,
+    ip_origen           INET
 );
 
 -- ============================================================================
--- INVENTORY AND STERILIZATION SCHEMA
+-- ESQUEMA: INVENTARIO Y ESTERILIZACION
 -- ============================================================================
 
-CREATE TABLE inventory.consumables (
+CREATE TABLE inventario.insumos (
     id                  UUID PRIMARY KEY,
     sku                 VARCHAR(48) NOT NULL UNIQUE,
-    name                VARCHAR(160) NOT NULL,
-    unit_of_measure     VARCHAR(24) NOT NULL,
-    minimum_stock       INTEGER NOT NULL DEFAULT 0 CHECK (minimum_stock >= 0)
+    nombre              VARCHAR(160) NOT NULL,
+    unidad_medida       VARCHAR(24) NOT NULL,
+    stock_minimo        INTEGER NOT NULL DEFAULT 0 CHECK (stock_minimo >= 0)
 );
 
-CREATE TABLE inventory.consumable_lots (
+CREATE TABLE inventario.lotes_insumos (
     id                  UUID PRIMARY KEY,
-    consumable_id       UUID NOT NULL REFERENCES inventory.consumables(id),
-    lot_number          VARCHAR(64) NOT NULL,
-    expiration_date     DATE NOT NULL,
-    quantity_available  NUMERIC(12, 3) NOT NULL CHECK (quantity_available >= 0),
-    UNIQUE (consumable_id, lot_number)
+    insumo_id           UUID NOT NULL REFERENCES inventario.insumos(id),
+    numero_lote         VARCHAR(64) NOT NULL,
+    fecha_vencimiento   DATE NOT NULL,
+    cantidad_disponible NUMERIC(12, 3) NOT NULL CHECK (cantidad_disponible >= 0),
+    UNIQUE (insumo_id, numero_lote)
 );
 
-CREATE TABLE inventory.sterilization_cycles (
-    id                  UUID PRIMARY KEY,
-    autoclave_code      VARCHAR(32) NOT NULL,
-    batch_code          VARCHAR(64) NOT NULL UNIQUE,
-    cycle_timestamp     TIMESTAMPTZ NOT NULL,
-    temperature_c       NUMERIC(5, 2) NOT NULL,
-    pressure_kpa        NUMERIC(6, 2) NOT NULL,
-    biological_ok       BOOLEAN NOT NULL,
-    expires_at          DATE NOT NULL,
-    operator_user_id    UUID NOT NULL REFERENCES security.users(id)
+CREATE TABLE inventario.ciclos_esterilizacion (
+    id                      UUID PRIMARY KEY,
+    codigo_autoclave        VARCHAR(32) NOT NULL,
+    codigo_lote             VARCHAR(64) NOT NULL UNIQUE,
+    fecha_ciclo             TIMESTAMPTZ NOT NULL,
+    temperatura_c           NUMERIC(5, 2) NOT NULL,
+    presion_kpa             NUMERIC(6, 2) NOT NULL,
+    indicador_biologico_ok  BOOLEAN NOT NULL,
+    fecha_expiracion        DATE NOT NULL,
+    usuario_operador_id     UUID NOT NULL REFERENCES seguridad.usuarios(id)
 );
 
-CREATE TABLE inventory.encounter_sterilizations (
-    encounter_id            UUID NOT NULL REFERENCES clinical.clinical_encounters(id),
-    sterilization_cycle_id  UUID NOT NULL REFERENCES inventory.sterilization_cycles(id),
-    attached_at             TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    PRIMARY KEY (encounter_id, sterilization_cycle_id)
+CREATE TABLE inventario.esterilizaciones_encuentro (
+    encuentro_id            UUID NOT NULL REFERENCES clinica.encuentros_clinicos(id),
+    ciclo_esterilizacion_id UUID NOT NULL REFERENCES inventario.ciclos_esterilizacion(id),
+    vinculado_en            TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    PRIMARY KEY (encuentro_id, ciclo_esterilizacion_id)
 );
 
 -- ============================================================================
--- BILLING SCHEMA
+-- ESQUEMA: FACTURACION
 -- ============================================================================
 
-CREATE TABLE billing.invoices (
+CREATE TABLE facturacion.facturas (
     id                  UUID PRIMARY KEY,
-    invoice_number      VARCHAR(32) NOT NULL UNIQUE,
-    patient_id          UUID NOT NULL REFERENCES clinical.patients(id),
-    status              VARCHAR(24) NOT NULL CHECK (status IN ('Draft', 'Issued', 'PartiallyPaid', 'Paid', 'Voided')),
+    numero_factura      VARCHAR(32) NOT NULL UNIQUE,
+    paciente_id         UUID NOT NULL REFERENCES clinica.pacientes(id),
+    estado              VARCHAR(24) NOT NULL CHECK (estado IN ('Borrador', 'Emitida', 'PagoParcial', 'Pagada', 'Anulada')),
     subtotal            NUMERIC(12, 2) NOT NULL CHECK (subtotal >= 0),
-    tax_amount          NUMERIC(12, 2) NOT NULL CHECK (tax_amount >= 0),
-    total_amount        NUMERIC(12, 2) NOT NULL CHECK (total_amount >= 0),
-    paid_amount         NUMERIC(12, 2) NOT NULL DEFAULT 0 CHECK (paid_amount >= 0),
-    issued_at           TIMESTAMPTZ,
+    impuestos           NUMERIC(12, 2) NOT NULL CHECK (impuestos >= 0),
+    total               NUMERIC(12, 2) NOT NULL CHECK (total >= 0),
+    monto_pagado        NUMERIC(12, 2) NOT NULL DEFAULT 0 CHECK (monto_pagado >= 0),
+    emitida_en          TIMESTAMPTZ,
     version             INTEGER NOT NULL DEFAULT 1
 );
 
-CREATE TABLE billing.invoice_lines (
-    id                  UUID PRIMARY KEY,
-    invoice_id          UUID NOT NULL REFERENCES billing.invoices(id) ON DELETE CASCADE,
-    plan_item_id        UUID REFERENCES clinical.treatment_plan_items(id),
-    description         VARCHAR(200) NOT NULL,
-    quantity            SMALLINT NOT NULL CHECK (quantity > 0),
-    unit_price          NUMERIC(12, 2) NOT NULL CHECK (unit_price >= 0),
-    line_total          NUMERIC(12, 2) NOT NULL CHECK (line_total >= 0)
+CREATE TABLE facturacion.lineas_factura (
+    id                      UUID PRIMARY KEY,
+    factura_id              UUID NOT NULL REFERENCES facturacion.facturas(id) ON DELETE CASCADE,
+    item_plan_id            UUID REFERENCES clinica.items_plan_tratamiento(id),
+    descripcion             VARCHAR(200) NOT NULL,
+    cantidad                SMALLINT NOT NULL CHECK (cantidad > 0),
+    precio_unitario         NUMERIC(12, 2) NOT NULL CHECK (precio_unitario >= 0),
+    total_linea             NUMERIC(12, 2) NOT NULL CHECK (total_linea >= 0)
 );
 
-CREATE TABLE billing.payments (
+CREATE TABLE facturacion.pagos (
     id                  UUID PRIMARY KEY,
-    invoice_id          UUID NOT NULL REFERENCES billing.invoices(id),
-    method              VARCHAR(24) NOT NULL CHECK (method IN ('Cash', 'Card', 'BankTransfer', 'Insurance')),
-    amount              NUMERIC(12, 2) NOT NULL CHECK (amount > 0),
-    reference_code      VARCHAR(64),
-    received_by         UUID NOT NULL REFERENCES security.users(id),
-    received_at         TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    factura_id          UUID NOT NULL REFERENCES facturacion.facturas(id),
+    metodo_pago         VARCHAR(24) NOT NULL CHECK (metodo_pago IN ('Efectivo', 'Tarjeta', 'Transferencia', 'Aseguradora')),
+    monto               NUMERIC(12, 2) NOT NULL CHECK (monto > 0),
+    codigo_referencia   VARCHAR(64),
+    recibido_por        UUID NOT NULL REFERENCES seguridad.usuarios(id),
+    recibido_en         TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 -- ============================================================================
--- PERFORMANCE INDEXES
+-- INDICES DE RENDIMIENTO
 -- ============================================================================
 
-CREATE INDEX idx_appointments_patient_time ON scheduling.appointments (patient_id, starts_at DESC);
-CREATE INDEX idx_encounters_patient_time ON clinical.clinical_encounters (patient_id, created_at DESC);
-CREATE INDEX idx_odontogram_patient_tooth ON clinical.odontogram_entries (patient_id, fdi_tooth_code, recorded_at DESC);
-CREATE INDEX idx_invoices_patient_status ON billing.invoices (patient_id, status);
-CREATE INDEX idx_audit_resource ON security.audit_logs (resource_type, resource_id, occurred_at_utc DESC);
+CREATE INDEX idx_citas_paciente_fecha ON agenda.citas (paciente_id, fecha_inicio DESC);
+CREATE INDEX idx_encuentros_paciente_fecha ON clinica.encuentros_clinicos (paciente_id, creado_en DESC);
+CREATE INDEX idx_odontograma_paciente_diente ON clinica.registros_odontograma (paciente_id, codigo_diente_fdi, registrado_en DESC);
+CREATE INDEX idx_facturas_paciente_estado ON facturacion.facturas (paciente_id, estado);
+CREATE INDEX idx_auditoria_recurso ON seguridad.registros_auditoria (tipo_recurso, recurso_id, ocurrido_en_utc DESC);

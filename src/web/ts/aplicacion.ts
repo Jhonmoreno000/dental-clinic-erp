@@ -1,3 +1,4 @@
+import { createIcons, icons } from "lucide";
 import {
   inicializarAnillosProgreso,
   inicializarAnimacionesScroll,
@@ -129,4 +130,5 @@ document.addEventListener("DOMContentLoaded", () => {
   inicializarRegistro();
   inicializarRecuperacion();
   inicializarPanelClinico();
+  createIcons({ icons });
 });

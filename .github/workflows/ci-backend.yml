@@ -37,7 +37,7 @@ jobs:
       - name: Verify solution presence
         id: check_sln
         run: |
-          if ls *.sln 1> /dev/null 2>&1 || ls src/*.sln 1> /dev/null 2>&1; then
+          if ls *.sln* 1> /dev/null 2>&1 || ls src/*.sln* 1> /dev/null 2>&1; then
             echo "exists=true" >> "$GITHUB_OUTPUT"
           else
             echo "exists=false" >> "$GITHUB_OUTPUT"

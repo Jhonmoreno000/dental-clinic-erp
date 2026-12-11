@@ -1,0 +1,14 @@
+* text=auto eol=lf
+
+*.cs text diff=csharp
+*.sql text
+*.md text
+*.yml text
+*.yaml text
+*.html text
+*.css text
+*.ts text
+*.json text
+
+*.ps1 text eol=crlf
+*.bat text eol=crlf

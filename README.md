@@ -70,15 +70,29 @@ flowchart LR
 
 ## Mapa de Documentación
 
-| Documento | Contenido | Norma / Enfoque |
-| :--- | :--- | :--- |
-| [01. Glosario del Dominio](docs/01-glossary.md) | Lenguaje ubicuo oficial del dominio odontológico | DDD Ubiquitous Language |
-| [02. Especificación de Requisitos (SRS)](docs/02-srs-requirements.md) | Requisitos funcionales (`FR-01`..`FR-16`) y no funcionales (`NFR-01`..`NFR-07`) | ISO/IEC/IEEE 29148 e ISO 25010 |
-| [03. Especificación de Casos de Uso](docs/03-use-cases.md) | Flujos clínicos y operativos (`UC-01`..`UC-06`) con precondiciones y excepciones | Trazabilidad SRS |
-| [04. Arquitectura, SOLID y Patrones](docs/04-architecture-and-patterns.md) | Capas, contextos delimitados, SOLID aplicado y ADRs | Clean Architecture y GoF |
-| [05. Seguridad y Cumplimiento](docs/05-security-and-compliance.md) | Clasificación PHI/PII, matriz RBAC, auditoría inmutable y modelo STRIDE | ISO 27001 y OWASP ASVS L2 |
-| [06. Modelo de Base de Datos](docs/06-database-model.md) | Modelo en 3FN, diagrama ER, particionamiento e indexación | PostgreSQL 16 |
-| [07. Esquema DDL PostgreSQL](docs/database/schema.sql) | Script SQL ejecutable con 5 esquemas aislados y restricciones de exclusión | DDL de producción |
+El cuerpo documental oficial está estructurado en `docs/` (consulta el [Índice General de Documentación](docs/00-indice-documentacion.md) para rutas de lectura por perfil):
+
+| # | Documento | Contenido | Norma / Enfoque |
+| :-: | :--- | :--- | :--- |
+| 00 | [Índice General](docs/00-indice-documentacion.md) | Mapa maestro y rutas de lectura por perfil técnico | Gobierno Documental |
+| 01 | [Glosario del Dominio](docs/01-glossary.md) | Lenguaje ubicuo oficial del dominio odontológico | DDD Ubiquitous Language |
+| 02 | [Especificación de Requisitos (SRS)](docs/02-srs-requirements.md) | Requisitos funcionales (`FR-01`..`FR-16`) y no funcionales (`NFR-01`..`NFR-07`) | ISO/IEC/IEEE 29148 e ISO 25010 |
+| 03 | [Especificación de Casos de Uso](docs/03-use-cases.md) | Flujos clínicos y operativos (`UC-01`..`UC-06`) con precondiciones y excepciones | Trazabilidad SRS |
+| 04 | [Arquitectura, SOLID y Patrones](docs/04-architecture-and-patterns.md) | Capas, contextos delimitados, SOLID aplicado y ADRs | Clean Architecture y GoF |
+| 05 | [Seguridad y Cumplimiento](docs/05-security-and-compliance.md) | Clasificación PHI/PII, matriz RBAC, auditoría inmutable y modelo STRIDE | ISO 27001 y OWASP ASVS L2 |
+| 06 | [Modelo de Base de Datos](docs/06-database-model.md) | Modelo en 3FN, diagrama ER, particionamiento e indexación | PostgreSQL 16 |
+| 07 | [Modelo de Negocio Clínico](docs/07-modelo-negocio-clinico.md) | 9 especialidades odontológicas, tarifación, aseguradoras y KPIs | Operación Clínica |
+| 08 | [Modelo C4 y Clases Backend](docs/08-arquitectura-c4-y-clases.md) | Diagramas C4 (niveles 1-3) y modelo de clases del dominio `.NET 10` | C4 Model y UML |
+| 09 | [Diagramas de Secuencia](docs/09-diagramas-secuencia.md) | Secuencias temporales de agendamiento, clínica y facturación | UML Sequence |
+| 10 | [Frontend y Rutas por Rol](docs/10-arquitectura-frontend-y-rutas.md) | Arquitectura HTML5/CSS3/TS y matriz de rutas protegidas por rol | WCAG 2.1 AA y RBAC |
+| 11 | [Motor Clínico y Reglas BDD](docs/11-motor-clinico-y-reglas-negocio.md) | Reglas `RN-01`..`RN-08`, máquina de estados y escenarios Gherkin | BDD / DDD |
+| 12 | [Manual Técnico y Despliegue](docs/12-manual-tecnico-despliegue.md) | Requisitos, variables de entorno, Docker y despliegue continuo | DevOps / CI-CD |
+| 13 | [Plan Maestro de Pruebas](docs/13-plan-maestro-pruebas.md) | Estrategia de pruebas unitarias, integración, seguridad y carga `k6` | ISO/IEC 25010 |
+| 14 | [Catálogo de Procedimientos](docs/14-catalogo-procedimientos-odontologicos.md) | Catálogo maestro por especialidad con duración y consentimiento | Dominio Odontológico |
+| 15 | [Matriz de Trazabilidad](docs/15-matriz-trazabilidad.md) | Trazabilidad `FR` -> `UC` -> `Tablas BD` -> `API` -> `Pruebas` | Auditoría QA |
+| 16 | [Manual de Usuario por Rol](docs/16-manual-usuario.md) | Guía operativa para Recepción, Odontólogo, Auxiliar y Facturación | Operación Clínica |
+| 17 | [Esquema DDL PostgreSQL 16](docs/database/schema.sql) | Script SQL ejecutable con 5 esquemas aislados y restricciones `EXCLUDE` | DDL de Producción |
+| 18 | [Contrato OpenAPI v3.0](docs/api/openapi.yaml) | Especificación formal de endpoints REST, parámetros y respuestas HTTP | OpenAPI 3.0.3 |
 
 ---
 

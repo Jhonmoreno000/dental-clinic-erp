@@ -5,19 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Consultorio Odontologico Especializado con Micro-Diseno de Sonrisa, Implantologia 3D, Bioseguridad Trazable y Recordatorios Automatizados.">
   <title>Clinica Odontologica Integral | Micro-Diseno y Especialidades</title>
+  <link rel="icon" type="image/svg+xml" href="assets/imagenes/icono-clinica.svg">
   <link rel="stylesheet" href="assets/estilos/estilos.css">
 </head>
 <body>
   <header class="encabezado">
     <nav class="contenedor barra-navegacion" aria-label="Navegacion principal">
       <a href="index.html" class="marca-clinica">
-        <span class="marca-distintivo" aria-hidden="true">CD</span>
+        <img src="assets/imagenes/icono-clinica.svg" class="icono-marca" alt="Logo Clinica Dental Integral">
         <span>Clinica Dental Integral</span>
       </a>
       <ul class="enlaces-nav">
         <li><a href="#microdisenos">Micro-Disenos</a></li>
         <li><a href="#especialidades">Especialidades</a></li>
-        <li><a href="#video-clinico">Flujo Digital</a></li>
+        <li><a href="#flujo-digital">Flujo Digital</a></li>
         <li><a href="#ubicacion">Ubicacion</a></li>
       </ul>
       <div class="acciones-nav">
@@ -67,10 +68,10 @@
       <div class="contenedor rejilla-microdiseno">
         <div class="revelar-scroll">
           <div class="comparador-dsd">
-            <img src="assets/imagenes/microdiseno-dental.jpg" alt="Micro-diseno dental con carillas ceramicas de alta precision">
-            <img id="capa-antes" class="capa-antes" src="assets/imagenes/microdiseno-dental.jpg" alt="Estado previo al calibrado de micro-diseno">
+            <img src="assets/imagenes/microdiseno-dental.jpg" alt="Micro-diseno dental finalizado con carillas ceramicas">
+            <img id="capa-antes" class="capa-antes" src="assets/imagenes/dsd-escaneo-previo.jpg" alt="Escaneo intraoral 3D y grilla aurea previa al micro-diseno">
           </div>
-          <label for="control-comparador" class="metrica-etiqueta">Desliza para comparar calibrado previo vs micro-diseno finalizado</label>
+          <label for="control-comparador" class="metrica-etiqueta">Desliza para comparar Escaneo Digital 3D vs Micro-Diseno Ceramico Finalizado</label>
           <input id="control-comparador" class="control-comparador" type="range" min="0" max="100" value="50">
         </div>
         <div class="revelar-scroll">
@@ -122,24 +123,27 @@
             <p>Aparatologia fija, alineadores secuenciales y odontopediatria preventiva.</p>
           </article>
         </div>
-        <div class="marco-visual-hero revelar-scroll" style="margin-top: 2.5rem; max-height: 420px;">
-          <img src="assets/imagenes/implantologia-3d.jpg" alt="Visualizacion 3D de implante dental y restauracion endodontica">
-        </div>
       </div>
     </section>
 
-    <section id="video-clinico" class="seccion seccion-alterna">
+    <section id="flujo-digital" class="seccion seccion-alterna">
       <div class="contenedor">
         <div class="encabezado-seccion revelar-scroll">
-          <span class="insignia-especialidad">Protocolo Operatorio</span>
-          <h2>Video demostrativo del flujo clinico digital</h2>
-          <p>Recorrido visual por el protocolo de atencion: recepcion, esterilizacion trazable, odontograma FDI y rehabilitacion digital.</p>
+          <span class="insignia-especialidad">Secuencia Animada Frame a Frame</span>
+          <h2>Recorrido del flujo clinico digital</h2>
+          <p id="descripcion-frame">Frame 1 de 4: Escaneo intraoral 3D y proporcion aurea antes de la restauracion.</p>
         </div>
-        <div class="marco-video revelar-scroll">
-          <video controls preload="metadata" poster="assets/imagenes/clinica-operatorio.jpg">
-            <source src="assets/videos/flujo-clinico-dental.mp4" type="video/mp4">
-            Tu navegador no soporta reproduccion de video HTML5. Puedes revisar el flujo clinico en las secciones de especialidad.
-          </video>
+        <div class="visor-frames revelar-scroll">
+          <img id="imagen-frame-actual" src="assets/imagenes/dsd-escaneo-previo.jpg" alt="Frame del flujo clinico odontologico">
+          <div class="barra-controles-frame">
+            <div class="lista-frames-btn" role="group" aria-label="Frames del flujo digital">
+              <button type="button" class="boton-frame activo" data-frame="0">1. Escaneo 3D</button>
+              <button type="button" class="boton-frame" data-frame="1">2. Micro-Diseno</button>
+              <button type="button" class="boton-frame" data-frame="2">3. Implantologia</button>
+              <button type="button" class="boton-frame" data-frame="3">4. Operatorio</button>
+            </div>
+            <button id="boton-reproducir-frames" type="button" class="boton boton-primario">Pausar Animacion</button>
+          </div>
         </div>
       </div>
     </section>

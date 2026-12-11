@@ -1,55 +1,55 @@
-# Database Architecture and Relational Model
+# Arquitectura de Base de Datos y Modelo Relacional
 
-## 1. Design Principles
+## 1. Principios de Diseño
 
-- **Normalization**: Third Normal Form (3NF) across transactional entities to eliminate update anomalies, paired with versioned JSONB snapshots only where clinical chart flexibility is required (e.g., six-point periodontal measurements).
-- **Schema Isolation**: Logical separation into five PostgreSQL schemas matching the Modular Monolith bounded contexts: `security`, `clinical`, `scheduling`, `inventory`, `billing`.
-- **Primary Keys**: `UUID` (application-generated UUIDv7 for time-ordered B-tree index locality).
-- **Temporal Precision**: All timestamps stored as `TIMESTAMPTZ` in UTC.
-- **Optimistic Concurrency**: Mutable aggregate roots include an integer `version` column checked on every update.
-- **Soft Delete vs. Immutability**: Clinical encounters, signed consents, odontogram snapshots, invoices, and audit logs are never hard-deleted.
+- **Normalización**: Tercera Forma Normal (3FN) en todas las entidades transaccionales para eliminar anomalías de actualización, combinada con `JSONB` versionado únicamente donde la flexibilidad clínica lo requiere (ej. mediciones periodontales de seis sitios).
+- **Aislamiento por Esquemas**: Separación lógica en cinco esquemas PostgreSQL alineados con los contextos delimitados del Monolito Modular: `security`, `clinical`, `scheduling`, `inventory` y `billing`.
+- **Llaves Primarias**: `UUID` (UUIDv7 generado en aplicación para localidad temporal en índices B-tree).
+- **Precisión Temporal**: Todas las marcas de tiempo almacenadas como `TIMESTAMPTZ` en UTC.
+- **Concurrencia Optimista**: Las raíces de agregado mutables incluyen una columna entera `version` verificada en cada actualización.
+- **Inmutabilidad frente a Borrado Lógico**: Los encuentros clínicos, consentimientos firmados, instantáneas de odontograma, facturas y registros de auditoría nunca se eliminan físicamente.
 
-## 2. Entity-Relationship Overview
+## 2. Diagrama Entidad-Relación (Vista General)
 
 ```mermaid
 erDiagram
-    PATIENT ||--o{ MEDICAL_HISTORY : "has"
-    PATIENT ||--o{ APPOINTMENT : "books"
-    PATIENT ||--o{ TREATMENT_PLAN : "receives"
-    PATIENT ||--o{ CLINICAL_ENCOUNTER : "attends"
-    PATIENT ||--o{ INVOICE : "billed"
+    PATIENT ||--o{ MEDICAL_HISTORY : "posee"
+    PATIENT ||--o{ APPOINTMENT : "agenda"
+    PATIENT ||--o{ TREATMENT_PLAN : "recibe"
+    PATIENT ||--o{ CLINICAL_ENCOUNTER : "atiende"
+    PATIENT ||--o{ INVOICE : "factura"
 
-    PRACTITIONER ||--o{ APPOINTMENT : "assigned"
-    PRACTITIONER ||--o{ CLINICAL_ENCOUNTER : "performs"
-    OPERATORY ||--o{ APPOINTMENT : "hosts"
+    PRACTITIONER ||--o{ APPOINTMENT : "asignado"
+    PRACTITIONER ||--o{ CLINICAL_ENCOUNTER : "ejecuta"
+    OPERATORY ||--o{ APPOINTMENT : "aloja"
 
-    APPOINTMENT ||--o| CLINICAL_ENCOUNTER : "initiates"
-    TREATMENT_PLAN ||--|{ TREATMENT_PLAN_ITEM : "contains"
-    PROCEDURE_CATALOG ||--o{ TREATMENT_PLAN_ITEM : "defines"
+    APPOINTMENT ||--o| CLINICAL_ENCOUNTER : "origina"
+    TREATMENT_PLAN ||--|{ TREATMENT_PLAN_ITEM : "contiene"
+    PROCEDURE_CATALOG ||--o{ TREATMENT_PLAN_ITEM : "define"
 
-    CLINICAL_ENCOUNTER ||--o{ ODONTOGRAM_ENTRY : "records"
-    CLINICAL_ENCOUNTER ||--o{ INFORMED_CONSENT : "requires"
-    CLINICAL_ENCOUNTER ||--o{ ENCOUNTER_STERILIZATION : "traces"
-    STERILIZATION_CYCLE ||--o{ ENCOUNTER_STERILIZATION : "used_in"
+    CLINICAL_ENCOUNTER ||--o{ ODONTOGRAM_ENTRY : "registra"
+    CLINICAL_ENCOUNTER ||--o{ INFORMED_CONSENT : "exige"
+    CLINICAL_ENCOUNTER ||--o{ ENCOUNTER_STERILIZATION : "traza"
+    STERILIZATION_CYCLE ||--o{ ENCOUNTER_STERILIZATION : "usado_en"
 
-    INVOICE ||--|{ INVOICE_LINE : "itemizes"
-    INVOICE ||--o{ PAYMENT : "settled_by"
+    INVOICE ||--|{ INVOICE_LINE : "detalla"
+    INVOICE ||--o{ PAYMENT : "saldada_por"
 ```
 
-## 3. Schema Summary
+## 3. Resumen de Esquemas
 
-| Schema | Core Tables | Responsibility |
+| Esquema | Tablas Principales | Responsabilidad |
 | :--- | :--- | :--- |
-| `security` | `users`, `roles`, `user_roles`, `audit_logs` | Authentication, RBAC, hash-chained audit trail |
-| `clinical` | `patients`, `medical_histories`, `procedure_catalog`, `treatment_plans`, `treatment_plan_items`, `clinical_encounters`, `odontogram_entries`, `informed_consents`, `prescriptions` | Patient EHR, charting, treatment planning, clinical execution |
-| `scheduling` | `practitioners`, `operatories`, `appointments` | Provider schedules, chair allocation, conflict prevention |
-| `inventory` | `consumables`, `consumable_lots`, `sterilization_cycles`, `encounter_sterilizations` | Lot/expiration stock control and autoclave traceability |
-| `billing` | `invoices`, `invoice_lines`, `payments` | Itemized billing, insurance co-pay, split payments |
+| `security` | `users`, `roles`, `user_roles`, `audit_logs` | Autenticación, RBAC y pista de auditoría encadenada |
+| `clinical` | `patients`, `medical_histories`, `procedure_catalog`, `treatment_plans`, `treatment_plan_items`, `clinical_encounters`, `odontogram_entries`, `informed_consents` | HCE del paciente, odontograma, planes y ejecución clínica |
+| `scheduling` | `practitioners`, `operatories`, `appointments` | Agenda de profesionales, sillones y prevención de conflictos |
+| `inventory` | `consumables`, `consumable_lots`, `sterilization_cycles`, `encounter_sterilizations` | Control de insumos por lote/vencimiento y trazabilidad de autoclave |
+| `billing` | `invoices`, `invoice_lines`, `payments` | Facturación detallada, copagos y pagos parciales |
 
-## 4. Indexing and Concurrency Strategy
+## 4. Estrategia de Indexación y Concurrencia
 
-- **Double-Booking Prevention**: Exclusion constraints (`EXCLUDE USING gist`) or composite partial unique indexes on `scheduling.appointments` over `(practitioner_id, tstzrange(starts_at, ends_at))` and `(operatory_id, tstzrange(starts_at, ends_at))` where `status NOT IN ('Cancelled', 'NoShow')`.
-- **Patient Lookup**: Unique index on `clinical.patients(national_id_hash)` and trigram (`pg_trgm`) index on normalized patient name.
-- **Audit Log Retention**: Range partitioning on `security.audit_logs(occurred_at_utc)` by month for archival and fast compliance queries.
+- **Prevención de Doble Reserva**: Restricciones de exclusión (`EXCLUDE USING gist`) en `scheduling.appointments` sobre `(practitioner_id, tstzrange(starts_at, ends_at))` y `(operatory_id, tstzrange(starts_at, ends_at))` cuando `status NOT IN ('Cancelled', 'NoShow')`.
+- **Búsqueda de Pacientes**: Índice único sobre `clinical.patients(national_id_hash)` e índice trigrama (`pg_trgm`) para búsqueda rápida por nombre.
+- **Retención de Auditoría**: Particionamiento por rango mensual sobre `security.audit_logs(occurred_at_utc)` para archivado y consultas de cumplimiento ágiles.
 
-See [schema.sql](database/schema.sql) for the complete PostgreSQL 16 DDL implementation.
+Consulta el script completo de PostgreSQL 16 en [schema.sql](database/schema.sql).

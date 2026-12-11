@@ -1,0 +1,74 @@
+name: Quality Gates and Documentation CI
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  validate-commits:
+    name: Validate Conventional Commits
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate commit message format
+        run: |
+          BASE_SHA="${{ github.event.pull_request.base.sha }}"
+          HEAD_SHA="${{ github.event.pull_request.head.sha }}"
+          PATTERN="^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9-]+\))?: [a-z0-9].{5,72}$"
+          while IFS= read -r line; do
+            HASH=$(echo "$line" | cut -d' ' -f1)
+            MSG=$(echo "$line" | cut -d' ' -f2-)
+            if [[ ! "$MSG" =~ $PATTERN ]] && [[ ! "$MSG" =~ ^Merge\ branch ]]; then
+              echo "ERROR: Invalid commit message in $HASH: $MSG"
+              exit 1
+            fi
+          done < <(git log --format="%H %s" "$BASE_SHA..$HEAD_SHA")
+
+  validate-docs-and-standards:
+    name: Validate Documentation and Hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check for trailing whitespace and missing EOF newlines
+        run: |
+          python3 -c '
+          import pathlib, sys
+          errors = []
+          for p in pathlib.Path(".").rglob("*"):
+              if p.is_file() and ".git" not in p.parts and p.suffix in {".md", ".yml", ".yaml", ".sql", ".cs", ".html", ".css", ".ts"}:
+                  data = p.read_text(encoding="utf-8")
+                  if data and not data.endswith("\n"):
+                      errors.append(f"Missing trailing newline: {p}")
+                  for i, line in enumerate(data.splitlines(), 1):
+                      if line.endswith(" ") or line.endswith("\t"):
+                          errors.append(f"Trailing whitespace at {p}:{i}")
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print("All checked files pass hygiene rules.")
+          '
+
+      - name: Markdown lint check
+        uses: DavidAnson/markdownlint-cli2-action@v16
+        with:
+          globs: |
+            *.md
+            docs/**/*.md
+            .github/**/*.md

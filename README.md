@@ -1,52 +1,103 @@
-# Dental Clinic ERP and Clinical Management System
+<div align="center">
 
-Enterprise-grade clinical, operational, and financial management platform designed for multi-specialty dental clinics. The system enforces strict clinical traceability, ISO-aligned software engineering standards, Clean Architecture boundaries, and defense-in-depth security controls for Electronic Health Records (EHR).
+# Dental Clinic ERP -- Plataforma de Gestión Clínica Odontológica
 
-## System Scope
+**Sistema empresarial integral para consultorios y clínicas odontológicas multi-especialidad**
 
-The platform supports end-to-end clinical workflows across all dental specialties:
+[![Estado](https://img.shields.io/badge/Estado-Fase%20Documentación%20v0.1.1-0A66C2?style=for-the-badge)](#estado-del-proyecto)
+[![Arquitectura](https://img.shields.io/badge/Arquitectura-Clean%20Architecture%20%2B%20DDD-1E293B?style=for-the-badge)](docs/04-architecture-and-patterns.md)
+[![Backend](https://img.shields.io/badge/Backend-.NET%2010%20%7C%20C%23-512BD4?style=for-the-badge)](#stack-tecnológico)
+[![Base de Datos](https://img.shields.io/badge/PostgreSQL-16%20%7C%203FN-336791?style=for-the-badge)](docs/06-database-model.md)
+[![Seguridad](https://img.shields.io/badge/Seguridad-ISO%2027001%20%7C%20OWASP%20ASVS-0F766E?style=for-the-badge)](docs/05-security-and-compliance.md)
 
-- **Patient Administration and EHR**: Demographics, medical history, allergies, systemic alerts, and digital informed consent.
-- **Clinical Charting**: Interactive FDI-notation odontogram, periodontogram, diagnostic findings, and radiographic attachment metadata.
-- **Treatment Planning and Procedures**: Multi-phase treatment plans across general dentistry, endodontics, periodontics, orthodontics, oral surgery, prosthodontics, and pediatric dentistry.
-- **Scheduling and Chair Management**: Practitioner availability, operatory/chair allocation, appointment lifecycle, and automated reminders.
-- **Billing, Insurance, and Payments**: Itemized procedure invoicing, partial payments, insurance claim tracking, and fiscal receipts.
-- **Inventory and Sterilization**: Dental consumable stock tracking, lot/expiration control, and autoclave sterilization cycle logs.
+[Alcance Clínico](#alcance-del-sistema) | [Arquitectura](#arquitectura-y-flujo-de-datos) | [Documentación](#mapa-de-documentación) | [Base de Datos](#modelo-de-datos) | [Flujo Git](#flujo-de-trabajo-y-calidad)
 
-## Target Technology Stack
+</div>
 
-| Layer | Technology | Rationale |
+---
+
+## Propósito del Proyecto
+
+Plataforma clínica, operativa y financiera diseñada bajo estándares de ingeniería de software empresarial para gestionar todos los procedimientos de un consultorio odontológico con trazabilidad clínica completa, control de infecciones, cumplimiento normativo y auditoría inmutable de Historia Clínica Electrónica (HCE).
+
+---
+
+## Alcance del Sistema
+
+| Módulo | Capacidades Principales | Especialidades y Procesos Cubiertos |
 | :--- | :--- | :--- |
-| **Backend API** | C# / .NET 10 (ASP.NET Core Web API) | Strong static typing, high throughput, native DI, long-term enterprise support |
-| **Architecture** | Clean Architecture + Modular Monolith + CQRS | Strict dependency inversion, domain isolation, and clear bounded contexts |
-| **Persistence** | PostgreSQL 16 + Entity Framework Core + Dapper | ACID compliance, relational integrity, JSONB for clinical charting, and row-level concurrency |
-| **Frontend** | Semantic HTML5, Modern CSS3, TypeScript | Zero-bloat standards-compliant UI with accessible clinical charting |
-| **CI/CD** | GitHub Actions | Automated commit validation, documentation linting, and build/test gates |
+| **Historia Clínica (HCE)** | Registro de pacientes, anamnesis médica, alertas sistémicas y consentimiento informado digital | Alergias, patologías crónicas, medicación actual y firma electrónica previa a procedimientos invasivos |
+| **Odontograma y Periodontograma** | Diagrama dental bajo norma ISO 3950 (FDI) con instantáneas inmutables por encuentro clínico | Odontología general, periodoncia (6 sitios por diente), endodoncia y metadata radiográfica (SHA-256) |
+| **Planes de Tratamiento** | Presupuestos por fases clínicas vinculados a hallazgos del odontograma y catálogo estandarizado | Operatoria, endodoncia, cirugía oral, implantología, ortodoncia, prostodoncia y odontopediatría |
+| **Agenda y Sillones** | Asignación de odontólogos y unidades dentales con prevención física de traslapes en base de datos | Máquina de estados (`Scheduled` -> `Confirmed` -> `CheckedIn` -> `InProgress` -> `Completed`) |
+| **Esterilización e Inventario** | Trazabilidad de lotes de autoclave vinculados al encuentro clínico y descuento de insumos | Control de caducidad, lotes por SKU, indicadores biológicos y stock mínimo |
+| **Facturación y Seguros** | Facturación detallada por procedimiento ejecutado, copagos de aseguradoras y pagos mixtos | Pagos parciales, múltiples métodos de pago y conciliación contable |
 
-## Engineering Standards and Compliance
+---
 
-- **Requirements Engineering**: ISO/IEC/IEEE 29148
-- **Software Quality Model**: ISO/IEC 25010
-- **Information Security**: ISO/IEC 27001 and OWASP ASVS Level 2
-- **Design Principles**: SOLID, Domain-Driven Design (DDD), and Gang of Four (GoF) Patterns
+## Stack Tecnológico
 
-## Documentation Index
+| Capa | Tecnología | Justificación Técnica |
+| :--- | :--- | :--- |
+| **Backend API** | **C# / .NET 10** (ASP.NET Core Web API) | Tipado estático estricto, alto rendimiento, inyección de dependencias nativa y soporte empresarial LTS |
+| **Arquitectura** | **Clean Architecture + Monolito Modular + CQRS** | Inversión de dependencias, aislamiento por contextos delimitados y transacciones ACID consistentes |
+| **Persistencia** | **PostgreSQL 16 + EF Core + Dapper** | Integridad relacional en 3FN, restricciones `EXCLUDE USING gist`, `JSONB` clínico y concurrencia optimista |
+| **Frontend** | **HTML5 Semántico + CSS3 + TypeScript** | Interfaz accesible (WCAG 2.1 AA), ligera y optimizada para registro clínico rápido por teclado |
+| **CI/CD** | **GitHub Actions** | Validación automática de commits convencionales, linting documental y compilación en modo Release |
 
-1. [Domain Glossary (Ubiquitous Language)](docs/01-glossary.md)
-2. [Software Requirements Specification (SRS)](docs/02-srs-requirements.md)
-3. [Use Case Specifications](docs/03-use-cases.md)
-4. [Architecture, SOLID, and Design Patterns](docs/04-architecture-and-patterns.md)
-5. [Security Architecture and Compliance](docs/05-security-and-compliance.md)
-6. [Database Model and Normalization](docs/06-database-model.md)
-7. [PostgreSQL DDL Schema](docs/database/schema.sql)
+---
 
-## Repository Structure
+## Arquitectura y Flujo de Datos
+
+El sistema implementa un **Monolito Modular** con separación estricta de capas donde todas las dependencias apuntan hacia el núcleo del dominio:
+
+```mermaid
+flowchart LR
+    UI["Presentación\n(REST API / HTML5-TS)"] --> APP["Aplicación\n(CQRS Handlers / Puertos)"]
+    APP --> DOM["Dominio\n(Entidades / Agregados / Eventos)"]
+    INF["Infraestructura\n(PostgreSQL / Cifrado / Almacenamiento)"] --> APP
+    INF --> DOM
+```
+
+### Estándares de Ingeniería Aplicados
+
+- **Ingeniería de Requisitos**: ISO/IEC/IEEE 29148 (trazabilidad completa entre requisitos y casos de uso).
+- **Calidad de Software**: ISO/IEC 25010 (rendimiento, fiabilidad, seguridad, mantenibilidad, usabilidad y portabilidad).
+- **Seguridad de la Información**: ISO/IEC 27001 y OWASP ASVS Nivel 2 (Argon2id, MFA, RBAC, cifrado AES-256-GCM y auditoría encadenada por SHA-256).
+- **Principios y Patrones**: SOLID, Domain-Driven Design (DDD), Aggregate Root, Unit of Work + Outbox, Strategy, State y Factory Method.
+
+---
+
+## Mapa de Documentación
+
+| Documento | Contenido | Norma / Enfoque |
+| :--- | :--- | :--- |
+| [01. Glosario del Dominio](docs/01-glossary.md) | Lenguaje ubicuo oficial del dominio odontológico | DDD Ubiquitous Language |
+| [02. Especificación de Requisitos (SRS)](docs/02-srs-requirements.md) | Requisitos funcionales (`FR-01`..`FR-16`) y no funcionales (`NFR-01`..`NFR-07`) | ISO/IEC/IEEE 29148 e ISO 25010 |
+| [03. Especificación de Casos de Uso](docs/03-use-cases.md) | Flujos clínicos y operativos (`UC-01`..`UC-06`) con precondiciones y excepciones | Trazabilidad SRS |
+| [04. Arquitectura, SOLID y Patrones](docs/04-architecture-and-patterns.md) | Capas, contextos delimitados, SOLID aplicado y ADRs | Clean Architecture y GoF |
+| [05. Seguridad y Cumplimiento](docs/05-security-and-compliance.md) | Clasificación PHI/PII, matriz RBAC, auditoría inmutable y modelo STRIDE | ISO 27001 y OWASP ASVS L2 |
+| [06. Modelo de Base de Datos](docs/06-database-model.md) | Modelo en 3FN, diagrama ER, particionamiento e indexación | PostgreSQL 16 |
+| [07. Esquema DDL PostgreSQL](docs/database/schema.sql) | Script SQL ejecutable con 5 esquemas aislados y restricciones de exclusión | DDL de producción |
+
+---
+
+## Modelo de Datos
+
+La base de datos separa los contextos en cinco esquemas lógicos dentro de PostgreSQL 16: `security`, `clinical`, `scheduling`, `inventory` y `billing`.
+
+<details>
+<summary>Ver estructura completa del repositorio</summary>
 
 ```text
 .
 ├── .github/
 │   ├── ISSUE_TEMPLATE/
+│   │   ├── bug_report.md
+│   │   └── feature_request.md
 │   ├── workflows/
+│   │   ├── ci-backend.yml
+│   │   └── ci-quality-gates.yml
 │   └── PULL_REQUEST_TEMPLATE.md
 ├── docs/
 │   ├── database/
@@ -60,10 +111,41 @@ The platform supports end-to-end clinical workflows across all dental specialtie
 ├── .editorconfig
 ├── .gitattributes
 ├── .gitignore
+├── .markdownlint.json
 ├── CONTRIBUTING.md
 └── README.md
 ```
 
-## Branching and Contribution Workflow
+</details>
 
-This repository follows **GitFlow** and **Conventional Commits**. All work must be performed on dedicated feature, documentation, or fix branches and integrated via pull requests into `develop`. See [CONTRIBUTING.md](CONTRIBUTING.md) for commit granularity and review rules.
+---
+
+## Flujo de Trabajo y Calidad
+
+El repositorio opera bajo **GitFlow** y **Commits Atómicos** (un cambio lógico por commit, sin commits monolíticos, y con validación automática mediante GitHub Actions):
+
+```mermaid
+gitGraph
+    commit id: "chore(repo): base"
+    branch develop
+    checkout develop
+    branch docs/srs
+    commit id: "docs(srs): iso-29148"
+    commit id: "docs(uc): casos de uso"
+    checkout develop
+    merge docs/srs
+    checkout main
+    merge develop tag: "v0.1.1-docs"
+```
+
+Consulta las reglas de ramas, formato de commits y lista de verificación de Pull Requests en [CONTRIBUTING.md](CONTRIBUTING.md).
+
+---
+
+## Estado del Proyecto
+
+| Fase | Estado | Entregable |
+| :--- | :--- | :--- |
+| **Fase 1: Ingeniería y Documentación** | Completada | SRS, Casos de Uso, Arquitectura, Seguridad, Modelo ER y DDL PostgreSQL |
+| **Fase 2: Esqueleto Clean Architecture** | Pendiente | Solución `.NET 10` (`Domain`, `Application`, `Infrastructure`, `Api`) y pruebas unitarias |
+| **Fase 3: Módulos Clínicos y Frontend** | Pendiente | API REST, odontograma interactivo en HTML5/CSS3/TS y migraciones EF Core |

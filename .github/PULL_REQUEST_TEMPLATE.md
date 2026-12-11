@@ -1,20 +1,22 @@
-## Summary
+# Pull Request
 
-Describe the technical scope of the change and reference the related requirement or issue identifier.
+## Resumen del Cambio
 
-## Change Type
+Describe el alcance técnico del cambio y referencia el requisito o incidente asociado.
 
-- [ ] Feature (`feat`)
-- [ ] Bug fix (`fix`)
-- [ ] Documentation (`docs`)
-- [ ] Refactoring (`refactor`)
+## Tipo de Cambio
+
+- [ ] Nueva funcionalidad (`feat`)
+- [ ] Corrección de defecto (`fix`)
+- [ ] Documentación (`docs`)
+- [ ] Refactorización (`refactor`)
 - [ ] CI / Build (`ci`, `build`)
-- [ ] Security hardening (`fix(security)`)
+- [ ] Endurecimiento de seguridad (`fix(security)`)
 
-## Architecture and Quality Checklist
+## Lista de Verificación Técnica
 
-- [ ] Changes adhere to Clean Architecture dependency rules and SOLID principles.
-- [ ] Commits are atomic, scoped, and follow Conventional Commits without non-technical noise.
-- [ ] No secrets, credentials, or sensitive patient data are included.
-- [ ] Relevant documentation and database schemas have been updated if applicable.
-- [ ] All CI checks pass locally and in GitHub Actions.
+- [ ] Los cambios respetan las reglas de dependencia de Clean Architecture y los principios SOLID.
+- [ ] Los commits son atómicos, con alcance definido y siguen Conventional Commits.
+- [ ] No se incluyen secretos, credenciales ni datos sensibles de pacientes.
+- [ ] Se actualizó la documentación y el esquema de base de datos cuando aplica.
+- [ ] Todas las validaciones de CI pasan en GitHub Actions.

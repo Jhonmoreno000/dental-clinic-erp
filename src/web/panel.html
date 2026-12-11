@@ -25,13 +25,25 @@
   <div class="layout-dashboard">
     <aside class="barra-lateral" aria-label="Menu del consultorio">
       <span class="barra-lateral-titulo">Menu Principal</span>
-      <button type="button" class="nav-lateral-btn activo" data-vista="vista-resumen">Resumen General</button>
-      <button type="button" class="nav-lateral-btn" data-vista="vista-citas">Agenda y WhatsApp</button>
-      <button type="button" class="nav-lateral-btn" data-vista="vista-finanzas">Finanzas y Facturas</button>
-      <button type="button" class="nav-lateral-btn" data-vista="vista-odontograma">Mapa Dental</button>
+      <button type="button" class="nav-lateral-btn activo" data-vista="vista-resumen">
+        <i data-lucide="layout-dashboard" class="icono-lucide"></i><span>Resumen General</span>
+      </button>
+      <button type="button" class="nav-lateral-btn" data-vista="vista-citas">
+        <i data-lucide="calendar-clock" class="icono-lucide"></i><span>Agenda y WhatsApp</span>
+      </button>
+      <button type="button" class="nav-lateral-btn" data-vista="vista-finanzas">
+        <i data-lucide="wallet" class="icono-lucide"></i><span>Finanzas y Facturas</span>
+      </button>
+      <button type="button" class="nav-lateral-btn" data-vista="vista-odontograma">
+        <i data-lucide="smile" class="icono-lucide"></i><span>Mapa Dental</span>
+      </button>
       <hr style="border: 0; border-top: 1px solid var(--color-borde); margin: 0.5rem 0;">
-      <button id="btn-abrir-modal-cita" class="boton boton-panel-acento" type="button" style="width: 100%;">+ Agendar Cita</button>
-      <button id="btn-abrir-modal-paciente" class="boton boton-secundario" type="button" style="width: 100%;">+ Nuevo Paciente</button>
+      <button id="btn-abrir-modal-cita" class="boton boton-panel-acento" type="button" style="width: 100%;">
+        <i data-lucide="calendar-plus" class="icono-lucide"></i><span>Agendar Cita</span>
+      </button>
+      <button id="btn-abrir-modal-paciente" class="boton boton-secundario" type="button" style="width: 100%;">
+        <i data-lucide="user-plus" class="icono-lucide"></i><span>Nuevo Paciente</span>
+      </button>
     </aside>
 
     <main class="contenido-dashboard">
@@ -61,17 +73,31 @@
           </article>
         </div>
 
-        <article class="tarjeta" style="margin-bottom: 1.5rem;">
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;">
-            <div>
-              <span class="insignia-especialidad">Proyeccion Financiera</span>
-              <h2>Ingresos Reales vs Proyeccion de Consultas</h2>
+        <div class="rejilla-graficas">
+          <article class="tarjeta">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem;">
+              <div>
+                <span class="insignia-especialidad">Proyeccion Financiera</span>
+                <h2>Ingresos Reales vs Proyeccion</h2>
+              </div>
+              <button id="boton-cargar-alertas" class="boton boton-secundario" type="button">
+                <i data-lucide="refresh-cw" class="icono-lucide"></i><span>Actualizar</span>
+              </button>
             </div>
-            <button id="boton-cargar-alertas" class="boton boton-secundario" type="button">Actualizar Recordatorios</button>
-          </div>
-          <p id="resultado-alertas" style="font-size: 0.88rem; color: var(--color-marca-primario); margin-bottom: 1rem;"></p>
-          <canvas id="grafica-proyeccion" class="lienzo-grafica" width="760" height="240"></canvas>
-        </article>
+            <p id="resultado-alertas" style="font-size: 0.86rem; color: var(--color-marca-primario); margin-bottom: 0.75rem;"></p>
+            <div class="contenedor-grafica">
+              <canvas id="grafica-proyeccion" class="lienzo-grafica"></canvas>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <span class="insignia-especialidad">Rendimiento Semanal</span>
+            <h2 style="margin-bottom: 0.75rem;">WhatsApp y Ocupacion</h2>
+            <div class="contenedor-grafica">
+              <canvas id="grafica-confirmacion" class="lienzo-grafica"></canvas>
+            </div>
+          </article>
+        </div>
       </section>
 
       <!-- VISTA 2: AGENDA Y WHATSAPP -->
@@ -110,7 +136,9 @@
             <span class="insignia-especialidad">Rentabilidad</span>
             <h2>Produccion por Especialidad</h2>
             <p style="margin-bottom: 1rem;">Participacion de cada especialidad en los ingresos del consultorio.</p>
-            <canvas id="grafica-especialidades" class="lienzo-grafica" width="440" height="240"></canvas>
+            <div class="contenedor-grafica">
+              <canvas id="grafica-especialidades" class="lienzo-grafica"></canvas>
+            </div>
           </article>
           <article class="tarjeta" style="display: flex; flex-direction: column; justify-content: space-between;">
             <div>
@@ -275,6 +303,6 @@
     </form>
   </dialog>
 
-  <script type="module" src="dist/js/aplicacion.js"></script>
+  <script type="module" src="/ts/aplicacion.ts"></script>
 </body>
 </html>

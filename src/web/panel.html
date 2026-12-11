@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Panel Clinico | Clinica Dental Integral</title>
+  <title>Panel Clinico y Financiero | Clinica Dental Integral</title>
+  <link rel="icon" type="image/svg+xml" href="assets/imagenes/icono-clinica.svg">
   <link rel="stylesheet" href="assets/estilos/estilos.css">
 </head>
 <body>
   <header class="encabezado">
     <nav class="contenedor barra-navegacion" aria-label="Navegacion del panel">
       <a href="index.html" class="marca-clinica">
-        <span class="marca-distintivo" aria-hidden="true">CD</span>
-        <span>Panel Clinico</span>
+        <img src="assets/imagenes/icono-clinica.svg" class="icono-marca" alt="Logo Clinica Dental Integral">
+        <span>Panel Clinico Integral</span>
       </a>
       <div class="acciones-nav">
         <span id="etiqueta-rol-activo" class="etiqueta-clinica" style="margin: 0;">Rol: Odontologo</span>
@@ -22,26 +23,214 @@
   </header>
 
   <main class="contenedor seccion">
-    <div class="rejilla-tarjetas">
-      <section class="tarjeta" aria-labelledby="titulo-alertas">
-        <span class="insignia-especialidad">Automatizaciones WhatsApp</span>
-        <h2 id="titulo-alertas">Alertas y Seguimiento de Citas</h2>
-        <p style="margin-bottom: 1rem;">Citas proximas sin confirmar (24h), solicitudes de posponer y cancelaciones automaticas.</p>
-        <button id="boton-cargar-alertas" class="boton boton-primario" type="button">Consultar Alertas en API</button>
-        <pre id="resultado-alertas" style="margin-top: 1rem; font-size: 0.82rem; white-space: pre-wrap; color: var(--color-texto-secundario);">Sin consultas recientes.</pre>
+    <section class="barra-acciones-panel" aria-label="Acciones rapidas automatizadas">
+      <button id="btn-abrir-modal-paciente" class="boton boton-primario" type="button">+ Nuevo Paciente (HCE)</button>
+      <button id="btn-abrir-modal-cita" class="boton boton-primario" type="button">+ Programar Cita + WhatsApp</button>
+      <button id="btn-abrir-modal-pago" class="boton boton-secundario" type="button">+ Registrar Pago / Factura</button>
+      <button id="boton-cargar-alertas" class="boton boton-secundario" type="button">Sincronizar Alertas API</button>
+    </section>
+
+    <section class="rejilla-kpis" aria-label="Indicadores clinicos y financieros">
+      <article class="tarjeta-kpi">
+        <span class="kpi-titulo">Ingresos Mes Actual</span>
+        <span id="kpi-ingresos" class="kpi-numero">$18.450.000</span>
+        <span class="metrica-etiqueta">+14% frente al mes anterior</span>
+      </article>
+      <article class="tarjeta-kpi">
+        <span class="kpi-titulo">Proyeccion Odontologo</span>
+        <span id="kpi-proyeccion" class="kpi-numero">$24.000.000</span>
+        <span class="metrica-etiqueta">Meta mensual al 77% ejecutada</span>
+      </article>
+      <article class="tarjeta-kpi">
+        <span class="kpi-titulo">Confirmacion WhatsApp</span>
+        <span id="kpi-confirmacion" class="kpi-numero">92%</span>
+        <span class="metrica-etiqueta">Recordatorios automaticos 24h / 2h</span>
+      </article>
+      <article class="tarjeta-kpi">
+        <span class="kpi-titulo">Alertas Operativas</span>
+        <span id="kpi-alertas" class="kpi-numero">2</span>
+        <span class="metrica-etiqueta">Solicitudes de reprogramacion</span>
+      </article>
+    </section>
+
+    <section class="rejilla-graficas" aria-label="Finanzas y proyeccion del odontologo">
+      <article class="tarjeta">
+        <span class="insignia-especialidad">Finanzas y Proyeccion</span>
+        <h2>Ingresos Reales vs Proyeccion del Odontologo</h2>
+        <p style="margin-bottom: 1rem;">Seguimiento semestral automatizado por procedimientos ejecutados y planes aprobados.</p>
+        <canvas id="grafica-proyeccion" class="lienzo-grafica" width="640" height="240"></canvas>
+      </article>
+
+      <article class="tarjeta">
+        <span class="insignia-especialidad">Rentabilidad Clinica</span>
+        <h2>Produccion por Especialidad</h2>
+        <p style="margin-bottom: 1rem;">Distribucion de ingresos segun catalogo de especialidades.</p>
+        <canvas id="grafica-especialidades" class="lienzo-grafica" width="420" height="240"></canvas>
+      </article>
+    </section>
+
+    <div class="rejilla-tarjetas" style="margin-bottom: 1.75rem;">
+      <section class="tarjeta" aria-labelledby="titulo-citas-wa">
+        <span class="insignia-especialidad">Automatizacion WhatsApp</span>
+        <h2 id="titulo-citas-wa">Seguimiento de Citas y Respuestas</h2>
+        <p style="margin-bottom: 1rem;">Gestion automatizada sin cuadernos: confirma, pospone o rechaza liberando sillon al instante.</p>
+        <div class="tabla-clinica-contenedor">
+          <table class="tabla-clinica">
+            <thead>
+              <tr>
+                <th>Paciente</th>
+                <th>Fecha / Hora</th>
+                <th>Estado</th>
+                <th>Accion WhatsApp</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-citas-body"></tbody>
+          </table>
+        </div>
+        <pre id="resultado-alertas" style="margin-top: 1rem; font-size: 0.8rem; white-space: pre-wrap; color: var(--color-texto-secundario);"></pre>
       </section>
 
-      <section class="tarjeta" aria-labelledby="titulo-odontograma">
-        <span class="insignia-especialidad">Norma ISO 3950 (FDI)</span>
-        <h2 id="titulo-odontograma">Odontograma Interactivo</h2>
-        <p>Selecciona un organo dental para registrar hallazgo clinico en el encuentro activo.</p>
-        <div id="contenedor-odontograma" class="rejilla-odontograma" role="group" aria-label="Arcada superior permanente FDI"></div>
-        <p id="diente-seleccionado" style="margin-top: 1rem; font-weight: 600; color: var(--color-marca-primario);">
-          Diente seleccionado: Ninguno
-        </p>
+      <section class="tarjeta" aria-labelledby="titulo-finanzas">
+        <span class="insignia-especialidad">Cartera y Recaudo</span>
+        <h2 id="titulo-finanzas">Facturas Recientes</h2>
+        <p style="margin-bottom: 1rem;">Control automatico de saldos, pagos parciales y copagos.</p>
+        <div class="tabla-clinica-contenedor">
+          <table class="tabla-clinica">
+            <thead>
+              <tr>
+                <th>Factura</th>
+                <th>Paciente</th>
+                <th>Total</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-facturas-body"></tbody>
+          </table>
+        </div>
       </section>
     </div>
+
+    <section class="tarjeta" aria-labelledby="titulo-odontograma">
+      <span class="insignia-especialidad">Norma ISO 3950 (FDI)</span>
+      <h2 id="titulo-odontograma">Odontograma Digital Interactivo (32 Organos Dentales)</h2>
+      <p>Haz clic sobre cualquier diente para abrir el modal de hallazgo clinico por superficie.</p>
+      <div id="contenedor-odontograma" class="rejilla-odontograma" role="group" aria-label="Odontograma FDI completo"></div>
+      <p id="diente-seleccionado" style="margin-top: 1rem; font-weight: 600; color: var(--color-marca-primario);">
+        Diente seleccionado: Ninguno
+      </p>
+    </section>
   </main>
+
+  <dialog id="modal-paciente" class="modal-clinico" aria-labelledby="titulo-modal-paciente">
+    <div class="modal-cabecera">
+      <h2 id="titulo-modal-paciente">Registrar Nuevo Paciente (HCE)</h2>
+      <button type="button" class="boton boton-secundario" data-cerrar-modal="modal-paciente">Cerrar</button>
+    </div>
+    <form id="form-modal-paciente">
+      <div class="campo-formulario">
+        <label for="pac-nombre">Nombre Completo</label>
+        <input id="pac-nombre" required placeholder="Ej. Camila Andrea Restrepo">
+      </div>
+      <div class="campo-formulario">
+        <label for="pac-doc">Documento de Identidad</label>
+        <input id="pac-doc" required placeholder="Ej. 1020304050">
+      </div>
+      <div class="campo-formulario">
+        <label for="pac-wa">Telefono WhatsApp</label>
+        <input id="pac-wa" required placeholder="Ej. +57 300 123 4567">
+      </div>
+      <div class="campo-formulario">
+        <label for="pac-alergias">Alertas Medicas / Alergias</label>
+        <input id="pac-alergias" placeholder="Ej. Alergia a penicilina / Ninguna">
+      </div>
+      <button type="submit" class="boton boton-primario" style="width: 100%;">Guardar en Historia Clinica</button>
+    </form>
+  </dialog>
+
+  <dialog id="modal-cita" class="modal-clinico" aria-labelledby="titulo-modal-cita">
+    <div class="modal-cabecera">
+      <h2 id="titulo-modal-cita">Programar Cita con Recordatorio WhatsApp</h2>
+      <button type="button" class="boton boton-secundario" data-cerrar-modal="modal-cita">Cerrar</button>
+    </div>
+    <form id="form-modal-cita">
+      <div class="campo-formulario">
+        <label for="cita-paciente">Paciente</label>
+        <input id="cita-paciente" required placeholder="Nombre del paciente">
+      </div>
+      <div class="campo-formulario">
+        <label for="cita-fecha">Fecha y Hora</label>
+        <input id="cita-fecha" type="datetime-local" required>
+      </div>
+      <div class="campo-formulario">
+        <label for="cita-proc">Especialidad / Procedimiento</label>
+        <select id="cita-proc">
+          <option value="Micro-Diseno DSD">Micro-Diseno DSD (Carillas)</option>
+          <option value="Endodoncia">Endodoncia Unirradicular</option>
+          <option value="Implantologia">Implantologia Guiada 3D</option>
+          <option value="Ortodoncia">Control Ortodoncia</option>
+        </select>
+      </div>
+      <button type="submit" class="boton boton-primario" style="width: 100%;">Agendar y Activar WhatsApp 24h / 2h</button>
+    </form>
+  </dialog>
+
+  <dialog id="modal-pago" class="modal-clinico" aria-labelledby="titulo-modal-pago">
+    <div class="modal-cabecera">
+      <h2 id="titulo-modal-pago">Registrar Pago / Abono</h2>
+      <button type="button" class="boton boton-secundario" data-cerrar-modal="modal-pago">Cerrar</button>
+    </div>
+    <form id="form-modal-pago">
+      <div class="campo-formulario">
+        <label for="pago-paciente">Paciente</label>
+        <input id="pago-paciente" required placeholder="Nombre del paciente">
+      </div>
+      <div class="campo-formulario">
+        <label for="pago-monto">Monto Recibido (COP)</label>
+        <input id="pago-monto" type="number" min="1000" step="1000" required placeholder="420000">
+      </div>
+      <div class="campo-formulario">
+        <label for="pago-metodo">Metodo de Pago</label>
+        <select id="pago-metodo">
+          <option value="Tarjeta">Tarjeta</option>
+          <option value="Transferencia">Transferencia</option>
+          <option value="Efectivo">Efectivo</option>
+          <option value="Aseguradora">Aseguradora</option>
+        </select>
+      </div>
+      <button type="submit" class="boton boton-primario" style="width: 100%;">Emitir Recibo y Actualizar Proyeccion</button>
+    </form>
+  </dialog>
+
+  <dialog id="modal-odontograma" class="modal-clinico" aria-labelledby="titulo-modal-odontograma">
+    <div class="modal-cabecera">
+      <h2 id="titulo-modal-odontograma">Hallazgo Dental FDI <span id="modal-diente-codigo"></span></h2>
+      <button type="button" class="boton boton-secundario" data-cerrar-modal="modal-odontograma">Cerrar</button>
+    </div>
+    <form id="form-modal-odontograma">
+      <div class="campo-formulario">
+        <label for="odo-superficie">Superficie Dental</label>
+        <select id="odo-superficie">
+          <option value="O">Oclusal / Incisal (O/I)</option>
+          <option value="M">Mesial (M)</option>
+          <option value="D">Distal (D)</option>
+          <option value="V">Vestibular (V)</option>
+          <option value="L">Lingual / Palatina (L)</option>
+          <option value="COMPLETO">Organo Completo</option>
+        </select>
+      </div>
+      <div class="campo-formulario">
+        <label for="odo-condicion">Condicion / Procedimiento</label>
+        <select id="odo-condicion">
+          <option value="CARIES">Caries Activa</option>
+          <option value="RESINA">Restauracion en Resina</option>
+          <option value="CARILLA_DSD">Micro-Diseno Carilla Ceramica</option>
+          <option value="ENDODONCIA">Tratamiento de Conductos</option>
+          <option value="IMPLANTE">Implante Osteointegrado</option>
+        </select>
+      </div>
+      <button type="submit" class="boton boton-primario" style="width: 100%;">Guardar en Odontograma</button>
+    </form>
+  </dialog>
 
   <script type="module" src="dist/js/aplicacion.js"></script>
 </body>

@@ -1,51 +1,51 @@
-# Contribution and Workflow Standards
+# Estándares de Contribución y Flujo de Trabajo
 
-## Branching Strategy (GitFlow)
+## Estrategia de Ramas (GitFlow)
 
-- `main`: Production-ready releases only. Protected branch; direct pushes are prohibited.
-- `develop`: Integration branch for completed features, documentation, and fixes.
-- `feat/<scope>-<short-description>`: New functional capabilities.
-- `fix/<scope>-<short-description>`: Defect resolutions.
-- `docs/<scope>-<short-description>`: Architecture, requirements, and schema documentation.
-- `ci/<scope>-<short-description>`: CI/CD pipeline and repository automation changes.
-- `refactor/<scope>-<short-description>`: Structural improvements without behavioral changes.
+- `main`: Únicamente versiones estables de producción. Rama protegida; están prohibidos los envíos directos.
+- `develop`: Rama de integración para funcionalidades, documentación y correcciones completadas.
+- `feat/<alcance>-<descripcion-corta>`: Nuevas capacidades funcionales.
+- `fix/<alcance>-<descripcion-corta>`: Corrección de defectos.
+- `docs/<alcance>-<descripcion-corta>`: Documentación de arquitectura, requisitos y esquemas.
+- `ci/<alcance>-<descripcion-corta>`: Cambios en pipelines de CI/CD y automatización.
+- `refactor/<alcance>-<descripcion-corta>`: Mejoras estructurales sin alterar comportamiento externo.
 
-## Atomic Commit Policy
+## Política de Commits Atómicos
 
-Large monolithic commits hinder code review, complicate `git bisect`, and increase rollback risk. Every commit must adhere to the following rules:
+Los commits monolíticos dificultan la revisión de código, entorpecen `git bisect` y aumentan el riesgo al revertir cambios. Todo commit debe cumplir:
 
-1. **Single Responsibility**: One commit represents one logical change (one file, one domain entity, one migration, or one test suite).
-2. **Small Diff Footprint**: Avoid bundling unrelated edits. Split multi-module work into sequential, independently verifiable commits.
-3. **Traceable History**: Each commit must leave the repository in a consistent state.
+1. **Responsabilidad Única**: Un commit representa un único cambio lógico (un archivo, una entidad de dominio, una migración o una suite de pruebas).
+2. **Diferencial Reducido**: Evitar agrupar ediciones no relacionadas. Dividir el trabajo multi-módulo en commits secuenciales verificables de forma independiente.
+3. **Historial Trazable**: Cada commit debe dejar el repositorio en un estado consistente y compilable.
 
-## Conventional Commits Specification
+## Especificación de Conventional Commits
 
-Format:
+Formato obligatorio:
 
 ```text
-<type>(<scope>): <imperative-description>
+<tipo>(<alcance>): <descripcion-en-imperativo>
 ```
 
-Allowed types:
+Tipos permitidos:
 
-- `feat`: New domain or application capability
-- `fix`: Defect fix
-- `docs`: Documentation updates
-- `style`: Formatting or whitespace changes without logic impact
-- `refactor`: Code restructuring without changing external behavior
-- `perf`: Performance optimization
-- `test`: Adding or updating automated tests
-- `build`: Build system or dependency updates
-- `ci`: GitHub Actions or workflow configuration
-- `chore`: Repository maintenance
+- `feat`: Nueva capacidad de dominio o aplicación
+- `fix`: Corrección de defecto
+- `docs`: Actualizaciones de documentación
+- `style`: Formato o espacios sin impacto lógico
+- `refactor`: Reestructuración de código sin cambiar comportamiento
+- `perf`: Optimización de rendimiento
+- `test`: Incorporación o actualización de pruebas automatizadas
+- `build`: Sistema de compilación o dependencias
+- `ci`: Configuración de GitHub Actions o flujos de trabajo
+- `chore`: Mantenimiento del repositorio
 
-Rules:
+Reglas de estilo:
 
-- Use lowercase for type, scope, and the start of the description.
-- Use imperative mood (e.g., `add`, `define`, `enforce`, `resolve`).
-- Keep the subject line under 72 characters.
-- Do not include emojis or conversational text.
+- Usar minúsculas para tipo, alcance e inicio de la descripción.
+- Redactar en modo imperativo (ej. `add`, `define`, `enforce`, `resolve`).
+- Mantener la línea de asunto por debajo de 72 caracteres.
+- No incluir emojis ni texto conversacional.
 
-## Pull Request Gate
+## Compuerta de Pull Request
 
-Every pull request targeting `develop` or `main` must pass all GitHub Actions checks (`ci-quality-gates.yml` and `ci-backend.yml`) and complete the architecture checklist in `.github/PULL_REQUEST_TEMPLATE.md`.
+Todo Pull Request dirigido a `develop` o `main` debe aprobar todas las verificaciones de GitHub Actions (`ci-quality-gates.yml` y `ci-backend.yml`) y completar la lista de verificación de arquitectura en `.github/PULL_REQUEST_TEMPLATE.md`.

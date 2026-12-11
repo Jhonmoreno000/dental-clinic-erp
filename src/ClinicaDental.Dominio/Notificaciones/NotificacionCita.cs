@@ -25,7 +25,9 @@ public enum EstadoNotificacion
     Enviada,
     Fallida,
     Cancelada,
-    ConfirmadaPorPaciente
+    ConfirmadaPorPaciente,
+    PosponerSolicitado,
+    RechazadaPorPaciente
 }
 
 public sealed class NotificacionCita : RaizAgregado
@@ -118,6 +120,24 @@ public sealed class NotificacionCita : RaizAgregado
             throw new ExcepcionDominio("ESTADO_NOTIFICACION_INVALIDO", "No se puede confirmar una notificacion cancelada o fallida.");
 
         Estado = EstadoNotificacion.ConfirmadaPorPaciente;
+        Version++;
+    }
+
+    public void MarcarPosponerSolicitado()
+    {
+        if (Estado is not (EstadoNotificacion.Enviada or EstadoNotificacion.Pendiente))
+            throw new ExcepcionDominio("ESTADO_NOTIFICACION_INVALIDO", "No se puede posponer una notificacion cancelada o fallida.");
+
+        Estado = EstadoNotificacion.PosponerSolicitado;
+        Version++;
+    }
+
+    public void MarcarRechazadaPorPaciente()
+    {
+        if (Estado is not (EstadoNotificacion.Enviada or EstadoNotificacion.Pendiente))
+            throw new ExcepcionDominio("ESTADO_NOTIFICACION_INVALIDO", "No se puede rechazar una notificacion cancelada o fallida.");
+
+        Estado = EstadoNotificacion.RechazadaPorPaciente;
         Version++;
     }
 

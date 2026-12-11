@@ -100,3 +100,35 @@ export function inicializarVisorFrames(): void {
 
   window.addEventListener("beforeunload", () => window.clearInterval(temporizador));
 }
+
+export function inicializarMenuMovil(): void {
+  const boton = document.getElementById("boton-menu-movil");
+  const menu = document.getElementById("menu-movil");
+  if (!boton || !menu) return;
+
+  boton.addEventListener("click", () => {
+    const abierto = menu.classList.toggle("abierto");
+    boton.setAttribute("aria-expanded", String(abierto));
+    boton.textContent = abierto ? "X" : "=";
+  });
+
+  menu.querySelectorAll("a").forEach((enlace) => {
+    enlace.addEventListener("click", () => {
+      menu.classList.remove("abierto");
+      boton.setAttribute("aria-expanded", "false");
+      boton.textContent = "=";
+    });
+  });
+}
+
+export function inicializarAnillosProgreso(): void {
+  const anillos = document.querySelectorAll<HTMLElement>(".anillo-progreso");
+  if (anillos.length === 0) return;
+
+  window.requestAnimationFrame(() => {
+    anillos.forEach((anillo) => {
+      const objetivo = anillo.dataset.objetivo ?? "0%";
+      anillo.style.setProperty("--progreso-anillo", objetivo);
+    });
+  });
+}

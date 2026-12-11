@@ -23,11 +23,15 @@ builder.Services.AddScoped<IUnidadDeTrabajo>(sp => sp.GetRequiredService<Clinica
 
 builder.Services.AddScoped<IRepositorioPacientes, RepositorioPacientesPg>();
 builder.Services.AddScoped<IRepositorioCitas, RepositorioCitasPg>();
+builder.Services.Configure<OpcionesWhatsApp>(
+    builder.Configuration.GetSection(OpcionesWhatsApp.Seccion));
+
 builder.Services.AddScoped<IRepositorioEncuentros, RepositorioEncuentrosPg>();
 builder.Services.AddScoped<IRepositorioFacturas, RepositorioFacturasPg>();
 builder.Services.AddScoped<IRepositorioNotificaciones, RepositorioNotificacionesPg>();
+builder.Services.AddScoped<IRepositorioAlertas, RepositorioAlertasPg>();
 builder.Services.AddSingleton<IServicioCifrado, ServicioCifradoSha>();
-builder.Services.AddSingleton<IServicioWhatsApp, ServicioWhatsAppCloudApi>();
+builder.Services.AddHttpClient<IServicioWhatsApp, ServicioWhatsAppCloudApi>();
 builder.Services.AddScoped<IServicioAuditoria, ServicioAuditoriaLog>();
 
 builder.Services.AddScoped<RegistrarPacienteManejador>();
@@ -36,6 +40,7 @@ builder.Services.AddScoped<FirmarEncuentroManejador>();
 builder.Services.AddScoped<RegistrarPagoManejador>();
 builder.Services.AddScoped<ProgramarRecordatoriosCitaManejador>();
 builder.Services.AddScoped<ProcesarColaNotificacionesManejador>();
+builder.Services.AddScoped<ProcesarRespuestaWhatsAppManejador>();
 
 builder.Services.AddHostedService<WorkerRecordatoriosWhatsApp>();
 

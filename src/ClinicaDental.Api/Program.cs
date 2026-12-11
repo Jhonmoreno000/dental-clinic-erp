@@ -2,8 +2,10 @@ using ClinicaDental.Api.Middleware;
 using ClinicaDental.Aplicacion.Agenda;
 using ClinicaDental.Aplicacion.Clinica;
 using ClinicaDental.Aplicacion.Facturacion;
+using ClinicaDental.Aplicacion.Notificaciones;
 using ClinicaDental.Aplicacion.Pacientes;
 using ClinicaDental.Aplicacion.Puertos;
+using ClinicaDental.Infraestructura.Notificaciones;
 using ClinicaDental.Infraestructura.Persistencia;
 using ClinicaDental.Infraestructura.Seguridad;
 using Microsoft.EntityFrameworkCore;
@@ -23,13 +25,19 @@ builder.Services.AddScoped<IRepositorioPacientes, RepositorioPacientesPg>();
 builder.Services.AddScoped<IRepositorioCitas, RepositorioCitasPg>();
 builder.Services.AddScoped<IRepositorioEncuentros, RepositorioEncuentrosPg>();
 builder.Services.AddScoped<IRepositorioFacturas, RepositorioFacturasPg>();
+builder.Services.AddScoped<IRepositorioNotificaciones, RepositorioNotificacionesPg>();
 builder.Services.AddSingleton<IServicioCifrado, ServicioCifradoSha>();
+builder.Services.AddSingleton<IServicioWhatsApp, ServicioWhatsAppCloudApi>();
 builder.Services.AddScoped<IServicioAuditoria, ServicioAuditoriaLog>();
 
 builder.Services.AddScoped<RegistrarPacienteManejador>();
 builder.Services.AddScoped<ProgramarCitaManejador>();
 builder.Services.AddScoped<FirmarEncuentroManejador>();
 builder.Services.AddScoped<RegistrarPagoManejador>();
+builder.Services.AddScoped<ProgramarRecordatoriosCitaManejador>();
+builder.Services.AddScoped<ProcesarColaNotificacionesManejador>();
+
+builder.Services.AddHostedService<WorkerRecordatoriosWhatsApp>();
 
 var app = builder.Build();
 

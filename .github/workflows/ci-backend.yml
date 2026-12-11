@@ -1,0 +1,56 @@
+name: Backend CI (.NET)
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+    paths:
+      - "src/**"
+      - "tests/**"
+      - ".github/workflows/ci-backend.yml"
+  pull_request:
+    branches:
+      - main
+      - develop
+    paths:
+      - "src/**"
+      - "tests/**"
+      - ".github/workflows/ci-backend.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build, Analyze, and Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Verify solution presence
+        id: check_sln
+        run: |
+          if ls *.sln 1> /dev/null 2>&1 || ls src/*.sln 1> /dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Restore dependencies
+        if: steps.check_sln.outputs.exists == 'true'
+        run: dotnet restore
+
+      - name: Build in Release mode
+        if: steps.check_sln.outputs.exists == 'true'
+        run: dotnet build --no-restore --configuration Release /warnaserror
+
+      - name: Run unit and integration tests
+        if: steps.check_sln.outputs.exists == 'true'
+        run: dotnet test --no-build --configuration Release --verbosity normal

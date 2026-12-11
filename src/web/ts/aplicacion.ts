@@ -1,7 +1,12 @@
-import { inicializarAnimacionesScroll, inicializarComparadorMicrodiseno } from "./animaciones.js";
+import {
+  inicializarAnimacionesScroll,
+  inicializarComparadorMicrodiseno,
+  inicializarVisorFrames
+} from "./animaciones.js";
 import { obtenerAlertasSeguimiento } from "./clienteApi.js";
 import { inicializarBannerCookies } from "./cookies.js";
 import { inicializarOdontograma } from "./odontograma.js";
+import { inicializarPanelOperativo } from "./panelControl.js";
 import { inicializarTema } from "./tema.js";
 
 const CLAVE_ROL = "clinica_dental_rol";
@@ -23,7 +28,7 @@ function inicializarLogin(): void {
 
     window.setTimeout(() => {
       window.location.href = "panel.html";
-    }, 450);
+    }, 350);
   });
 }
 
@@ -43,7 +48,7 @@ function inicializarPanelClinico(): void {
         const datos = await obtenerAlertasSeguimiento();
         salida.textContent = JSON.stringify(datos, null, 2);
       } catch (error) {
-        const detalle = error instanceof Error ? error.message : "Backend no disponible en esta vista estatica.";
+        const detalle = error instanceof Error ? error.message : "Backend no disponible.";
         salida.textContent = `No se pudo conectar con /api/v1/automatizaciones/alertas (${detalle}).`;
       }
     });
@@ -58,7 +63,9 @@ document.addEventListener("DOMContentLoaded", () => {
   inicializarBannerCookies();
   inicializarAnimacionesScroll();
   inicializarComparadorMicrodiseno();
+  inicializarVisorFrames();
   inicializarOdontograma();
+  inicializarPanelOperativo();
   inicializarLogin();
   inicializarPanelClinico();
 });

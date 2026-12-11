@@ -2,28 +2,28 @@ openapi: 3.0.3
 info:
   title: Dental Clinic ERP API
   version: 1.0.0
-  description: Contrato formal de interfaz REST para gestión clínica odontológica, agenda, inventario, esterilización y facturación.
+  description: Contrato formal de interfaz REST en español para gestión clínica odontológica, agenda, inventario, esterilización y facturación.
 servers:
   - url: https://api.dental-clinic-erp.local/api/v1
     description: Servidor de producción
 security:
   - bearerAuth: []
 paths:
-  /patients:
+  /pacientes:
     post:
       summary: Registrar un nuevo paciente (UC-01)
-      tags: [Patients]
+      tags: [Pacientes]
       responses:
         "201":
           description: Paciente creado
         "409":
           description: Documento nacional duplicado
-  /patients/{patientId}/medical-history:
+  /pacientes/{pacienteId}/historia-clinica:
     put:
       summary: Actualizar anamnesis médica y alertas sistémicas
-      tags: [Patients]
+      tags: [Pacientes]
       parameters:
-        - name: patientId
+        - name: pacienteId
           in: path
           required: true
           schema:
@@ -31,22 +31,22 @@ paths:
             format: uuid
       responses:
         "200":
-          description: Anamnesis actualizada
-  /appointments:
+          description: Historia clínica actualizada
+  /citas:
     post:
       summary: Programar cita con detección de conflictos (UC-02)
-      tags: [Scheduling]
+      tags: [Agenda]
       responses:
         "201":
           description: Cita programada
         "409":
-          description: Conflicto de horario en profesional o sillón
-  /appointments/{appointmentId}/status:
+          description: Conflicto de horario en odontólogo o sillón
+  /citas/{citaId}/estado:
     patch:
       summary: Transicionar estado de la cita
-      tags: [Scheduling]
+      tags: [Agenda]
       parameters:
-        - name: appointmentId
+        - name: citaId
           in: path
           required: true
           schema:
@@ -57,12 +57,12 @@ paths:
           description: Estado actualizado
         "422":
           description: Transición de estado inválida
-  /encounters/{encounterId}/odontogram:
+  /encuentros/{encuentroId}/odontograma:
     post:
       summary: Registrar instantánea de hallazgos en odontograma FDI (UC-03)
-      tags: [Clinical]
+      tags: [Clinica]
       parameters:
-        - name: encounterId
+        - name: encuentroId
           in: path
           required: true
           schema:
@@ -71,12 +71,12 @@ paths:
       responses:
         "201":
           description: Hallazgos registrados
-  /encounters/{encounterId}/consents:
+  /encuentros/{encuentroId}/consentimientos:
     post:
       summary: Adjuntar consentimiento informado firmado
-      tags: [Clinical]
+      tags: [Clinica]
       parameters:
-        - name: encounterId
+        - name: encuentroId
           in: path
           required: true
           schema:
@@ -85,12 +85,12 @@ paths:
       responses:
         "201":
           description: Consentimiento registrado
-  /encounters/{encounterId}/sterilization:
+  /encuentros/{encuentroId}/esterilizacion:
     post:
       summary: Vincular lote de esterilización vigente al encuentro
-      tags: [Inventory]
+      tags: [Inventario]
       parameters:
-        - name: encounterId
+        - name: encuentroId
           in: path
           required: true
           schema:
@@ -101,12 +101,12 @@ paths:
           description: Lote vinculado
         "422":
           description: Lote vencido o indicador biológico fallido
-  /encounters/{encounterId}/sign:
+  /encuentros/{encuentroId}/firmar:
     post:
       summary: Firmar y bloquear encuentro clínico como inmutable (UC-05)
-      tags: [Clinical]
+      tags: [Clinica]
       parameters:
-        - name: encounterId
+        - name: encuentroId
           in: path
           required: true
           schema:
@@ -117,26 +117,26 @@ paths:
           description: Encuentro firmado
         "422":
           description: Falta consentimiento informado obligatorio
-  /treatment-plans:
+  /planes-tratamiento:
     post:
       summary: Crear plan de tratamiento multifase (UC-04)
-      tags: [Clinical]
+      tags: [Clinica]
       responses:
         "201":
           description: Plan de tratamiento creado
-  /invoices:
+  /facturas:
     post:
       summary: Emitir factura a partir de procedimientos completados (UC-06)
-      tags: [Billing]
+      tags: [Facturacion]
       responses:
         "201":
           description: Factura emitida
-  /invoices/{invoiceId}/payments:
+  /facturas/{facturaId}/pagos:
     post:
       summary: Registrar pago parcial o total sobre una factura
-      tags: [Billing]
+      tags: [Facturacion]
       parameters:
-        - name: invoiceId
+        - name: facturaId
           in: path
           required: true
           schema:

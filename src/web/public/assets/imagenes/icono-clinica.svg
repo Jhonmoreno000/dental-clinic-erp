@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="gradClinica" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#0b1f3a"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#gradClinica)"/>
+  <path d="M22 18c-5 0-9 4.2-9 10.2 0 5.4 2.8 9.2 4.3 15.8 1 4.2 2.4 7.5 4.8 7.5 2.2 0 3.4-3.8 5.4-9.2.8-2.1 2.2-3.3 4.5-3.3s3.7 1.2 4.5 3.3c2 5.4 3.2 9.2 5.4 9.2 2.4 0 3.8-3.3 4.8-7.5 1.5-6.6 4.3-10.4 4.3-15.8C51 22.2 47 18 42 18c-3.5 0-5.8 1.9-10 1.9S25.5 18 22 18z" fill="#ffffff" fill-opacity="0.96"/>
+  <path d="M32 23v10M27 28h10" stroke="#d97706" stroke-width="2.8" stroke-linecap="round"/>
+</svg>

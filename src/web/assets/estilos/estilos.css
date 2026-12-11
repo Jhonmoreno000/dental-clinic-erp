@@ -841,10 +841,28 @@ a {
   margin-bottom: 1.75rem;
 }
 
+.contenedor-grafica {
+  position: relative;
+  width: 100%;
+  height: 270px;
+}
+
 .lienzo-grafica {
   width: 100%;
-  height: 240px;
+  height: 100%;
   display: block;
+}
+
+.nav-lateral-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.icono-lucide {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
 }
 
 .tabla-clinica-contenedor {

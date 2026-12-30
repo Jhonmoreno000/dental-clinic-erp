@@ -1,16 +1,18 @@
-# Dental Clinic ERP -- Plataforma de Gestión Clínica Odontológica
+# Consultorio de Odontología -- Plataforma de Gestión Clínica ERP
 
 <div align="center">
 
 <p><strong>Sistema empresarial integral para consultorios y clínicas odontológicas multi-especialidad</strong></p>
 
-[![Estado](https://img.shields.io/badge/Estado-Fase%20Documentación%20v0.1.1-0A66C2?style=for-the-badge)](#estado-del-proyecto)
-[![Arquitectura](https://img.shields.io/badge/Arquitectura-Clean%20Architecture%20%2B%20DDD-1E293B?style=for-the-badge)](docs/04-architecture-and-patterns.md)
+[![Versión](https://img.shields.io/badge/Versión-v1.9.0-2F5D50?style=for-the-badge)](#estado-del-proyecto)
+[![Arquitectura](https://img.shields.io/badge/Arquitectura-Clean%20Architecture%20%2B%20DDD-1B262C?style=for-the-badge)](docs/04-architecture-and-patterns.md)
 [![Backend](https://img.shields.io/badge/Backend-.NET%2010%20%7C%20C%23-512BD4?style=for-the-badge)](#stack-tecnológico)
 [![Base de Datos](https://img.shields.io/badge/PostgreSQL-16%20%7C%203FN-336791?style=for-the-badge)](docs/06-database-model.md)
-[![Seguridad](https://img.shields.io/badge/Seguridad-ISO%2027001%20%7C%20OWASP%20ASVS-0F766E?style=for-the-badge)](docs/05-security-and-compliance.md)
+[![Frontend](https://img.shields.io/badge/Frontend-TypeScript%20%2B%20Vite-3E5C76?style=for-the-badge)](#stack-tecnológico)
+[![Seguridad](https://img.shields.io/badge/Seguridad-JWT%20%7C%20ISO%2027001-9C7A4C?style=for-the-badge)](docs/05-security-and-compliance.md)
+[![Licencia](https://img.shields.io/badge/Licencia-Propietaria%20(Todos%20los%20Derechos%20Reservados)-1B262C?style=for-the-badge)](LICENSE)
 
-[Alcance Clínico](#alcance-del-sistema) | [Arquitectura](#arquitectura-y-flujo-de-datos) | [Documentación](#mapa-de-documentación) | [Base de Datos](#modelo-de-datos) | [Flujo Git](#flujo-de-trabajo-y-calidad)
+[Alcance Clínico](#alcance-del-sistema) | [Arquitectura](#arquitectura-y-flujo-de-datos) | [Ejecución Local](#ejecución-local) | [Documentación](#mapa-de-documentación) | [Base de Datos](#modelo-de-datos) | [Licencia](#licencia-y-propiedad-intelectual)
 
 </div>
 
@@ -18,11 +20,11 @@
 
 ## Propósito del Proyecto
 
-Plataforma clínica, operativa y financiera diseñada bajo estándares de ingeniería de software empresarial para un **Consultorio de Odontología**, orientada a gestionar todos los procedimientos odontológicos con trazabilidad clínica completa, control de infecciones, cumplimiento normativo y auditoría inmutable de Historia Clínica Electrónica (HCE).
+Plataforma clínica, operativa y financiera diseñada bajo estándares de ingeniería de software empresarial para un **Consultorio de Odontología**, orientada a gestionar procedimientos odontológicos multi-especialidad con trazabilidad clínica completa, control de bioseguridad, autenticación segura, notificaciones automáticas por **WhatsApp** y **correo electrónico**, facturación en **PDF** y auditoría inmutable de Historia Clínica Electrónica (HCE).
 
 ## Vista Previa de la Plataforma
 
-![Vista principal de AURA Dental Studio](docs/assets/vista-principal-aura.jpg)
+![Vista principal de Consultorio de Odontologia](docs/assets/vista-principal-consultorio.jpg)
 
 ---
 
@@ -30,12 +32,12 @@ Plataforma clínica, operativa y financiera diseñada bajo estándares de ingeni
 
 | Módulo | Capacidades Principales | Especialidades y Procesos Cubiertos |
 | :--- | :--- | :--- |
-| **Historia Clínica (HCE)** | Registro de pacientes, anamnesis médica, alertas sistémicas y consentimiento informado digital | Alergias, patologías crónicas, medicación actual y firma electrónica previa a procedimientos invasivos |
-| **Odontograma y Periodontograma** | Diagrama dental bajo norma ISO 3950 (FDI) con instantáneas inmutables por encuentro clínico | Odontología general, periodoncia (6 sitios por diente), endodoncia y metadata radiográfica (SHA-256) |
-| **Planes de Tratamiento** | Presupuestos por fases clínicas vinculados a hallazgos del odontograma y catálogo estandarizado | Operatoria, endodoncia, cirugía oral, implantología, ortodoncia, prostodoncia y odontopediatría |
-| **Agenda y Sillones** | Asignación de odontólogos y unidades dentales con prevención física de traslapes en base de datos | Máquina de estados (`Scheduled` -> `Confirmed` -> `CheckedIn` -> `InProgress` -> `Completed`) |
-| **Esterilización e Inventario** | Trazabilidad de lotes de autoclave vinculados al encuentro clínico y descuento de insumos | Control de caducidad, lotes por SKU, indicadores biológicos y stock mínimo |
-| **Facturación y Seguros** | Facturación detallada por procedimiento ejecutado, copagos de aseguradoras y pagos mixtos | Pagos parciales, múltiples métodos de pago y conciliación contable |
+| **Autenticación y Seguridad** | Inicio de sesión con JWT Bearer (HS256), registro de cuentas, recuperación por código de 6 dígitos y bloqueo temporal tras 5 intentos fallidos | Hashing `PBKDF2-HMAC-SHA512` (120.000 iteraciones), RBAC por perfil y pista de auditoría inmutable |
+| **Historia Clínica y Odontograma** | Registro de pacientes, alertas médicas, consentimiento informado digital y mapa dental interactivo de 32 piezas (ISO 3950 / FDI) | Alergias, patologías crónicas, evolución SOAP firmada e instantáneas clínicas por encuentro |
+| **Agenda, WhatsApp y Correos** | Prevención física de traslapes en base de datos, recordatorios automáticos por Meta WhatsApp Cloud API (24h y 2h) y envío dual de correos SMTP (`MailKit`) | Confirmación automática al paciente y notificación operativa al odontólogo asignado; respuestas `CONFIRMAR`, `POSPONER` y `RECHAZAR` vía webhook HMAC-SHA256 |
+| **Finanzas y Facturación PDF** | Proyección mensual en tiempo real por valor de consulta, métricas interactivas (`Chart.js`) y generación inmediata de comprobantes en PDF (`jsPDF`) | Pagos por tarjeta, transferencia, efectivo o aseguradora, producción por especialidad y conciliación |
+| **Esterilización e Inventario** | Trazabilidad de lotes de autoclave vinculados al encuentro clínico, alertas de vencimiento e indicadores biológicos | Control de caducidad, bioseguridad certificada y seguimiento de insumos clínicos |
+| **Atención al Paciente (PQRS)** | Canal institucional de quejas, reclamos, felicitaciones y propuestas de mejora con radicado automático y correo de confirmación | Seguimiento formal con SLA de 3 días hábiles y cumplimiento Ley 1581 de 2012 |
 
 ---
 
@@ -43,11 +45,12 @@ Plataforma clínica, operativa y financiera diseñada bajo estándares de ingeni
 
 | Capa | Tecnología | Justificación Técnica |
 | :--- | :--- | :--- |
-| **Backend API** | **C# / .NET 10** (ASP.NET Core Web API) | Tipado estático estricto, alto rendimiento, inyección de dependencias nativa y soporte empresarial LTS |
-| **Arquitectura** | **Clean Architecture + Monolito Modular + CQRS** | Inversión de dependencias, aislamiento por contextos delimitados y transacciones ACID consistentes |
-| **Persistencia** | **PostgreSQL 16 + EF Core + Dapper** | Integridad relacional en 3FN, restricciones `EXCLUDE USING gist`, `JSONB` clínico y concurrencia optimista |
-| **Frontend** | **HTML5 Semántico + CSS3 + TypeScript** | Interfaz accesible (WCAG 2.1 AA), ligera y optimizada para registro clínico rápido por teclado |
-| **CI/CD** | **GitHub Actions** | Validación automática de commits convencionales, linting documental y compilación en modo Release |
+| **Backend API** | **C# / .NET 10** (ASP.NET Core Web API) | Tipado estático estricto, compilación con `/warnaserror`, JWT Bearer, inyección de dependencias nativa y workers en segundo plano |
+| **Arquitectura** | **Clean Architecture + Monolito Modular + CQRS** | Inversión de dependencias, aislamiento por contextos delimitados y reglas de negocio encapsuladas en agregados DDD |
+| **Persistencia** | **PostgreSQL 16 + EF Core 10 (Npgsql)** | Integridad relacional en 3FN en 5 esquemas en español, restricciones `EXCLUDE USING gist`, triggers de inmutabilidad y concurrencia optimista |
+| **Notificaciones** | **MailKit 5.2.1 (SMTP) + Meta WhatsApp Cloud API v21.0** | Despacho real de correos HTML con `STARTTLS`/`SSL` y mensajería transaccional verificada con firma `X-Hub-Signature-256` |
+| **Frontend Web** | **HTML5 + CSS3 + TypeScript + Vite** | Paleta mate con modo claro/oscuro unificado, tipografía dual (`Plus Jakarta Sans` y `Source Sans 3`), `Chart.js`, `Lucide Icons`, `simple-icons`, `jsPDF` y `Notyf` |
+| **CI/CD** | **GitHub Actions** | 4 pipelines automáticos: Calidad Documental, Migraciones PostgreSQL 16, Backend `.NET 10` + `xUnit` y Frontend `TypeScript`/`Vite` |
 
 ---
 
@@ -57,18 +60,49 @@ El sistema implementa un **Monolito Modular** con separación estricta de capas 
 
 ```mermaid
 flowchart LR
-    UI["Presentación\n(REST API / HTML5-TS)"] --> APP["Aplicación\n(CQRS Handlers / Puertos)"]
-    APP --> DOM["Dominio\n(Entidades / Agregados / Eventos)"]
-    INF["Infraestructura\n(PostgreSQL / Cifrado / Almacenamiento)"] --> APP
+    UI["Presentación\n(REST API .NET 10 / Web TS + Vite)"] --> APP["Aplicación\n(Manejadores CQRS / Puertos)"]
+    APP --> DOM["Dominio\n(Agregados / Reglas RN-01..RN-08)"]
+    INF["Infraestructura\n(PostgreSQL 16 / JWT / SMTP MailKit / WhatsApp)"] --> APP
     INF --> DOM
 ```
 
 ### Estándares de Ingeniería Aplicados
 
-- **Ingeniería de Requisitos**: ISO/IEC/IEEE 29148 (trazabilidad completa entre requisitos y casos de uso).
+- **Ingeniería de Requisitos**: ISO/IEC/IEEE 29148 (trazabilidad completa entre requisitos, casos de uso, tablas y pruebas).
 - **Calidad de Software**: ISO/IEC 25010 (rendimiento, fiabilidad, seguridad, mantenibilidad, usabilidad y portabilidad).
-- **Seguridad de la Información**: ISO/IEC 27001 y OWASP ASVS Nivel 2 (Argon2id, MFA, RBAC, cifrado AES-256-GCM y auditoría encadenada por SHA-256).
-- **Principios y Patrones**: SOLID, Domain-Driven Design (DDD), Aggregate Root, Unit of Work + Outbox, Strategy, State y Factory Method.
+- **Seguridad de la Información**: ISO/IEC 27001 y OWASP ASVS Nivel 2 (JWT HS256, `PBKDF2-HMAC-SHA512`, RBAC, validación HMAC-SHA256, cabeceras CSP/HSTS y auditoría inmutable).
+- **Principios y Patrones**: SOLID, Domain-Driven Design (DDD), Aggregate Root, Unit of Work, Ports & Adapters, Strategy, State y Factory Method.
+
+---
+
+## Ejecución Local
+
+1. **Configurar variables de entorno**:
+
+   Copia `.env.example` a `.env` y define las credenciales de PostgreSQL, clave JWT, servidor SMTP (`Correo__UsarModoReal=true` para envíos reales) y Meta WhatsApp Cloud API.
+
+2. **Levantar PostgreSQL 16 con migraciones y semillas**:
+
+   ```bash
+   docker compose up -d
+   ```
+
+3. **Compilar y ejecutar el Backend `.NET 10`**:
+
+   ```bash
+   dotnet build ClinicaDental.slnx --configuration Release /warnaserror
+   dotnet test ClinicaDental.slnx --configuration Release
+   dotnet run --project src/ClinicaDental.Api
+   ```
+
+4. **Compilar y ejecutar el Frontend (`TypeScript + Vite`)**:
+
+   ```bash
+   cd src/web
+   npm install
+   npm run typecheck
+   npm run dev
+   ```
 
 ---
 
@@ -97,12 +131,13 @@ El cuerpo documental oficial está estructurado en `docs/` (consulta el [Índice
 | 16 | [Manual de Usuario por Rol](docs/16-manual-usuario.md) | Guía operativa para Recepción, Odontólogo, Auxiliar y Facturación | Operación Clínica |
 | 17 | [Esquema DDL PostgreSQL 16](docs/database/schema.sql) | Script SQL ejecutable con 5 esquemas aislados y restricciones `EXCLUDE` | DDL de Producción |
 | 18 | [Contrato OpenAPI v3.0](docs/api/openapi.yaml) | Especificación formal de endpoints REST, parámetros y respuestas HTTP | OpenAPI 3.0.3 |
+| 19 | [Autenticación JWT y Correos](docs/17-autenticacion-y-correos-citas.md) | Flujo JWT, hashing PBKDF2-SHA512 y envío dual SMTP (`MailKit`) | Seguridad y Notificaciones |
 
 ---
 
 ## Modelo de Datos
 
-La base de datos separa los contextos en cinco esquemas lógicos dentro de PostgreSQL 16: `security`, `clinical`, `scheduling`, `inventory` y `billing`.
+La base de datos separa los contextos en cinco esquemas lógicos dentro de PostgreSQL 16: `seguridad`, `clinica`, `agenda`, `inventario` y `facturacion`, con máquina de estados clínica (`Programada` -> `Confirmada` -> `EnSala` -> `EnAtencion` -> `Completada`).
 
 <details>
 <summary>Ver estructura completa del repositorio</summary>
@@ -111,26 +146,33 @@ La base de datos separa los contextos en cinco esquemas lógicos dentro de Postg
 .
 ├── .github/
 │   ├── ISSUE_TEMPLATE/
-│   │   ├── bug_report.md
-│   │   └── feature_request.md
 │   ├── workflows/
 │   │   ├── ci-backend.yml
+│   │   ├── ci-database.yml
+│   │   ├── ci-frontend.yml
 │   │   └── ci-quality-gates.yml
 │   └── PULL_REQUEST_TEMPLATE.md
+├── database/
+│   ├── init/
+│   ├── migrations/        # 001..010 migraciones modulares PostgreSQL 16
+│   └── seeds/             # 001..004 roles, operatorios, procedimientos y odontólogos
 ├── docs/
-│   ├── database/
-│   │   └── schema.sql
-│   ├── 01-glossary.md
-│   ├── 02-srs-requirements.md
-│   ├── 03-use-cases.md
-│   ├── 04-architecture-and-patterns.md
-│   ├── 05-security-and-compliance.md
-│   └── 06-database-model.md
-├── .editorconfig
-├── .gitattributes
-├── .gitignore
-├── .markdownlint.json
+│   ├── api/openapi.yaml
+│   ├── assets/vista-principal-consultorio.jpg
+│   ├── database/schema.sql
+│   └── 00..17 documentos técnicos ISO / C4 / UML / Seguridad
+├── src/
+│   ├── ClinicaDental.Dominio/
+│   ├── ClinicaDental.Aplicacion/
+│   ├── ClinicaDental.Infraestructura/
+│   ├── ClinicaDental.Api/
+│   └── web/               # Portal HTML5 / CSS3 / TypeScript + Vite
+├── tests/
+│   └── ClinicaDental.Dominio.Pruebas/
+├── ClinicaDental.slnx
 ├── CONTRIBUTING.md
+├── docker-compose.yml
+├── LICENSE
 └── README.md
 ```
 
@@ -140,20 +182,21 @@ La base de datos separa los contextos en cinco esquemas lógicos dentro de Postg
 
 ## Flujo de Trabajo y Calidad
 
-El repositorio opera bajo **GitFlow** y **Commits Atómicos** (un cambio lógico por commit, sin commits monolíticos, y con validación automática mediante GitHub Actions):
+El repositorio opera bajo **GitFlow** y **Commits Atómicos** bajo la especificación **Conventional Commits**, validados continuamente por GitHub Actions:
 
 ```mermaid
 gitGraph
     commit id: "chore(repo): base"
     branch develop
     checkout develop
-    branch docs/srs
-    commit id: "docs(srs): iso-29148"
-    commit id: "docs(uc): casos de uso"
+    branch feat/modulo-clinico
+    commit id: "feat(bd): migracion sql"
+    commit id: "feat(api): casos de uso"
+    commit id: "test(dominio): xunit"
     checkout develop
-    merge docs/srs
+    merge feat/modulo-clinico
     checkout main
-    merge develop tag: "v0.1.1-docs"
+    merge develop tag: "v1.9.0-footer-pqrs-navbar"
 ```
 
 Consulta las reglas de ramas, formato de commits y lista de verificación de Pull Requests en [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -165,6 +208,17 @@ Consulta las reglas de ramas, formato de commits y lista de verificación de Pul
 | Fase | Estado | Entregable |
 | :--- | :--- | :--- |
 | **Fase 1: Ingeniería y Documentación** | Completada | SRS, Casos de Uso, Arquitectura C4, Seguridad, Modelo ER y OpenAPI v3.0 |
-| **Fase 2: Base de Datos PostgreSQL 16** | Completada | 9 migraciones modulares, semillas, triggers de inmutabilidad y CI PostgreSQL |
-| **Fase 3: Backend .NET 10 + WhatsApp** | Completada | Clean Architecture, EF Core, Meta WhatsApp Cloud API, worker y pruebas xUnit |
-| **Fase 4: Frontend AURA Dental Studio** | Completada | HTML5/CSS3/TypeScript + Vite, Glassmorphism, Chart.js, Lucide Icons y facturas jsPDF |
+| **Fase 2: Base de Datos PostgreSQL 16** | Completada | 10 migraciones modulares, 4 semillas, triggers de inmutabilidad y CI PostgreSQL |
+| **Fase 3: Backend .NET 10 + WhatsApp + SMTP** | Completada | Clean Architecture, JWT Bearer, Meta WhatsApp Cloud API, MailKit SMTP, PQRS y pruebas xUnit |
+| **Fase 4: Portal Web y Panel Clínico** | Completada | HTML5/CSS3/TypeScript + Vite, paleta mate, modo oscuro, `Chart.js`, `Lucide Icons`, `simple-icons`, `jsPDF` y `Notyf` |
+| **Fase 5: Gobierno, PQRS y Licenciamiento** | Completada | Pie institucional con redes sociales, canal PQRS conectado a API y licencia propietaria oficial |
+
+---
+
+## Licencia y Propiedad Intelectual
+
+Copyright &copy; 2026 **Jhon Anderson Moreno**. Todos los derechos reservados.
+
+Este software es **propiedad exclusiva de Jhon Anderson Moreno** y se distribuye bajo una **Licencia de Software Propietario** únicamente para fines de evaluación técnica y portafolio. Queda prohibida su copia, redistribución, modificación o uso comercial sin autorización previa y por escrito del propietario.
+
+Consulta los términos completos en el archivo [LICENSE](LICENSE).

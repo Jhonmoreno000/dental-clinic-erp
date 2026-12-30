@@ -18,7 +18,7 @@
 
 ## Propósito del Proyecto
 
-Plataforma clínica, operativa y financiera diseñada bajo estándares de ingeniería de software empresarial para **AURA Dental Studio**, orientada a gestionar todos los procedimientos de un consultorio odontológico con trazabilidad clínica completa, control de infecciones, cumplimiento normativo y auditoría inmutable de Historia Clínica Electrónica (HCE).
+Plataforma clínica, operativa y financiera diseñada bajo estándares de ingeniería de software empresarial para un **Consultorio de Odontología**, orientada a gestionar todos los procedimientos odontológicos con trazabilidad clínica completa, control de infecciones, cumplimiento normativo y auditoría inmutable de Historia Clínica Electrónica (HCE).
 
 ## Vista Previa de la Plataforma
 

@@ -215,12 +215,137 @@
     </section>
   </main>
 
-  <footer class="pie-pagina">
-    <div class="contenedor" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
-      <span>Consultorio de Odontologia -- Atencion Clinica Especializada</span>
-      <span><a href="privacidad.html" class="enlace-legal">Politica de Privacidad y Cookies</a> | <a href="terminos.html" class="enlace-legal">Terminos y Seguridad</a></span>
+  <footer class="pie-pagina" aria-label="Informacion institucional y canales de atencion">
+    <div class="contenedor">
+      <div class="rejilla-pie">
+        <div class="columna-pie">
+          <a href="index.html" class="marca-pie">
+            <span class="marca-icono" aria-hidden="true"><i data-lucide="shield-plus"></i></span>
+            <span>Consultorio de Odontologia</span>
+          </a>
+          <p class="descripcion-pie">
+            Atencion odontologica integral con diagnostico digital 3D, trazabilidad de bioseguridad y seguimiento continuo por WhatsApp y correo electronico para cada paciente.
+          </p>
+          <div class="redes-sociales" aria-label="Redes sociales del consultorio">
+            <a class="enlace-red-social" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" data-icono-red="instagram"></a>
+            <a class="enlace-red-social" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" data-icono-red="facebook"></a>
+            <a class="enlace-red-social" href="https://wa.me/573004567890" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp" data-icono-red="whatsapp"></a>
+            <a class="enlace-red-social" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube" data-icono-red="youtube"></a>
+            <a class="enlace-red-social" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok" data-icono-red="tiktok"></a>
+          </div>
+        </div>
+
+        <div class="columna-pie">
+          <h3>Servicios y Portal</h3>
+          <ul class="lista-pie">
+            <li><a href="#microdiseno"><i data-lucide="chevron-right"></i><span>Diseno Estetico Digital</span></a></li>
+            <li><a href="#especialidades"><i data-lucide="chevron-right"></i><span>Especialidades Clinicas</span></a></li>
+            <li><a href="#protocolo"><i data-lucide="chevron-right"></i><span>Protocolo Odontologico</span></a></li>
+            <li><a href="#ubicacion"><i data-lucide="chevron-right"></i><span>Sede y Horarios</span></a></li>
+            <li><a href="login.html"><i data-lucide="chevron-right"></i><span>Portal de Citas y Panel</span></a></li>
+            <li><a href="registro.html"><i data-lucide="chevron-right"></i><span>Crear Cuenta de Paciente</span></a></li>
+          </ul>
+        </div>
+
+        <div class="columna-pie">
+          <h3>Informacion y Contacto</h3>
+          <div class="item-contacto-pie">
+            <i data-lucide="map-pin"></i>
+            <span>Calle 93 # 14-20, Torre Medica Centro Clinico, Piso 4, Consultorio 402, Bogota.</span>
+          </div>
+          <div class="item-contacto-pie">
+            <i data-lucide="clock"></i>
+            <span>Lunes a Viernes: 07:30 a 19:00<br>Sabados: 08:00 a 14:00</span>
+          </div>
+          <div class="item-contacto-pie">
+            <i data-lucide="phone"></i>
+            <span>Citas y WhatsApp: +57 300 456 7890<br>Urgencias prioritarias con cita diaria</span>
+          </div>
+          <div class="item-contacto-pie">
+            <i data-lucide="mail"></i>
+            <span>citas@consultorioodontologia.co<br>calidad@consultorioodontologia.co</span>
+          </div>
+          <div class="item-contacto-pie">
+            <i data-lucide="shield-check"></i>
+            <span>Habilitacion sanitaria vigente y esterilizacion trazable por lote.</span>
+          </div>
+        </div>
+
+        <div class="columna-pie">
+          <h3>Quejas, Reclamos y Mejoras</h3>
+          <div class="caja-pqrs-pie">
+            <p>
+              Tu experiencia orienta nuestra mejora continua. Radica quejas, reclamos, felicitaciones o sugerencias con numero de seguimiento oficial.
+            </p>
+            <button id="btn-abrir-modal-pqrs" type="button" class="boton boton-primario" style="width: 100%;">
+              <i data-lucide="message-square-plus" class="icono-lucide"></i>
+              <span>Radicar Queja o Mejora</span>
+            </button>
+            <p class="meta-pqrs-pie">
+              Respuesta formal en maximo 3 dias habiles. Atencion confidencial bajo Ley 1581 de 2012.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pie-inferior">
+        <span>&copy; 2026 Consultorio de Odontologia. Todos los derechos reservados. Proteccion de datos Ley 1581 de 2012.</span>
+        <div class="enlaces-legales-pie">
+          <a href="privacidad.html" class="enlace-legal">Politica de Privacidad y Cookies</a>
+          <a href="terminos.html" class="enlace-legal">Terminos y Seguridad</a>
+          <a href="#pqrs" id="enlace-pqrs-pie" class="enlace-legal">Canal de Quejas y Mejoras (PQRS)</a>
+        </div>
+      </div>
     </div>
   </footer>
+
+  <dialog id="modal-pqrs" class="modal-clinico" aria-labelledby="titulo-modal-pqrs">
+    <div class="modal-cabecera">
+      <h2 id="titulo-modal-pqrs">Canal de Quejas, Reclamos y Mejoras</h2>
+      <button type="button" class="boton boton-secundario" data-cerrar-modal="modal-pqrs">Cerrar</button>
+    </div>
+    <p style="font-size: 0.9rem; color: var(--color-texto-secundario); margin-bottom: 1rem;">
+      Comparte tu observacion para mejorar la calidad de nuestra atencion odontologica. Recibiras un numero de radicado inmediato.
+    </p>
+    <form id="form-modal-pqrs">
+      <div class="campo-formulario">
+        <label for="pqrs-tipo">Tipo de solicitud</label>
+        <select id="pqrs-tipo">
+          <option value="Sugerencia de mejora">Sugerencia de mejora</option>
+          <option value="Queja">Queja sobre el servicio</option>
+          <option value="Reclamo">Reclamo administrativo o de facturacion</option>
+          <option value="Felicitacion">Felicitacion al equipo clinico</option>
+        </select>
+      </div>
+      <div class="campo-formulario">
+        <label for="pqrs-area">Area relacionada</label>
+        <select id="pqrs-area">
+          <option value="Atencion odontologica">Atencion odontologica</option>
+          <option value="Agenda y puntualidad">Agenda y puntualidad</option>
+          <option value="Instalaciones y bioseguridad">Instalaciones y bioseguridad</option>
+          <option value="Facturacion y pagos">Facturacion y pagos</option>
+          <option value="Atencion al paciente">Atencion al paciente</option>
+        </select>
+      </div>
+      <div class="campo-formulario">
+        <label for="pqrs-nombre">Nombre completo (opcional)</label>
+        <input id="pqrs-nombre" type="text" placeholder="Puedes dejarlo vacio para envio anonimo">
+      </div>
+      <div class="campo-formulario">
+        <label for="pqrs-correo">Correo electronico para respuesta</label>
+        <input id="pqrs-correo" type="email" required placeholder="tu.correo@ejemplo.com">
+      </div>
+      <div class="campo-formulario">
+        <label for="pqrs-mensaje">Detalle de tu queja o propuesta de mejora</label>
+        <textarea id="pqrs-mensaje" required minlength="12" placeholder="Describe lo ocurrido o la mejora que te gustaria ver en el consultorio..."></textarea>
+      </div>
+      <button type="submit" class="boton boton-primario" style="width: 100%;">
+        <i data-lucide="send" class="icono-lucide"></i>
+        <span>Enviar Solicitud</span>
+      </button>
+    </form>
+    <p id="mensaje-pqrs" role="status" style="margin-top: 1rem; font-size: 0.9rem; font-weight: 600; color: var(--color-marca-primario);"></p>
+  </dialog>
 
   <script type="module" src="/ts/aplicacion.ts"></script>
 </body>

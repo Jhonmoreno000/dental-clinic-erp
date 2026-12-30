@@ -26,6 +26,7 @@ import { inicializarBannerCookies } from "./cookies.js";
 import { notificarAlerta, notificarExito, notificarInfo } from "./notificaciones.js";
 import { inicializarOdontograma } from "./odontograma.js";
 import { inicializarPanelOperativo } from "./panelControl.js";
+import { inicializarPiePagina } from "./piePagina.js";
 import { inicializarTema } from "./tema.js";
 
 const CLAVE_ROL = "consultorio_odontologia_perfil";
@@ -225,6 +226,7 @@ document.addEventListener("DOMContentLoaded", () => {
   inicializarVisorFrames();
   inicializarOdontograma();
   inicializarPanelOperativo();
+  inicializarPiePagina();
   inicializarLogin();
   inicializarRegistro();
   inicializarRecuperacion();

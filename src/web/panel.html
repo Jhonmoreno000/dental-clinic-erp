@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mi Consultorio | AURA Dental Studio</title>
+  <title>Panel Clinico | Consultorio de Odontologia</title>
   <link rel="icon" type="image/svg+xml" href="assets/imagenes/icono-clinica.svg">
   <link rel="stylesheet" href="assets/estilos/estilos.css">
 </head>
@@ -11,28 +11,47 @@
   <header class="encabezado">
     <nav class="barra-navegacion" aria-label="Navegacion del panel">
       <a href="index.html" class="marca-clinica">
-        <img src="assets/imagenes/icono-clinica.svg" class="icono-marca" alt="Logo AURA Dental Studio">
-        <span>AURA Dental Studio</span>
+        <img src="assets/imagenes/icono-clinica.svg" class="icono-marca" alt="Logo Consultorio de Odontologia">
+        <span>Consultorio de Odontologia</span>
       </a>
       <div class="acciones-nav">
         <span id="etiqueta-rol-activo" class="etiqueta-clinica ocultar-movil" style="margin: 0;">Perfil: Odontologo</span>
+        <div class="contenedor-notificaciones">
+          <button id="boton-campana-alertas" class="boton boton-secundario boton-campana" type="button" aria-label="Abrir centro de alertas y notificaciones" aria-expanded="false">
+            <i data-lucide="bell" class="icono-lucide"></i>
+            <span id="contador-alertas" class="contador-alertas">3</span>
+          </button>
+          <div id="panel-notificaciones" class="panel-notificaciones" role="region" aria-label="Centro de alertas">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <strong style="font-family: var(--fuente-titulos); font-size: 0.95rem;">Alertas y Notificaciones</strong>
+              <button id="btn-limpiar-alertas" type="button" class="boton-frame">Marcar todas</button>
+            </div>
+            <div id="lista-alertas-panel" class="lista-alertas"></div>
+          </div>
+        </div>
         <button id="boton-tema" class="boton boton-secundario" type="button">Modo Oscuro</button>
-        <a href="login.html" id="boton-cerrar-sesion" class="boton boton-secundario">Cerrar Sesion</a>
+        <a href="login.html" id="boton-cerrar-sesion" class="boton boton-secundario">Salir</a>
       </div>
     </nav>
   </header>
 
   <div class="layout-dashboard">
     <aside class="barra-lateral" aria-label="Menu del consultorio">
-      <span class="barra-lateral-titulo">Menu Principal</span>
+      <span class="barra-lateral-titulo">Gestion Clinica</span>
       <button type="button" class="nav-lateral-btn activo" data-vista="vista-resumen">
         <i data-lucide="layout-dashboard" class="icono-lucide"></i><span>Resumen General</span>
       </button>
       <button type="button" class="nav-lateral-btn" data-vista="vista-citas">
         <i data-lucide="calendar-clock" class="icono-lucide"></i><span>Agenda y WhatsApp</span>
       </button>
+      <button type="button" class="nav-lateral-btn" data-vista="vista-pacientes">
+        <i data-lucide="users" class="icono-lucide"></i><span>Pacientes e Historias</span>
+      </button>
       <button type="button" class="nav-lateral-btn" data-vista="vista-finanzas">
         <i data-lucide="wallet" class="icono-lucide"></i><span>Finanzas y Facturas</span>
+      </button>
+      <button type="button" class="nav-lateral-btn" data-vista="vista-inventario">
+        <i data-lucide="shield-check" class="icono-lucide"></i><span>Esterilizacion</span>
       </button>
       <button type="button" class="nav-lateral-btn" data-vista="vista-odontograma">
         <i data-lucide="smile" class="icono-lucide"></i><span>Mapa Dental</span>
@@ -53,13 +72,13 @@
           <article class="tarjeta-kpi">
             <span class="kpi-titulo">Ingresos Cobrados</span>
             <span id="kpi-ingresos" class="kpi-numero">$18.450.000</span>
-            <span class="metrica-etiqueta">Pagos recibidos este mes</span>
+            <span class="metrica-etiqueta">Recaudo acumulado del mes</span>
           </article>
           <article class="tarjeta-kpi kpi-con-anillo">
             <div>
               <span class="kpi-titulo">Proyeccion Citas</span>
               <span id="kpi-proyeccion" class="kpi-numero">$24.000.000</span>
-              <span class="metrica-etiqueta">Valor acumulado en agenda</span>
+              <span class="metrica-etiqueta">Valor agendado en consulta</span>
             </div>
             <div id="anillo-meta" class="anillo-progreso" data-objetivo="77%" data-etiqueta="77%" aria-label="Progreso de meta"></div>
           </article>
@@ -71,6 +90,11 @@
             </div>
             <div class="anillo-progreso" data-objetivo="92%" data-etiqueta="92%" aria-label="Confirmacion WhatsApp"></div>
           </article>
+          <article class="tarjeta-kpi">
+            <span class="kpi-titulo">Alertas Activas</span>
+            <span id="kpi-alertas-activas" class="kpi-numero">3</span>
+            <span class="metrica-etiqueta">Seguimientos pendientes hoy</span>
+          </article>
         </div>
 
         <div class="rejilla-graficas">
@@ -78,20 +102,20 @@
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem;">
               <div>
                 <span class="insignia-especialidad">Proyeccion Financiera</span>
-                <h2>Ingresos Reales vs Proyeccion</h2>
+                <h2>Ingresos Cobrados vs Proyeccion</h2>
               </div>
               <button id="boton-cargar-alertas" class="boton boton-secundario" type="button">
                 <i data-lucide="refresh-cw" class="icono-lucide"></i><span>Actualizar</span>
               </button>
             </div>
-            <p id="resultado-alertas" style="font-size: 0.86rem; color: var(--color-marca-primario); margin-bottom: 0.75rem;"></p>
+            <p id="resultado-alertas" style="font-size: 0.88rem; color: var(--color-marca-primario); margin-bottom: 0.75rem;"></p>
             <div class="contenedor-grafica">
               <canvas id="grafica-proyeccion" class="lienzo-grafica"></canvas>
             </div>
           </article>
 
           <article class="tarjeta">
-            <span class="insignia-especialidad">Rendimiento Semanal</span>
+            <span class="insignia-especialidad">Desempeno Semanal</span>
             <h2 style="margin-bottom: 0.75rem;">WhatsApp y Ocupacion</h2>
             <div class="contenedor-grafica">
               <canvas id="grafica-confirmacion" class="lienzo-grafica"></canvas>
@@ -103,13 +127,23 @@
       <!-- VISTA 2: AGENDA Y WHATSAPP -->
       <section id="vista-citas" class="vista-panel" aria-label="Agenda y recordatorios WhatsApp">
         <article class="tarjeta">
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;">
+          <div class="barra-filtros">
             <div>
-              <span class="insignia-especialidad">Seguimiento Automatico</span>
-              <h2>Agenda de Citas y Valor por Consulta</h2>
-              <p>Cada cita programada proyecta su valor en tus metricas y envia recordatorio por WhatsApp.</p>
+              <span class="insignia-especialidad">Control de Agenda</span>
+              <h2>Citas Programadas y Valor por Consulta</h2>
             </div>
-            <button id="btn-abrir-modal-cita-2" class="boton boton-panel-acento" type="button">+ Nueva Cita</button>
+            <button id="btn-abrir-modal-cita-2" class="boton boton-panel-acento" type="button">
+              <i data-lucide="calendar-plus" class="icono-lucide"></i><span>Nueva Cita</span>
+            </button>
+          </div>
+          <div class="barra-filtros">
+            <input id="buscador-citas" class="buscador-panel" type="search" placeholder="Buscar cita por paciente o tratamiento...">
+            <div class="lista-frames-btn" role="group" aria-label="Filtrar por estado de cita">
+              <button type="button" class="boton-frame activo" data-filtro-cita="Todas">Todas</button>
+              <button type="button" class="boton-frame" data-filtro-cita="Programada">Programadas</button>
+              <button type="button" class="boton-frame" data-filtro-cita="Confirmada">Confirmadas</button>
+              <button type="button" class="boton-frame" data-filtro-cita="Pagada">Pagadas</button>
+            </div>
           </div>
           <div class="tabla-clinica-contenedor">
             <table class="tabla-clinica">
@@ -129,30 +163,62 @@
         </article>
       </section>
 
-      <!-- VISTA 3: FINANZAS Y FACTURAS PDF -->
+      <!-- VISTA 3: PACIENTES E HISTORIAS -->
+      <section id="vista-pacientes" class="vista-panel" aria-label="Directorio de pacientes e historias">
+        <article class="tarjeta">
+          <div class="barra-filtros">
+            <div>
+              <span class="insignia-especialidad">Historia Clinica</span>
+              <h2>Directorio de Pacientes y Alertas Medicas</h2>
+            </div>
+            <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+              <input id="buscador-pacientes" class="buscador-panel" type="search" placeholder="Buscar por nombre o documento...">
+              <button id="btn-abrir-modal-paciente-2" class="boton boton-primario" type="button">+ Registrar Paciente</button>
+            </div>
+          </div>
+          <div class="tabla-clinica-contenedor">
+            <table class="tabla-clinica">
+              <thead>
+                <tr>
+                  <th>Paciente</th>
+                  <th>Documento</th>
+                  <th>WhatsApp</th>
+                  <th>Alerta Medica</th>
+                  <th>Ultimo Control</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-pacientes-body"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- VISTA 4: FINANZAS Y FACTURAS PDF -->
       <section id="vista-finanzas" class="vista-panel" aria-label="Finanzas y facturacion PDF">
         <div class="rejilla-graficas">
           <article class="tarjeta">
             <span class="insignia-especialidad">Rentabilidad</span>
             <h2>Produccion por Especialidad</h2>
-            <p style="margin-bottom: 1rem;">Participacion de cada especialidad en los ingresos del consultorio.</p>
+            <p style="margin-bottom: 1rem;">Distribucion de ingresos segun los tratamientos ejecutados en el consultorio.</p>
             <div class="contenedor-grafica">
               <canvas id="grafica-especialidades" class="lienzo-grafica"></canvas>
             </div>
           </article>
           <article class="tarjeta" style="display: flex; flex-direction: column; justify-content: space-between;">
             <div>
-              <span class="insignia-especialidad">Caja y Recibos</span>
-              <h2>Facturacion Instantanea en PDF</h2>
-              <p style="margin-bottom: 1.25rem;">Registra pagos de consultas y descarga el comprobante oficial en PDF con un solo clic.</p>
+              <span class="insignia-especialidad">Caja y Comprobantes</span>
+              <h2>Emision de Facturas en PDF</h2>
+              <p style="margin-bottom: 1.25rem;">Registra los pagos recibidos en consulta y genera el comprobante PDF oficial de inmediato.</p>
             </div>
-            <button id="btn-abrir-modal-pago" class="boton boton-panel-acento" type="button" style="width: 100%;">+ Registrar Pago y Generar Factura</button>
+            <button id="btn-abrir-modal-pago" class="boton boton-panel-acento" type="button" style="width: 100%;">
+              <i data-lucide="file-plus-2" class="icono-lucide"></i><span>Registrar Pago y Generar PDF</span>
+            </button>
           </article>
         </div>
 
         <article class="tarjeta">
-          <span class="insignia-especialidad">Comprobantes Emitidos</span>
-          <h2 style="margin-bottom: 1rem;">Facturas y Descarga PDF</h2>
+          <span class="insignia-especialidad">Historial Financiero</span>
+          <h2 style="margin-bottom: 1rem;">Facturas Emitidas</h2>
           <div class="tabla-clinica-contenedor">
             <table class="tabla-clinica">
               <thead>
@@ -172,15 +238,44 @@
         </article>
       </section>
 
-      <!-- VISTA 4: MAPA DENTAL -->
+      <!-- VISTA 5: ESTERILIZACION E INSUMOS -->
+      <section id="vista-inventario" class="vista-panel" aria-label="Bioseguridad y esterilizacion">
+        <article class="tarjeta">
+          <div class="barra-filtros">
+            <div>
+              <span class="insignia-especialidad">Control de Bioseguridad</span>
+              <h2>Bitacora de Ciclos de Esterilizacion</h2>
+              <p>Trazabilidad de lotes de autoclave vinculados a cada atencion clinica.</p>
+            </div>
+            <button id="btn-abrir-modal-esterilizacion" class="boton boton-primario" type="button">+ Registrar Ciclo</button>
+          </div>
+          <div class="tabla-clinica-contenedor">
+            <table class="tabla-clinica">
+              <thead>
+                <tr>
+                  <th>Lote</th>
+                  <th>Equipo Autoclave</th>
+                  <th>Temperatura</th>
+                  <th>Indicador Biologico</th>
+                  <th>Vencimiento</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-esterilizacion-body"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- VISTA 6: MAPA DENTAL -->
       <section id="vista-odontograma" class="vista-panel" aria-label="Mapa dental interactivo">
         <article class="tarjeta">
-          <span class="insignia-especialidad">Historia Dental Digital</span>
-          <h2>Mapa Dental Interactivo (32 Dientes)</h2>
-          <p>Toca cualquier diente para anotar su estado o el tratamiento realizado, sin necesidad de cuadernos.</p>
+          <span class="insignia-especialidad">Historia Dental</span>
+          <h2>Mapa Dental Interactivo (32 Piezas)</h2>
+          <p>Selecciona cualquier pieza dental para registrar su condicion clinica o tratamiento por cara.</p>
           <div id="contenedor-odontograma" class="rejilla-odontograma" role="group" aria-label="Mapa dental completo"></div>
           <p id="diente-seleccionado" style="margin-top: 1.25rem; font-weight: 600; color: var(--color-marca-primario);">
-            Diente seleccionado: Ninguno
+            Pieza seleccionada: Ninguna
           </p>
         </article>
       </section>
@@ -195,11 +290,11 @@
     </div>
     <form id="form-modal-paciente">
       <div class="campo-formulario">
-        <label for="pac-nombre">Nombre Completo</label>
+        <label for="pac-nombre">Nombre completo</label>
         <input id="pac-nombre" required placeholder="Ej. Camila Andrea Restrepo">
       </div>
       <div class="campo-formulario">
-        <label for="pac-doc">Documento de Identidad</label>
+        <label for="pac-doc">Documento de identidad</label>
         <input id="pac-doc" required placeholder="Ej. 1020304050">
       </div>
       <div class="campo-formulario">
@@ -207,8 +302,8 @@
         <input id="pac-wa" required placeholder="Ej. +57 300 123 4567">
       </div>
       <div class="campo-formulario">
-        <label for="pac-alergias">Alertas Medicas o Alergias</label>
-        <input id="pac-alergias" placeholder="Ej. Alergia a penicilina / Ninguna">
+        <label for="pac-alergias">Alertas medicas o alergias</label>
+        <input id="pac-alergias" placeholder="Ej. Alergia a penicilina / Sin alergias">
       </div>
       <button type="submit" class="boton boton-primario" style="width: 100%;">Guardar Paciente</button>
     </form>
@@ -216,7 +311,7 @@
 
   <dialog id="modal-cita" class="modal-clinico" aria-labelledby="titulo-modal-cita">
     <div class="modal-cabecera">
-      <h2 id="titulo-modal-cita">Agendar Cita con WhatsApp</h2>
+      <h2 id="titulo-modal-cita">Agendar Cita con Recordatorio WhatsApp</h2>
       <button type="button" class="boton boton-secundario" data-cerrar-modal="modal-cita">Cerrar</button>
     </div>
     <form id="form-modal-cita">
@@ -225,25 +320,25 @@
         <input id="cita-paciente" required placeholder="Nombre del paciente">
       </div>
       <div class="campo-formulario">
-        <label for="cita-fecha">Fecha y Hora</label>
+        <label for="cita-fecha">Fecha y hora</label>
         <input id="cita-fecha" type="datetime-local" required>
       </div>
       <div class="campo-formulario">
-        <label for="cita-proc">Procedimiento y Valor de Consulta</label>
+        <label for="cita-proc">Procedimiento y valor de consulta</label>
         <select id="cita-proc">
-          <option value="Micro-Diseno DSD|1250000">Micro-Diseno DSD ($1.250.000)</option>
+          <option value="Micro-Diseno Estetico|1250000">Micro-Diseno Estetico ($1.250.000)</option>
           <option value="Endodoncia Unirradicular|420000">Endodoncia Unirradicular ($420.000)</option>
           <option value="Implantologia Guiada 3D|2400000">Implantologia Guiada 3D ($2.400.000)</option>
           <option value="Valoracion Odontologica|80000">Valoracion Odontologica ($80.000)</option>
         </select>
       </div>
-      <button type="submit" class="boton boton-primario" style="width: 100%;">Agendar y Proyectar Valor</button>
+      <button type="submit" class="boton boton-primario" style="width: 100%;">Agendar y Actualizar Proyeccion</button>
     </form>
   </dialog>
 
   <dialog id="modal-pago" class="modal-clinico" aria-labelledby="titulo-modal-pago">
     <div class="modal-cabecera">
-      <h2 id="titulo-modal-pago">Registrar Pago y Factura PDF</h2>
+      <h2 id="titulo-modal-pago">Registrar Pago y Emitir Factura PDF</h2>
       <button type="button" class="boton boton-secundario" data-cerrar-modal="modal-pago">Cerrar</button>
     </div>
     <form id="form-modal-pago">
@@ -252,15 +347,15 @@
         <input id="pago-paciente" required placeholder="Nombre del paciente">
       </div>
       <div class="campo-formulario">
-        <label for="pago-procedimiento">Procedimiento / Consulta</label>
-        <input id="pago-procedimiento" required placeholder="Ej. Micro-Diseno DSD">
+        <label for="pago-procedimiento">Procedimiento realizado</label>
+        <input id="pago-procedimiento" required placeholder="Ej. Endodoncia Unirradicular">
       </div>
       <div class="campo-formulario">
-        <label for="pago-monto">Monto Pagado (COP)</label>
+        <label for="pago-monto">Monto pagado (COP)</label>
         <input id="pago-monto" type="number" min="1000" step="1000" required placeholder="420000">
       </div>
       <div class="campo-formulario">
-        <label for="pago-metodo">Metodo de Pago</label>
+        <label for="pago-metodo">Metodo de pago</label>
         <select id="pago-metodo">
           <option value="Tarjeta">Tarjeta</option>
           <option value="Transferencia">Transferencia</option>
@@ -268,38 +363,60 @@
           <option value="Aseguradora">Aseguradora</option>
         </select>
       </div>
-      <button type="submit" class="boton boton-primario" style="width: 100%;">Guardar Pago y Descargar Factura PDF</button>
+      <button type="submit" class="boton boton-primario" style="width: 100%;">Guardar Pago y Descargar PDF</button>
+    </form>
+  </dialog>
+
+  <dialog id="modal-esterilizacion" class="modal-clinico" aria-labelledby="titulo-modal-est">
+    <div class="modal-cabecera">
+      <h2 id="titulo-modal-est">Registrar Ciclo de Autoclave</h2>
+      <button type="button" class="boton boton-secundario" data-cerrar-modal="modal-esterilizacion">Cerrar</button>
+    </div>
+    <form id="form-modal-esterilizacion">
+      <div class="campo-formulario">
+        <label for="est-lote">Codigo de lote</label>
+        <input id="est-lote" required placeholder="Ej. LOTE-2026-094">
+      </div>
+      <div class="campo-formulario">
+        <label for="est-equipo">Equipo autoclave</label>
+        <input id="est-equipo" required value="Autoclave Clase B - Unidad 1">
+      </div>
+      <div class="campo-formulario">
+        <label for="est-vence">Fecha de vencimiento</label>
+        <input id="est-vence" type="date" required>
+      </div>
+      <button type="submit" class="boton boton-primario" style="width: 100%;">Registrar Lote Certificado</button>
     </form>
   </dialog>
 
   <dialog id="modal-odontograma" class="modal-clinico" aria-labelledby="titulo-modal-odontograma">
     <div class="modal-cabecera">
-      <h2 id="titulo-modal-odontograma">Diente <span id="modal-diente-codigo"></span></h2>
+      <h2 id="titulo-modal-odontograma">Pieza Dental <span id="modal-diente-codigo"></span></h2>
       <button type="button" class="boton boton-secundario" data-cerrar-modal="modal-odontograma">Cerrar</button>
     </div>
     <form id="form-modal-odontograma">
       <div class="campo-formulario">
-        <label for="odo-superficie">Zona del Diente</label>
+        <label for="odo-superficie">Cara o zona dental</label>
         <select id="odo-superficie">
           <option value="O">Cara Masticatoria (O/I)</option>
           <option value="M">Lado Mesial (M)</option>
           <option value="D">Lado Distal (D)</option>
           <option value="V">Cara Frontal (V)</option>
           <option value="L">Cara Interna (L)</option>
-          <option value="COMPLETO">Diente Completo</option>
+          <option value="COMPLETO">Pieza Completa</option>
         </select>
       </div>
       <div class="campo-formulario">
-        <label for="odo-condicion">Estado o Tratamiento</label>
+        <label for="odo-condicion">Condicion o tratamiento</label>
         <select id="odo-condicion">
           <option value="CARIES">Caries por tratar</option>
           <option value="RESINA">Restauracion en resina</option>
-          <option value="CARILLA_DSD">Carilla de micro-diseno</option>
+          <option value="CARILLA">Carilla ceramica</option>
           <option value="ENDODONCIA">Tratamiento de conductos</option>
           <option value="IMPLANTE">Implante dental</option>
         </select>
       </div>
-      <button type="submit" class="boton boton-primario" style="width: 100%;">Guardar en Mapa Dental</button>
+      <button type="submit" class="boton boton-primario" style="width: 100%;">Guardar Hallazgo</button>
     </form>
   </dialog>
 

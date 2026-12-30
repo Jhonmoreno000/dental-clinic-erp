@@ -64,8 +64,9 @@ a {
 .encabezado {
   position: sticky;
   top: 0.85rem;
-  z-index: 120;
-  width: min(1180px, 94%);
+  z-index: 250;
+  isolation: isolate;
+  width: min(1240px, 95%);
   margin: 0.85rem auto 0;
   border-radius: 18px;
   background-color: var(--vidrio-fondo);
@@ -85,18 +86,19 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.65rem 1.2rem;
+  gap: 0.6rem;
+  padding: 0.58rem 1.05rem;
 }
 
 .marca-clinica {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.55rem;
   font-weight: 700;
-  font-size: 1.02rem;
+  font-size: 0.98rem;
   letter-spacing: -0.02em;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .marca-icono {
@@ -155,14 +157,15 @@ a {
 .enlaces-nav {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.15rem;
   list-style: none;
+  min-width: 0;
 }
 
 .enlaces-nav a {
-  padding: 0.45rem 0.8rem;
+  padding: 0.42rem 0.65rem;
   border-radius: 8px;
-  font-size: 0.92rem;
+  font-size: 0.89rem;
   font-weight: 600;
   white-space: nowrap;
   color: var(--color-texto-secundario);
@@ -177,7 +180,13 @@ a {
 .acciones-nav {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.acciones-nav .boton:not(.boton-campana) {
+  padding: 0.5rem 0.88rem;
+  font-size: 0.88rem;
 }
 
 .boton-menu-movil {
@@ -580,6 +589,8 @@ a {
 }
 
 .mapa-embebido {
+  position: relative;
+  z-index: 1;
   width: 100%;
   min-height: 360px;
   border: 1px solid var(--color-borde);
@@ -1106,19 +1117,190 @@ dialog.modal-clinico::backdrop {
 }
 
 .pie-pagina {
-  padding: 2.25rem 0;
+  padding: 3.75rem 0 1.75rem;
   background-color: var(--color-fondo-institucional);
   color: var(--color-texto-institucional-suave);
-  border-top: 1px solid var(--color-borde);
+  border-top: 1px solid color-mix(in srgb, var(--color-texto-institucional) 14%, transparent);
+  font-size: 0.92rem;
+}
+
+.rejilla-pie {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr) minmax(0, 1.2fr) minmax(0, 1.25fr);
+  gap: 2.25rem;
+  padding-bottom: 2.5rem;
+}
+
+.columna-pie h3 {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--color-texto-institucional);
+  letter-spacing: 0.01em;
+  margin-bottom: 1rem;
+}
+
+.marca-pie {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: 1.08rem;
+  color: var(--color-texto-institucional);
+  margin-bottom: 0.85rem;
+}
+
+.descripcion-pie {
+  color: var(--color-texto-institucional-suave);
+  font-size: 0.91rem;
+  line-height: 1.65;
+  margin-bottom: 1.25rem;
+}
+
+.redes-sociales {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.enlace-red-social {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--color-texto-institucional) 18%, transparent);
+  background-color: color-mix(in srgb, var(--color-texto-institucional) 6%, transparent);
+  color: var(--color-texto-institucional);
+  display: grid;
+  place-items: center;
+  transition: background-color var(--transicion-base), border-color var(--transicion-base), transform var(--transicion-base);
+}
+
+.enlace-red-social svg {
+  width: 18px;
+  height: 18px;
+}
+
+.enlace-red-social:hover {
+  background-color: var(--color-marca-primario);
+  border-color: var(--color-marca-primario);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.lista-pie {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.lista-pie a {
+  color: var(--color-texto-institucional-suave);
+  font-size: 0.91rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: color var(--transicion-base);
+}
+
+.lista-pie a:hover {
+  color: var(--color-texto-institucional);
+}
+
+.lista-pie a svg {
+  width: 14px;
+  height: 14px;
+  color: var(--color-oro-precision);
+  flex-shrink: 0;
+}
+
+.item-contacto-pie {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 0.72rem;
   font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.item-contacto-pie svg {
+  width: 17px;
+  height: 17px;
+  color: var(--color-oro-precision);
+  flex-shrink: 0;
+  margin-top: 0.18rem;
+}
+
+.caja-pqrs-pie {
+  padding: 1.15rem;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--color-texto-institucional) 16%, transparent);
+  background-color: color-mix(in srgb, var(--color-texto-institucional) 5%, transparent);
+}
+
+.caja-pqrs-pie p {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  margin-bottom: 0.95rem;
+  color: var(--color-texto-institucional-suave);
+}
+
+.meta-pqrs-pie {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--color-texto-institucional-suave);
+  opacity: 0.88;
+}
+
+.pie-inferior {
+  padding-top: 1.35rem;
+  border-top: 1px solid color-mix(in srgb, var(--color-texto-institucional) 14%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  font-size: 0.85rem;
+}
+
+.enlaces-legales-pie {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  flex-wrap: wrap;
 }
 
 .pie-pagina .enlace-legal {
   color: var(--color-texto-institucional);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.pie-pagina .enlace-legal:hover {
+  text-decoration: underline;
+}
+
+.campo-formulario textarea {
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--color-borde);
+  background-color: var(--color-fondo-primario);
+  color: var(--color-texto-primario);
+  font-size: 0.95rem;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 96px;
+}
+
+.campo-formulario textarea:focus {
+  outline: 2px solid color-mix(in srgb, var(--color-marca-primario) 40%, transparent);
+  border-color: var(--color-marca-primario);
 }
 
 /* Responsivo Tablet y Movil */
-@media (max-width: 1080px) {
+@media (max-width: 1160px) {
   .enlaces-nav,
   .ocultar-movil {
     display: none;
@@ -1129,6 +1311,12 @@ dialog.modal-clinico::backdrop {
     flex-shrink: 0;
   }
 
+  .rejilla-pie {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1080px) {
   .rejilla-hero,
   .rejilla-microdiseno,
   .rejilla-ubicacion,
@@ -1189,6 +1377,8 @@ dialog.modal-clinico::backdrop {
     gap: 0.45rem;
     white-space: normal;
     line-height: 1.15;
+    flex-shrink: 1;
+    min-width: 0;
   }
 
   .marca-icono {
@@ -1197,8 +1387,12 @@ dialog.modal-clinico::backdrop {
   }
 
   .acciones-nav .boton:not(.boton-campana) {
-    padding: 0.44rem 0.68rem;
+    padding: 0.44rem 0.62rem;
     font-size: 0.78rem;
+  }
+
+  #boton-tema .texto-tema {
+    display: none;
   }
 
   .barra-lateral {
@@ -1213,7 +1407,8 @@ dialog.modal-clinico::backdrop {
   }
 
   .metricas-hero,
-  .rejilla-kpis {
+  .rejilla-kpis,
+  .rejilla-pie {
     grid-template-columns: 1fr;
   }
 

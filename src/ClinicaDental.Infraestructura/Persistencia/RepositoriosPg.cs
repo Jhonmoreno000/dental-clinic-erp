@@ -18,6 +18,9 @@ public sealed class RepositorioPacientesPg : IRepositorioPacientes
     public Task<Paciente?> ObtenerPorIdAsync(Guid id, CancellationToken cancellationToken = default)
         => _db.Pacientes.FirstOrDefaultAsync(p => p.Id == id, cancellationToken);
 
+    public async Task<IReadOnlyList<Paciente>> ListarRecientesAsync(int limite = 50, CancellationToken cancellationToken = default)
+        => await _db.Pacientes.OrderByDescending(p => p.CreadoEn).Take(limite).ToListAsync(cancellationToken);
+
     public Task AgregarAsync(Paciente paciente, CancellationToken cancellationToken = default)
         => _db.Pacientes.AddAsync(paciente, cancellationToken).AsTask();
 }
@@ -30,6 +33,9 @@ public sealed class RepositorioCitasPg : IRepositorioCitas
 
     public Task<Cita?> ObtenerPorIdAsync(Guid id, CancellationToken cancellationToken = default)
         => _db.Citas.FirstOrDefaultAsync(c => c.Id == id, cancellationToken);
+
+    public async Task<IReadOnlyList<Cita>> ListarRecientesAsync(int limite = 50, CancellationToken cancellationToken = default)
+        => await _db.Citas.OrderByDescending(c => c.FechaInicio).Take(limite).ToListAsync(cancellationToken);
 
     public Task<bool> ExisteTraslapeAsync(
         Guid odontologoId,

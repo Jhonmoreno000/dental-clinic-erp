@@ -96,6 +96,8 @@ public sealed class ProcesarRespuestaWhatsAppPruebas
     {
         public Task<Cita?> ObtenerPorIdAsync(Guid id, CancellationToken ct = default)
             => Task.FromResult(id == cita.Id ? cita : null);
+        public Task<IReadOnlyList<Cita>> ListarRecientesAsync(int limite = 50, CancellationToken ct = default)
+            => Task.FromResult<IReadOnlyList<Cita>>([cita]);
         public Task<bool> ExisteTraslapeAsync(Guid o, Guid op, DateTimeOffset i, DateTimeOffset f, CancellationToken ct = default)
             => Task.FromResult(false);
         public Task AgregarAsync(Cita c, CancellationToken ct = default) => Task.CompletedTask;

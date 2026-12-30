@@ -13,12 +13,14 @@ public interface IRepositorioPacientes
 {
     Task<bool> ExistePorDocumentoHashAsync(string documentoHash, CancellationToken cancellationToken = default);
     Task<Paciente?> ObtenerPorIdAsync(Guid id, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<Paciente>> ListarRecientesAsync(int limite = 50, CancellationToken cancellationToken = default);
     Task AgregarAsync(Paciente paciente, CancellationToken cancellationToken = default);
 }
 
 public interface IRepositorioCitas
 {
     Task<Cita?> ObtenerPorIdAsync(Guid id, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<Cita>> ListarRecientesAsync(int limite = 50, CancellationToken cancellationToken = default);
     Task<bool> ExisteTraslapeAsync(Guid odontologoId, Guid operatorioId, DateTimeOffset inicio, DateTimeOffset fin, CancellationToken cancellationToken = default);
     Task AgregarAsync(Cita cita, CancellationToken cancellationToken = default);
 }

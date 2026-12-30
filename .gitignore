@@ -32,6 +32,7 @@ coverage/
 # Logs and temporary files
 *.log
 logs/
+correos_salida/
 tmp/
 temp/
 .DS_Store

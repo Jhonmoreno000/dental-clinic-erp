@@ -3,6 +3,7 @@ using ClinicaDental.Dominio.Agenda;
 using ClinicaDental.Dominio.Clinica;
 using ClinicaDental.Dominio.Facturacion;
 using ClinicaDental.Dominio.Notificaciones;
+using ClinicaDental.Dominio.Seguridad;
 using Microsoft.EntityFrameworkCore;
 
 namespace ClinicaDental.Infraestructura.Persistencia;
@@ -11,15 +12,79 @@ public sealed class ClinicaDbContext : DbContext, IUnidadDeTrabajo
 {
     public ClinicaDbContext(DbContextOptions<ClinicaDbContext> options) : base(options) { }
 
+    public DbSet<Usuario> Usuarios => Set<Usuario>();
+    public DbSet<RolPg> Roles => Set<RolPg>();
+    public DbSet<UsuarioRolPg> UsuariosRoles => Set<UsuarioRolPg>();
+    public DbSet<CodigoRecuperacion> CodigosRecuperacion => Set<CodigoRecuperacion>();
+    public DbSet<OdontologoPg> Odontologos => Set<OdontologoPg>();
     public DbSet<Paciente> Pacientes => Set<Paciente>();
     public DbSet<Cita> Citas => Set<Cita>();
     public DbSet<EncuentroClinico> EncuentrosClinicos => Set<EncuentroClinico>();
     public DbSet<Factura> Facturas => Set<Factura>();
     public DbSet<NotificacionCita> Notificaciones => Set<NotificacionCita>();
     public DbSet<AlertaOperativa> AlertasOperativas => Set<AlertaOperativa>();
+    public DbSet<RegistroCorreo> RegistrosCorreo => Set<RegistroCorreo>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<Usuario>(e =>
+        {
+            e.ToTable("usuarios", "seguridad");
+            e.HasKey(u => u.Id);
+            e.Property(u => u.Id).HasColumnName("id");
+            e.Property(u => u.Correo).HasColumnName("correo").HasMaxLength(255);
+            e.Property(u => u.NombreCompleto).HasColumnName("nombre_completo").HasMaxLength(160);
+            e.Property(u => u.ContrasenaHash).HasColumnName("contrasena_hash");
+            e.Property(u => u.TelefonoWhatsapp).HasColumnName("telefono_whatsapp").HasMaxLength(32);
+            e.Property(u => u.MfaHabilitado).HasColumnName("mfa_habilitado");
+            e.Property(u => u.Activo).HasColumnName("activo");
+            e.Property(u => u.IntentosFallidos).HasColumnName("intentos_fallidos");
+            e.Property(u => u.BloqueadoHasta).HasColumnName("bloqueado_hasta");
+            e.Property(u => u.CreadoEn).HasColumnName("creado_en");
+            e.Property(u => u.Version).HasColumnName("version").IsConcurrencyToken();
+            e.Ignore(u => u.EventosDominio);
+        });
+
+        modelBuilder.Entity<RolPg>(e =>
+        {
+            e.ToTable("roles", "seguridad");
+            e.HasKey(r => r.Id);
+            e.Property(r => r.Id).HasColumnName("id");
+            e.Property(r => r.Codigo).HasColumnName("codigo").HasMaxLength(32);
+            e.Property(r => r.Nombre).HasColumnName("nombre").HasMaxLength(64);
+        });
+
+        modelBuilder.Entity<UsuarioRolPg>(e =>
+        {
+            e.ToTable("usuarios_roles", "seguridad");
+            e.HasKey(ur => new { ur.UsuarioId, ur.RolId });
+            e.Property(ur => ur.UsuarioId).HasColumnName("usuario_id");
+            e.Property(ur => ur.RolId).HasColumnName("rol_id");
+            e.Property(ur => ur.AsignadoEn).HasColumnName("asignado_en");
+        });
+
+        modelBuilder.Entity<CodigoRecuperacion>(e =>
+        {
+            e.ToTable("codigos_recuperacion", "seguridad");
+            e.HasKey(c => c.Id);
+            e.Property(c => c.Id).HasColumnName("id");
+            e.Property(c => c.UsuarioId).HasColumnName("usuario_id");
+            e.Property(c => c.CodigoHash).HasColumnName("codigo_hash").HasMaxLength(64);
+            e.Property(c => c.ExpiraEn).HasColumnName("expira_en");
+            e.Property(c => c.Usado).HasColumnName("usado");
+            e.Property(c => c.CreadoEn).HasColumnName("creado_en");
+        });
+
+        modelBuilder.Entity<OdontologoPg>(e =>
+        {
+            e.ToTable("odontologos", "agenda");
+            e.HasKey(o => o.Id);
+            e.Property(o => o.Id).HasColumnName("id");
+            e.Property(o => o.UsuarioId).HasColumnName("usuario_id");
+            e.Property(o => o.RegistroProfesional).HasColumnName("registro_profesional").HasMaxLength(64);
+            e.Property(o => o.Especialidad).HasColumnName("especialidad").HasMaxLength(64);
+            e.Property(o => o.Activo).HasColumnName("activo");
+        });
         modelBuilder.Entity<Paciente>(e =>
         {
             e.ToTable("pacientes", "clinica");
@@ -51,6 +116,12 @@ public sealed class ClinicaDbContext : DbContext, IUnidadDeTrabajo
             e.Property(c => c.OperatorioId).HasColumnName("operatorio_id");
             e.Property(c => c.FechaInicio).HasColumnName("fecha_inicio");
             e.Property(c => c.FechaFin).HasColumnName("fecha_fin");
+            e.Property(c => c.Procedimiento).HasColumnName("procedimiento").HasMaxLength(160);
+            e.Property(c => c.ValorConsulta).HasColumnName("valor_consulta");
+            e.Property(c => c.NombrePaciente).HasColumnName("nombre_paciente").HasMaxLength(200);
+            e.Property(c => c.CorreoPaciente).HasColumnName("correo_paciente").HasMaxLength(255);
+            e.Property(c => c.NombreOdontologo).HasColumnName("nombre_odontologo").HasMaxLength(200);
+            e.Property(c => c.CorreoOdontologo).HasColumnName("correo_odontologo").HasMaxLength(255);
             e.Property(c => c.Estado).HasColumnName("estado").HasConversion<string>();
             e.Property(c => c.MotivoCancelacion).HasColumnName("motivo_cancelacion").HasMaxLength(255);
             e.Property(c => c.CreadoEn).HasColumnName("creado_en");
@@ -136,6 +207,21 @@ public sealed class ClinicaDbContext : DbContext, IUnidadDeTrabajo
             e.Property(a => a.Resuelta).HasColumnName("resuelta");
             e.Property(a => a.CreadaEn).HasColumnName("creada_en");
             e.Property(a => a.ResueltaEn).HasColumnName("resuelta_en");
+        });
+
+        modelBuilder.Entity<RegistroCorreo>(e =>
+        {
+            e.ToTable("registro_correos", "agenda");
+            e.HasKey(r => r.Id);
+            e.Property(r => r.Id).HasColumnName("id");
+            e.Property(r => r.CitaId).HasColumnName("cita_id");
+            e.Property(r => r.TipoDestinatario).HasColumnName("tipo_destinatario").HasConversion<string>();
+            e.Property(r => r.CorreoDestino).HasColumnName("correo_destino").HasMaxLength(255);
+            e.Property(r => r.Asunto).HasColumnName("asunto").HasMaxLength(240);
+            e.Property(r => r.Estado).HasColumnName("estado").HasConversion<string>();
+            e.Property(r => r.IdMensaje).HasColumnName("id_mensaje").HasMaxLength(160);
+            e.Property(r => r.DetalleError).HasColumnName("detalle_error");
+            e.Property(r => r.EnviadoEn).HasColumnName("enviado_en");
         });
     }
 

@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Iniciar Sesion | AURA Dental Studio</title>
+  <title>Iniciar Sesion | Consultorio de Odontologia</title>
   <link rel="icon" type="image/svg+xml" href="assets/imagenes/icono-clinica.svg">
   <link rel="stylesheet" href="assets/estilos/estilos.css">
 </head>
 <body>
   <header class="encabezado">
-    <nav class="contenedor barra-navegacion" aria-label="Navegacion de acceso">
+    <nav class="barra-navegacion" aria-label="Navegacion de acceso">
       <a href="index.html" class="marca-clinica">
-        <img src="assets/imagenes/icono-clinica.svg" class="icono-marca" alt="Logo AURA Dental Studio">
-        <span>AURA Dental Studio</span>
+        <img src="assets/imagenes/icono-clinica.svg" class="icono-marca" alt="Logo Consultorio de Odontologia">
+        <span>Consultorio de Odontologia</span>
       </a>
       <div class="acciones-nav">
         <button id="boton-tema" class="boton boton-secundario" type="button">Modo Oscuro</button>
@@ -22,57 +22,57 @@
   </header>
 
   <main class="rejilla-login-dividida">
-    <section class="panel-visual-login" aria-label="Consultorio AURA Dental Studio">
-      <img src="assets/imagenes/clinica-operatorio.jpg" alt="Consultorio odontologico AURA Dental Studio">
+    <section class="panel-visual-login" aria-label="Consultorio de Odontologia">
+      <img src="assets/imagenes/clinica-operatorio.jpg" alt="Sala clinica del Consultorio de Odontologia">
       <div class="panel-visual-contenido">
-        <span class="etiqueta-clinica">AURA Dental Studio</span>
-        <h2 style="font-size: 1.9rem; line-height: 1.2; margin-bottom: 0.75rem;">
-          Sonrisas disenadas con precision y calidez humana
+        <span class="etiqueta-clinica">Portal del Consultorio</span>
+        <h2 style="font-size: 1.85rem; line-height: 1.2; margin-bottom: 0.75rem;">
+          Gestion clinica ordenada para profesionales y pacientes
         </h2>
-        <p style="font-size: 0.95rem; opacity: 0.92;">
-          Gestiona tus citas, recibe recordatorios automaticos por WhatsApp y consulta tu historia odontologica desde cualquier lugar, sin papeles ni esperas.
+        <p style="font-size: 0.96rem; opacity: 0.92;">
+          Consulta la agenda diaria, el estado de tus citas confirmadas por WhatsApp, la evolucion dental y los comprobantes de pago en un solo espacio.
         </p>
       </div>
     </section>
 
     <section class="panel-formulario-login" aria-labelledby="titulo-login">
       <div class="tarjeta-login revelar-scroll visible">
-        <span class="etiqueta-clinica">Bienvenido de nuevo</span>
-        <h1 id="titulo-login" style="font-size: 1.65rem; margin-bottom: 0.4rem;">Inicia sesion</h1>
-        <p style="color: var(--color-texto-secundario); font-size: 0.92rem; margin-bottom: 1.5rem;">
-          Ingresa tus datos para acceder a tu agenda, historia clinica y seguimiento.
+        <span class="etiqueta-clinica">Acceso Seguro</span>
+        <h1 id="titulo-login" style="font-size: 1.6rem; margin-bottom: 0.35rem;">Iniciar sesion</h1>
+        <p style="color: var(--color-texto-secundario); font-size: 0.94rem; margin-bottom: 1.45rem;">
+          Ingresa tus credenciales para acceder al panel del consultorio.
         </p>
 
         <form id="formulario-login">
           <div class="campo-formulario">
             <label for="correo">Correo electronico</label>
-            <input id="correo" name="correo" type="email" required placeholder="tu.correo@ejemplo.com" autocomplete="username">
+            <input id="correo" name="correo" type="email" required placeholder="nombre@correo.com" autocomplete="username">
           </div>
           <div class="campo-formulario">
             <label for="contrasena">Contrasena</label>
             <input id="contrasena" name="contrasena" type="password" required placeholder="Escribe tu contrasena" autocomplete="current-password">
           </div>
           <div class="campo-formulario">
-            <label for="rol">¿Como deseas ingresar?</label>
+            <label for="rol">Tipo de usuario</label>
             <select id="rol" name="rol">
               <option value="Odontologo">Odontologo / Especialista</option>
-              <option value="Recepcion">Recepcion y Citas</option>
-              <option value="Auxiliar">Auxiliar Clinico</option>
+              <option value="Recepcion">Recepcion y Agenda</option>
+              <option value="Auxiliar">Auxiliar de Odontologia</option>
               <option value="Administracion">Administracion y Finanzas</option>
               <option value="Paciente">Paciente</option>
             </select>
           </div>
           <div style="display: flex; justify-content: flex-end; margin-bottom: 1rem;">
-            <a href="recuperar.html" class="enlace-legal" style="font-size: 0.86rem;">¿Olvidaste tu contrasena?</a>
+            <a href="recuperar.html" class="enlace-legal" style="font-size: 0.88rem;">¿Olvidaste tu contrasena?</a>
           </div>
           <button type="submit" class="boton boton-primario" style="width: 100%;">
-            Ingresar a mi espacio
+            Ingresar al Consultorio
           </button>
         </form>
 
-        <p id="mensaje-login" role="status" style="margin-top: 1rem; font-size: 0.88rem; color: var(--color-marca-primario);"></p>
-        <p style="margin-top: 1.25rem; text-align: center; font-size: 0.9rem; color: var(--color-texto-secundario);">
-          ¿Aun no tienes cuenta? <a href="registro.html" class="enlace-legal">Crear cuenta gratis</a>
+        <p id="mensaje-login" role="status" style="margin-top: 1rem; font-size: 0.9rem; color: var(--color-marca-primario);"></p>
+        <p style="margin-top: 1.2rem; text-align: center; font-size: 0.92rem; color: var(--color-texto-secundario);">
+          ¿Aun no tienes cuenta? <a href="registro.html" class="enlace-legal">Crear cuenta</a>
         </p>
       </div>
     </section>

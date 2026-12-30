@@ -1,3 +1,5 @@
+import { notificarExito } from "./notificaciones.js";
+
 const DIENTES_PERMANENTES_FDI: readonly number[] = [
   18, 17, 16, 15, 14, 13, 12, 11,
   21, 22, 23, 24, 25, 26, 27, 28,
@@ -40,7 +42,8 @@ export function inicializarOdontograma(): void {
     const botonDiente = contenedor.querySelector<HTMLButtonElement>(`[data-fdi="${dienteActual}"]`);
 
     botonDiente?.classList.add("seleccionado");
-    etiqueta.textContent = `Ultimo hallazgo registrado: FDI ${dienteActual} | Superficie ${superficie} | ${condicion}`;
+    etiqueta.textContent = `Ultimo hallazgo registrado: Pieza ${dienteActual} | Zona ${superficie} | ${condicion}`;
+    notificarExito(`Hallazgo guardado en pieza dental ${dienteActual}.`);
     modal?.close();
   });
 }

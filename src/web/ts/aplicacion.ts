@@ -1,3 +1,9 @@
+import "@fontsource/plus-jakarta-sans/600.css";
+import "@fontsource/plus-jakarta-sans/700.css";
+import "@fontsource/source-sans-3/400.css";
+import "@fontsource/source-sans-3/600.css";
+import "notyf/notyf.min.css";
+
 import { createIcons, icons } from "lucide";
 import {
   inicializarAnillosProgreso,
@@ -8,11 +14,12 @@ import {
 } from "./animaciones.js";
 import { obtenerAlertasSeguimiento } from "./clienteApi.js";
 import { inicializarBannerCookies } from "./cookies.js";
+import { notificarAlerta, notificarExito, notificarInfo } from "./notificaciones.js";
 import { inicializarOdontograma } from "./odontograma.js";
 import { inicializarPanelOperativo } from "./panelControl.js";
 import { inicializarTema } from "./tema.js";
 
-const CLAVE_ROL = "aura_dental_perfil";
+const CLAVE_ROL = "consultorio_odontologia_perfil";
 
 function inicializarLogin(): void {
   const formulario = document.getElementById("formulario-login") as HTMLFormElement | null;
@@ -26,8 +33,9 @@ function inicializarLogin(): void {
 
     sessionStorage.setItem(CLAVE_ROL, perfil);
     if (mensaje) {
-      mensaje.textContent = `Bienvenido. Ingresando como ${perfil}...`;
+      mensaje.textContent = `Acceso autorizado como ${perfil}. Ingresando al panel...`;
     }
+    notificarExito(`Bienvenido al Consultorio de Odontologia (${perfil}).`);
 
     window.setTimeout(() => {
       window.location.href = "panel.html";
@@ -48,13 +56,15 @@ function inicializarRegistro(): void {
 
     if (clave !== confirmar) {
       if (mensaje) mensaje.textContent = "Las contrasenas no coinciden. Verifica e intenta nuevamente.";
+      notificarAlerta("Las contrasenas ingresadas no coinciden.");
       return;
     }
 
     sessionStorage.setItem(CLAVE_ROL, `Paciente (${nombre})`);
     if (mensaje) {
-      mensaje.textContent = `¡Cuenta creada con exito, ${nombre}! Redirigiendo a tu espacio...`;
+      mensaje.textContent = `Cuenta registrada para ${nombre}. Redirigiendo al portal...`;
     }
+    notificarExito(`Cuenta creada correctamente para ${nombre}.`);
 
     window.setTimeout(() => {
       window.location.href = "panel.html";
@@ -73,15 +83,17 @@ function inicializarRecuperacion(): void {
     const contacto = (document.getElementById("rec-contacto") as HTMLInputElement).value.trim();
     paso2.style.display = "block";
     if (mensaje) {
-      mensaje.textContent = `Enviamos un codigo de 6 digitos a ${contacto}. Ingresalo abajo para crear tu nueva contrasena.`;
+      mensaje.textContent = `Enviamos un codigo de 6 digitos a ${contacto}. Ingresalo abajo para restablecer tu contrasena.`;
     }
+    notificarInfo("Codigo de verificacion enviado.");
   });
 
   paso2.addEventListener("submit", (evento) => {
     evento.preventDefault();
     if (mensaje) {
-      mensaje.textContent = "Tu contrasena ha sido actualizada correctamente. Ya puedes iniciar sesion.";
+      mensaje.textContent = "Tu contrasena ha sido actualizada. Ya puedes iniciar sesion.";
     }
+    notificarExito("Contrasena restablecida correctamente.");
     window.setTimeout(() => {
       window.location.href = "login.html";
     }, 800);
@@ -99,15 +111,17 @@ function inicializarPanelClinico(): void {
   const salida = document.getElementById("resultado-alertas");
   if (botonAlertas && salida) {
     botonAlertas.addEventListener("click", async () => {
-      salida.textContent = "Actualizando recordatorios de WhatsApp...";
+      salida.textContent = "Consultando estado de recordatorios WhatsApp...";
       try {
         const datos = await obtenerAlertasSeguimiento();
         const sinConfirmar = datos.citasSinConfirmar.length;
         const pendientes = datos.notificacionesPendientes;
         const reprogramaciones = datos.alertasActivas.length;
-        salida.textContent = `Resumen al dia: ${sinConfirmar} cita(s) por confirmar, ${reprogramaciones} solicitud(es) de cambio y ${pendientes} recordatorio(s) programados por WhatsApp.`;
+        salida.textContent = `Seguimiento actualizado: ${sinConfirmar} cita(s) por confirmar, ${reprogramaciones} solicitud(es) de cambio y ${pendientes} recordatorio(s) programados por WhatsApp.`;
+        notificarExito("Recordatorios de WhatsApp actualizados.");
       } catch {
-        salida.textContent = "Recordatorios actualizados en modo local.";
+        salida.textContent = "Recordatorios verificados en modo local.";
+        notificarInfo("Recordatorios actualizados localmente.");
       }
     });
   }

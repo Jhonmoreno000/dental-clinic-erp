@@ -12,7 +12,16 @@ import {
   inicializarMenuMovil,
   inicializarVisorFrames
 } from "./animaciones.js";
-import { obtenerAlertasSeguimiento } from "./clienteApi.js";
+import {
+  cerrarSesionJwt,
+  guardarSesionJwt,
+  iniciarSesionApi,
+  obtenerAlertasSeguimiento,
+  obtenerSesionJwt,
+  registrarUsuarioApi,
+  restablecerContrasenaApi,
+  solicitarRecuperacionApi
+} from "./clienteApi.js";
 import { inicializarBannerCookies } from "./cookies.js";
 import { notificarAlerta, notificarExito, notificarInfo } from "./notificaciones.js";
 import { inicializarOdontograma } from "./odontograma.js";
@@ -25,21 +34,46 @@ function inicializarLogin(): void {
   const formulario = document.getElementById("formulario-login") as HTMLFormElement | null;
   if (!formulario) return;
 
-  formulario.addEventListener("submit", (evento) => {
+  formulario.addEventListener("submit", async (evento) => {
     evento.preventDefault();
+    const correo = (document.getElementById("correo") as HTMLInputElement).value.trim();
+    const contrasena = (document.getElementById("contrasena") as HTMLInputElement).value;
     const selectorRol = document.getElementById("rol") as HTMLSelectElement | null;
     const mensaje = document.getElementById("mensaje-login");
-    const perfil = selectorRol?.value ?? "Odontologo";
+    const perfilSeleccionado = selectorRol?.value ?? "Odontologo";
 
-    sessionStorage.setItem(CLAVE_ROL, perfil);
-    if (mensaje) {
-      mensaje.textContent = `Acceso autorizado como ${perfil}. Ingresando al panel...`;
+    if (mensaje) mensaje.textContent = "Validando credenciales...";
+
+    try {
+      const sesion = await iniciarSesionApi(correo, contrasena);
+      guardarSesionJwt(sesion);
+      sessionStorage.setItem(CLAVE_ROL, `${sesion.nombreCompleto} (${sesion.rol})`);
+
+      if (mensaje) {
+        mensaje.textContent = `Acceso autorizado para ${sesion.nombreCompleto}. Ingresando al panel...`;
+      }
+      notificarExito(`Bienvenido, ${sesion.nombreCompleto}.`);
+
+      window.setTimeout(() => {
+        window.location.href = "panel.html";
+      }, 350);
+    } catch (error) {
+      const detalle = error instanceof Error ? error.message : "No fue posible iniciar sesion.";
+      if (detalle.includes("Failed to fetch")) {
+        sessionStorage.setItem(CLAVE_ROL, perfilSeleccionado);
+        if (mensaje) {
+          mensaje.textContent = `API local no disponible; ingresando en modo de demostracion como ${perfilSeleccionado}...`;
+        }
+        notificarInfo(`Ingresando en modo demostracion (${perfilSeleccionado}).`);
+        window.setTimeout(() => {
+          window.location.href = "panel.html";
+        }, 450);
+        return;
+      }
+
+      if (mensaje) mensaje.textContent = detalle;
+      notificarAlerta(detalle);
     }
-    notificarExito(`Bienvenido al Consultorio de Odontologia (${perfil}).`);
-
-    window.setTimeout(() => {
-      window.location.href = "panel.html";
-    }, 350);
   });
 }
 
@@ -47,11 +81,13 @@ function inicializarRegistro(): void {
   const formulario = document.getElementById("formulario-registro") as HTMLFormElement | null;
   if (!formulario) return;
 
-  formulario.addEventListener("submit", (evento) => {
+  formulario.addEventListener("submit", async (evento) => {
     evento.preventDefault();
+    const nombre = (document.getElementById("reg-nombre") as HTMLInputElement).value.trim();
+    const correo = (document.getElementById("reg-correo") as HTMLInputElement).value.trim();
+    const whatsapp = (document.getElementById("reg-whatsapp") as HTMLInputElement).value.trim();
     const clave = (document.getElementById("reg-clave") as HTMLInputElement).value;
     const confirmar = (document.getElementById("reg-confirmar") as HTMLInputElement).value;
-    const nombre = (document.getElementById("reg-nombre") as HTMLInputElement).value.trim();
     const mensaje = document.getElementById("mensaje-registro");
 
     if (clave !== confirmar) {
@@ -60,15 +96,32 @@ function inicializarRegistro(): void {
       return;
     }
 
-    sessionStorage.setItem(CLAVE_ROL, `Paciente (${nombre})`);
-    if (mensaje) {
-      mensaje.textContent = `Cuenta registrada para ${nombre}. Redirigiendo al portal...`;
-    }
-    notificarExito(`Cuenta creada correctamente para ${nombre}.`);
+    if (mensaje) mensaje.textContent = "Registrando cuenta en el servidor...";
 
-    window.setTimeout(() => {
-      window.location.href = "panel.html";
-    }, 500);
+    try {
+      const sesion = await registrarUsuarioApi({
+        nombreCompleto: nombre,
+        correo,
+        contrasena: clave,
+        telefonoWhatsapp: whatsapp,
+        rolCodigo: "PACIENTE"
+      });
+
+      guardarSesionJwt(sesion);
+      sessionStorage.setItem(CLAVE_ROL, `${sesion.nombreCompleto} (${sesion.rol})`);
+      if (mensaje) {
+        mensaje.textContent = `Cuenta registrada para ${sesion.nombreCompleto}. Redirigiendo al portal...`;
+      }
+      notificarExito(`Cuenta creada correctamente para ${sesion.nombreCompleto}.`);
+
+      window.setTimeout(() => {
+        window.location.href = "panel.html";
+      }, 450);
+    } catch (error) {
+      const detalle = error instanceof Error ? error.message : "No fue posible registrar la cuenta.";
+      if (mensaje) mensaje.textContent = detalle;
+      notificarAlerta(detalle);
+    }
   });
 }
 
@@ -78,33 +131,62 @@ function inicializarRecuperacion(): void {
   const mensaje = document.getElementById("mensaje-recuperar");
   if (!paso1 || !paso2) return;
 
-  paso1.addEventListener("submit", (evento) => {
+  let correoSolicitado = "";
+
+  paso1.addEventListener("submit", async (evento) => {
     evento.preventDefault();
-    const contacto = (document.getElementById("rec-contacto") as HTMLInputElement).value.trim();
-    paso2.style.display = "block";
-    if (mensaje) {
-      mensaje.textContent = `Enviamos un codigo de 6 digitos a ${contacto}. Ingresalo abajo para restablecer tu contrasena.`;
+    correoSolicitado = (document.getElementById("rec-contacto") as HTMLInputElement).value.trim();
+    if (mensaje) mensaje.textContent = "Enviando codigo de verificacion al correo...";
+
+    try {
+      const respuesta = await solicitarRecuperacionApi(correoSolicitado);
+      paso2.style.display = "block";
+      const textoCodigo = respuesta.codigoVistaPreviaLocal
+        ? ` Codigo de prueba local: ${respuesta.codigoVistaPreviaLocal}.`
+        : "";
+      if (mensaje) {
+        mensaje.textContent = `${respuesta.mensaje}${textoCodigo}`;
+      }
+      notificarInfo("Codigo de verificacion enviado al correo.");
+    } catch (error) {
+      const detalle = error instanceof Error ? error.message : "Error al solicitar codigo.";
+      if (mensaje) mensaje.textContent = detalle;
+      notificarAlerta(detalle);
     }
-    notificarInfo("Codigo de verificacion enviado.");
   });
 
-  paso2.addEventListener("submit", (evento) => {
+  paso2.addEventListener("submit", async (evento) => {
     evento.preventDefault();
-    if (mensaje) {
-      mensaje.textContent = "Tu contrasena ha sido actualizada. Ya puedes iniciar sesion.";
+    const codigo = (document.getElementById("rec-codigo") as HTMLInputElement).value.trim();
+    const nuevaClave = (document.getElementById("rec-nueva-clave") as HTMLInputElement).value;
+
+    try {
+      await restablecerContrasenaApi(correoSolicitado, codigo, nuevaClave);
+      if (mensaje) {
+        mensaje.textContent = "Tu contrasena ha sido actualizada. Ya puedes iniciar sesion.";
+      }
+      notificarExito("Contrasena restablecida correctamente.");
+      window.setTimeout(() => {
+        window.location.href = "login.html";
+      }, 800);
+    } catch (error) {
+      const detalle = error instanceof Error ? error.message : "Codigo invalido o expirado.";
+      if (mensaje) mensaje.textContent = detalle;
+      notificarAlerta(detalle);
     }
-    notificarExito("Contrasena restablecida correctamente.");
-    window.setTimeout(() => {
-      window.location.href = "login.html";
-    }, 800);
   });
 }
 
 function inicializarPanelClinico(): void {
   const etiquetaRol = document.getElementById("etiqueta-rol-activo");
   if (etiquetaRol) {
-    const perfil = sessionStorage.getItem(CLAVE_ROL) ?? "Odontologo";
-    etiquetaRol.textContent = `Perfil: ${perfil}`;
+    const sesion = obtenerSesionJwt();
+    if (sesion) {
+      etiquetaRol.textContent = `${sesion.nombreCompleto} (${sesion.rol})`;
+    } else {
+      const perfil = sessionStorage.getItem(CLAVE_ROL) ?? "Odontologo";
+      etiquetaRol.textContent = `Perfil: ${perfil}`;
+    }
   }
 
   const botonAlertas = document.getElementById("boton-cargar-alertas");
@@ -127,7 +209,10 @@ function inicializarPanelClinico(): void {
   }
 
   const botonSalir = document.getElementById("boton-cerrar-sesion");
-  botonSalir?.addEventListener("click", () => sessionStorage.removeItem(CLAVE_ROL));
+  botonSalir?.addEventListener("click", () => {
+    sessionStorage.removeItem(CLAVE_ROL);
+    cerrarSesionJwt();
+  });
 }
 
 document.addEventListener("DOMContentLoaded", () => {

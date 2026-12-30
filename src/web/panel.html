@@ -156,6 +156,7 @@
               <thead>
                 <tr>
                   <th>Paciente</th>
+                  <th>Odontologo</th>
                   <th>Procedimiento</th>
                   <th>Valor Consulta</th>
                   <th>Fecha / Hora</th>
@@ -164,6 +165,31 @@
                 </tr>
               </thead>
               <tbody id="tabla-citas-body"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="tarjeta">
+          <div class="barra-filtros">
+            <div>
+              <span class="insignia-especialidad">Notificaciones Automaticas por Correo</span>
+              <h2>Correos Enviados al Paciente y al Odontologo</h2>
+              <p>Cada cita agendada genera un correo de confirmacion para el paciente y un aviso completo para el odontologo asignado.</p>
+            </div>
+          </div>
+          <div class="tabla-clinica-contenedor">
+            <table class="tabla-clinica">
+              <thead>
+                <tr>
+                  <th>Destinatario</th>
+                  <th>Rol</th>
+                  <th>Asunto</th>
+                  <th>Estado</th>
+                  <th>Enviado</th>
+                  <th>Vista Previa</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-correos-body"></tbody>
             </table>
           </div>
         </article>
@@ -317,13 +343,44 @@
 
   <dialog id="modal-cita" class="modal-clinico" aria-labelledby="titulo-modal-cita">
     <div class="modal-cabecera">
-      <h2 id="titulo-modal-cita">Agendar Cita con Recordatorio WhatsApp</h2>
+      <h2 id="titulo-modal-cita">Agendar Cita y Notificar por Correo</h2>
       <button type="button" class="boton boton-secundario" data-cerrar-modal="modal-cita">Cerrar</button>
     </div>
     <form id="form-modal-cita">
       <div class="campo-formulario">
-        <label for="cita-paciente">Paciente</label>
-        <input id="cita-paciente" required placeholder="Nombre del paciente">
+        <label for="cita-paciente">Nombre del paciente</label>
+        <input id="cita-paciente" required placeholder="Ej. Sofia Ramirez">
+      </div>
+      <div class="campo-formulario">
+        <label for="cita-correo-paciente">Correo electronico del paciente</label>
+        <input id="cita-correo-paciente" type="email" required placeholder="paciente@correo.com">
+      </div>
+      <div class="campo-formulario">
+        <label for="cita-whatsapp-paciente">WhatsApp del paciente</label>
+        <input id="cita-whatsapp-paciente" type="tel" placeholder="Ej. +57 315 802 4412">
+      </div>
+      <div class="campo-formulario">
+        <label for="cita-odontologo">Odontologo asignado (recibe correo de nueva cita)</label>
+        <select id="cita-odontologo">
+          <option value="01950000-0000-7000-8000-000000000201|Dra. Carolina Valencia|dra.valencia@consultorioodontologia.co|Rehabilitacion Oral y Estetica">
+            Dra. Carolina Valencia — Rehabilitacion Oral (dra.valencia@consultorioodontologia.co)
+          </option>
+          <option value="01950000-0000-7000-8000-000000000202|Dr. Andres Felipe Rojas|dr.rojas@consultorioodontologia.co|Endodoncia Microscopica">
+            Dr. Andres Felipe Rojas — Endodoncia (dr.rojas@consultorioodontologia.co)
+          </option>
+          <option value="01950000-0000-7000-8000-000000000203|Dr. Mateo Cardenas|dr.cardenas@consultorioodontologia.co|Implantologia Guiada 3D">
+            Dr. Mateo Cardenas — Implantologia 3D (dr.cardenas@consultorioodontologia.co)
+          </option>
+        </select>
+      </div>
+      <div class="campo-formulario">
+        <label for="cita-operatorio">Consultorio / Operatorio</label>
+        <select id="cita-operatorio">
+          <option value="01950000-0000-7000-8000-000000000101|Operatorio 1 - Odontologia General">Operatorio 1 - Odontologia General</option>
+          <option value="01950000-0000-7000-8000-000000000102|Operatorio 2 - Endodoncia y Rehabilitacion">Operatorio 2 - Endodoncia y Rehabilitacion</option>
+          <option value="01950000-0000-7000-8000-000000000103|Operatorio 3 - Cirugia Oral e Implantologia">Operatorio 3 - Cirugia Oral e Implantologia</option>
+          <option value="01950000-0000-7000-8000-000000000104|Operatorio 4 - Ortodoncia y Odontopediatria">Operatorio 4 - Ortodoncia y Odontopediatria</option>
+        </select>
       </div>
       <div class="campo-formulario">
         <label for="cita-fecha">Fecha y hora</label>
@@ -338,8 +395,19 @@
           <option value="Valoracion Odontologica|80000">Valoracion Odontologica ($80.000)</option>
         </select>
       </div>
-      <button type="submit" class="boton boton-primario" style="width: 100%;">Agendar y Actualizar Proyeccion</button>
+      <p style="font-size: 0.84rem; color: var(--color-texto-secundario); margin-bottom: 1rem;">
+        Al confirmar, el sistema enviara un correo al odontologo con los datos de la nueva cita y un correo de confirmacion al paciente.
+      </p>
+      <button type="submit" class="boton boton-primario" style="width: 100%;">Agendar y Enviar Correos</button>
     </form>
+  </dialog>
+
+  <dialog id="modal-vista-correo" class="modal-clinico" aria-labelledby="titulo-vista-correo">
+    <div class="modal-cabecera">
+      <h2 id="titulo-vista-correo">Detalle del Correo Enviado</h2>
+      <button type="button" class="boton boton-secundario" data-cerrar-modal="modal-vista-correo">Cerrar</button>
+    </div>
+    <div id="contenido-vista-correo" style="font-size: 0.92rem; line-height: 1.55;"></div>
   </dialog>
 
   <dialog id="modal-pago" class="modal-clinico" aria-labelledby="titulo-modal-pago">

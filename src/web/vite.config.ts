@@ -1,5 +1,8 @@
-import { resolve } from "node:path";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
+
+const raiz = dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   base: "./",
@@ -8,13 +11,13 @@ export default defineConfig({
     emptyOutDir: true,
     rollupOptions: {
       input: {
-        inicio: resolve(__dirname, "index.html"),
-        login: resolve(__dirname, "login.html"),
-        registro: resolve(__dirname, "registro.html"),
-        recuperar: resolve(__dirname, "recuperar.html"),
-        panel: resolve(__dirname, "panel.html"),
-        privacidad: resolve(__dirname, "privacidad.html"),
-        terminos: resolve(__dirname, "terminos.html")
+        inicio: resolve(raiz, "index.html"),
+        login: resolve(raiz, "login.html"),
+        registro: resolve(raiz, "registro.html"),
+        recuperar: resolve(raiz, "recuperar.html"),
+        panel: resolve(raiz, "panel.html"),
+        privacidad: resolve(raiz, "privacidad.html"),
+        terminos: resolve(raiz, "terminos.html")
       }
     }
   }

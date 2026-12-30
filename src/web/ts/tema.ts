@@ -1,4 +1,4 @@
-import { createIcons, icons } from "lucide";
+import { renderizarIconos } from "./iconos.js";
 
 const CLAVE_TEMA = "clinica_dental_tema";
 
@@ -20,7 +20,7 @@ export function inicializarTema(): void {
   });
 }
 
-function aplicarTema(tema: TemaVisual): void {
+export function aplicarTema(tema: TemaVisual): void {
   document.documentElement.setAttribute("data-tema", tema);
   const botonTema = document.getElementById("boton-tema");
   if (!botonTema) return;
@@ -28,5 +28,5 @@ function aplicarTema(tema: TemaVisual): void {
   const nombreIcono = tema === "oscuro" ? "sun" : "moon";
   const texto = tema === "oscuro" ? "Modo Claro" : "Modo Oscuro";
   botonTema.innerHTML = `<i data-lucide="${nombreIcono}" class="icono-lucide"></i><span class="texto-tema">${texto}</span>`;
-  createIcons({ icons });
+  renderizarIconos();
 }

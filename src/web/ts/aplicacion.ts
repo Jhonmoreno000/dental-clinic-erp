@@ -4,7 +4,6 @@ import "@fontsource/source-sans-3/400.css";
 import "@fontsource/source-sans-3/600.css";
 import "notyf/notyf.min.css";
 
-import { createIcons, icons } from "lucide";
 import {
   inicializarAnillosProgreso,
   inicializarAnimacionesScroll,
@@ -23,10 +22,8 @@ import {
   solicitarRecuperacionApi
 } from "./clienteApi.js";
 import { inicializarBannerCookies } from "./cookies.js";
+import { renderizarIconos } from "./iconos.js";
 import { notificarAlerta, notificarExito, notificarInfo } from "./notificaciones.js";
-import { inicializarOdontograma } from "./odontograma.js";
-import { inicializarPanelOperativo } from "./panelControl.js";
-import { inicializarPiePagina } from "./piePagina.js";
 import { inicializarTema } from "./tema.js";
 
 const CLAVE_ROL = "consultorio_odontologia_perfil";
@@ -224,12 +221,22 @@ document.addEventListener("DOMContentLoaded", () => {
   inicializarAnillosProgreso();
   inicializarComparadorMicrodiseno();
   inicializarVisorFrames();
-  inicializarOdontograma();
-  inicializarPanelOperativo();
-  inicializarPiePagina();
   inicializarLogin();
   inicializarRegistro();
   inicializarRecuperacion();
   inicializarPanelClinico();
-  createIcons({ icons });
+
+  if (document.getElementById("contenedor-odontograma")) {
+    void import("./odontograma.js").then((m) => m.inicializarOdontograma());
+  }
+
+  if (document.getElementById("vista-resumen")) {
+    void import("./panelControl.js").then((m) => m.inicializarPanelOperativo());
+  }
+
+  if (document.querySelector("[data-icono-red]") || document.getElementById("modal-pqrs")) {
+    void import("./piePagina.js").then((m) => m.inicializarPiePagina());
+  }
+
+  renderizarIconos();
 });

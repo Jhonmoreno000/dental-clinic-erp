@@ -830,7 +830,7 @@ a {
 
 .kpi-numero {
   display: block;
-  font-size: 1.65rem;
+  font-size: 1.38rem;
   font-weight: 700;
   color: var(--color-marca-primario);
   margin: 0.2rem 0;
@@ -838,8 +838,8 @@ a {
 
 .anillo-progreso {
   --progreso-anillo: 0%;
-  width: 60px;
-  height: 60px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   background: conic-gradient(var(--color-marca-primario) var(--progreso-anillo), var(--color-borde) 0%);
   display: grid;
@@ -850,15 +850,15 @@ a {
 
 .anillo-progreso::before {
   content: attr(data-etiqueta);
-  width: 46px;
-  height: 46px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background-color: var(--color-fondo-solido);
   color: var(--color-texto-primario);
   display: grid;
   place-items: center;
   font-family: var(--fuente-titulos);
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   font-weight: 700;
 }
 
@@ -1127,8 +1127,10 @@ dialog.modal-clinico::backdrop {
   }
 
   .marca-clinica {
-    font-size: 0.88rem;
-    gap: 0.45rem;
+    font-size: 0.8rem;
+    gap: 0.4rem;
+    white-space: normal;
+    line-height: 1.15;
   }
 
   .icono-marca {

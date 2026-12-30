@@ -72,7 +72,9 @@ jobs:
           ROLES=$(psql -h localhost -U clinica_admin -d odontologia_erp -tAc "SELECT COUNT(*) FROM seguridad.roles;")
           OPS=$(psql -h localhost -U clinica_admin -d odontologia_erp -tAc "SELECT COUNT(*) FROM agenda.operatorios;")
           PROCS=$(psql -h localhost -U clinica_admin -d odontologia_erp -tAc "SELECT COUNT(*) FROM clinica.catalogo_procedimientos;")
-          echo "Roles=$ROLES Operatorios=$OPS Procedimientos=$PROCS"
-          test "$ROLES" -eq 5
+          ODONT=$(psql -h localhost -U clinica_admin -d odontologia_erp -tAc "SELECT COUNT(*) FROM agenda.odontologos;")
+          echo "Roles=$ROLES Operatorios=$OPS Procedimientos=$PROCS Odontologos=$ODONT"
+          test "$ROLES" -eq 6
           test "$OPS" -eq 4
           test "$PROCS" -eq 18
+          test "$ODONT" -eq 3

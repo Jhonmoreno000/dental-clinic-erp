@@ -1,11 +1,13 @@
 using ClinicaDental.Aplicacion.Pacientes;
 using ClinicaDental.Aplicacion.Puertos;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ClinicaDental.Api.Controllers;
 
 [ApiController]
 [Route("api/v1/pacientes")]
+[Authorize]
 public sealed class PacientesController : ControllerBase
 {
     private readonly RegistrarPacienteManejador _registrar;
@@ -15,6 +17,21 @@ public sealed class PacientesController : ControllerBase
     {
         _registrar = registrar;
         _repositorio = repositorio;
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Listar(CancellationToken ct)
+    {
+        var pacientes = await _repositorio.ListarRecientesAsync(50, ct);
+        return Ok(pacientes.Select(p => new
+        {
+            p.Id,
+            p.Nombres,
+            p.Apellidos,
+            p.FechaNacimiento,
+            SexoBiologico = p.SexoBiologico.ToString(),
+            p.CreadoEn
+        }));
     }
 
     [HttpPost]

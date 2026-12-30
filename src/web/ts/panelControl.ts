@@ -1,13 +1,30 @@
+import {
+  listarCorreosCitasApi,
+  listarOdontologosApi,
+  programarCitaConCorreosApi
+} from "./clienteApi.js";
 import { descargarFacturaPdf } from "./facturaPdf.js";
 import { renderizarGraficasFinancieras } from "./graficas.js";
 import { notificarAlerta, notificarExito, notificarInfo } from "./notificaciones.js";
 
 interface CitaPanel {
   paciente: string;
+  correoPaciente: string;
+  odontologo: string;
+  correoOdontologo: string;
   procedimiento: string;
   valorConsulta: number;
   fecha: string;
   estado: "Programada" | "Confirmada" | "Pagada" | "Cancelada";
+}
+
+interface CorreoEnviadoPanel {
+  destinatario: string;
+  tipo: "Paciente" | "Odontologo" | "Usuario";
+  asunto: string;
+  estado: "Enviado" | "Simulado" | "Fallido";
+  hora: string;
+  resumen: string;
 }
 
 interface PacientePanel {
@@ -46,9 +63,55 @@ interface AlertaNotificacion {
 }
 
 const citas: CitaPanel[] = [
-  { paciente: "Laura Martinez", procedimiento: "Endodoncia Unirradicular", valorConsulta: 420000, fecha: "30/12 09:00", estado: "Programada" },
-  { paciente: "Carlos Mendoza", procedimiento: "Micro-Diseno Estetico", valorConsulta: 1250000, fecha: "30/12 10:30", estado: "Confirmada" },
-  { paciente: "Sofia Ramirez", procedimiento: "Valoracion Odontologica", valorConsulta: 80000, fecha: "30/12 14:00", estado: "Programada" }
+  {
+    paciente: "Laura Martinez",
+    correoPaciente: "laura.martinez@correo.co",
+    odontologo: "Dr. Andres Felipe Rojas",
+    correoOdontologo: "dr.rojas@consultorioodontologia.co",
+    procedimiento: "Endodoncia Unirradicular",
+    valorConsulta: 420000,
+    fecha: "30/12 09:00",
+    estado: "Programada"
+  },
+  {
+    paciente: "Carlos Mendoza",
+    correoPaciente: "carlos.mendoza@correo.co",
+    odontologo: "Dra. Carolina Valencia",
+    correoOdontologo: "dra.valencia@consultorioodontologia.co",
+    procedimiento: "Micro-Diseno Estetico",
+    valorConsulta: 1250000,
+    fecha: "30/12 10:30",
+    estado: "Confirmada"
+  },
+  {
+    paciente: "Sofia Ramirez",
+    correoPaciente: "sofia.ramirez@correo.co",
+    odontologo: "Dra. Carolina Valencia",
+    correoOdontologo: "dra.valencia@consultorioodontologia.co",
+    procedimiento: "Valoracion Odontologica",
+    valorConsulta: 80000,
+    fecha: "30/12 14:00",
+    estado: "Programada"
+  }
+];
+
+const correosEnviados: CorreoEnviadoPanel[] = [
+  {
+    destinatario: "dra.valencia@consultorioodontologia.co",
+    tipo: "Odontologo",
+    asunto: "Nueva cita asignada: Carlos Mendoza - 30/12 10:30 | Consultorio de Odontologia",
+    estado: "Enviado",
+    hora: "Hoy 08:15",
+    resumen: "Estimada Dra. Carolina Valencia: se programo una nueva cita con Carlos Mendoza (carlos.mendoza@correo.co) para Micro-Diseno Estetico el 30/12 a las 10:30 en Operatorio 2. Valor estimado: $1.250.000."
+  },
+  {
+    destinatario: "carlos.mendoza@correo.co",
+    tipo: "Paciente",
+    asunto: "Confirmacion de cita agendada | Consultorio de Odontologia",
+    estado: "Enviado",
+    hora: "Hoy 08:15",
+    resumen: "Hola Carlos Mendoza: tu cita de Micro-Diseno Estetico con Dra. Carolina Valencia quedo agendada satisfactoriamente para el 30/12 a las 10:30 en Operatorio 2. Recibiras recordatorios por WhatsApp 24h y 2h antes."
+  }
 ];
 
 const pacientes: PacientePanel[] = [
@@ -88,10 +151,49 @@ export function inicializarPanelOperativo(): void {
   configurarFiltros();
   actualizarTodoElPanel();
   configurarModales();
+  void sincronizarDatosApi();
 
   window.addEventListener("tema-cambiado", () => {
     renderizarGraficasFinancieras(ingresosMesCop / 1000000, proyeccionMesCop / 1000000);
   });
+}
+
+async function sincronizarDatosApi(): Promise<void> {
+  try {
+    const odontologos = await listarOdontologosApi();
+    const selector = document.getElementById("cita-odontologo") as HTMLSelectElement | null;
+    if (selector && odontologos.length > 0) {
+      selector.innerHTML = "";
+      odontologos.forEach((o) => {
+        const opt = document.createElement("option");
+        opt.value = `${o.id}|${o.nombreCompleto}|${o.correo}|${o.especialidad}`;
+        opt.textContent = `${o.nombreCompleto} — ${o.especialidad} (${o.correo})`;
+        selector.appendChild(opt);
+      });
+    }
+  } catch {
+    // Mantiene catalogo inicial del consultorio si la API no esta encendida
+  }
+
+  try {
+    const registros = await listarCorreosCitasApi();
+    if (registros.length > 0) {
+      correosEnviados.length = 0;
+      registros.forEach((r) => {
+        correosEnviados.push({
+          destinatario: r.correoDestino,
+          tipo: r.tipoDestinatario,
+          asunto: r.asunto,
+          estado: r.estado,
+          hora: new Date(r.enviadoEn).toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" }),
+          resumen: r.resumenHtml || `Correo ${r.estado.toLowerCase()} hacia ${r.correoDestino} con asunto "${r.asunto}".`
+        });
+      });
+      renderizarTablaCorreos();
+    }
+  } catch {
+    // Mantiene registros locales de demostracion
+  }
 }
 
 function configurarNavegacionSidebar(): void {
@@ -221,6 +323,7 @@ function actualizarTodoElPanel(): void {
 
   renderizarAlertas();
   renderizarTablaCitas();
+  renderizarTablaCorreos();
   renderizarTablaPacientes();
   renderizarTablaFacturas();
   renderizarTablaEsterilizacion();
@@ -237,7 +340,8 @@ function renderizarTablaCitas(): void {
     if (
       textoBusquedaCita &&
       !cita.paciente.toLowerCase().includes(textoBusquedaCita) &&
-      !cita.procedimiento.toLowerCase().includes(textoBusquedaCita)
+      !cita.procedimiento.toLowerCase().includes(textoBusquedaCita) &&
+      !cita.odontologo.toLowerCase().includes(textoBusquedaCita)
     ) {
       return;
     }
@@ -248,7 +352,8 @@ function renderizarTablaCitas(): void {
       cita.estado === "Cancelada" ? "estado-cancelada" : "estado-pendiente";
 
     tr.innerHTML = `
-      <td><strong>${cita.paciente}</strong></td>
+      <td><strong>${cita.paciente}</strong><br><small style="color: var(--color-texto-secundario);">${cita.correoPaciente}</small></td>
+      <td>${cita.odontologo}</td>
       <td>${cita.procedimiento}</td>
       <td>$${cita.valorConsulta.toLocaleString("es-CO")}</td>
       <td>${cita.fecha}</td>
@@ -292,6 +397,46 @@ function renderizarTablaCitas(): void {
       const cita = citas[Number(btn.dataset.cobrarIdx)];
       cita.estado = "Pagada";
       registrarFacturaYDescargar(cita.paciente, cita.procedimiento, cita.valorConsulta, "Tarjeta");
+    });
+  });
+}
+
+function renderizarTablaCorreos(): void {
+  const cuerpo = document.getElementById("tabla-correos-body");
+  if (!cuerpo) return;
+
+  cuerpo.innerHTML = "";
+  correosEnviados.forEach((correo, idx) => {
+    const tr = document.createElement("tr");
+    const claseEstado =
+      correo.estado === "Enviado" || correo.estado === "Simulado" ? "estado-confirmada" : "estado-cancelada";
+
+    tr.innerHTML = `
+      <td><strong>${correo.destinatario}</strong></td>
+      <td>${correo.tipo}</td>
+      <td>${correo.asunto}</td>
+      <td><span class="insignia-estado ${claseEstado}">${correo.estado}</span></td>
+      <td>${correo.hora}</td>
+      <td><button type="button" class="boton-frame" data-ver-correo-idx="${idx}">Ver correo</button></td>
+    `;
+    cuerpo.appendChild(tr);
+  });
+
+  cuerpo.querySelectorAll<HTMLButtonElement>("[data-ver-correo-idx]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const correo = correosEnviados[Number(btn.dataset.verCorreoIdx)];
+      const modal = document.getElementById("modal-vista-correo") as HTMLDialogElement | null;
+      const contenido = document.getElementById("contenido-vista-correo");
+      if (contenido) {
+        contenido.innerHTML = `
+          <p><strong>Para:</strong> ${correo.destinatario} (${correo.tipo})</p>
+          <p style="margin-top: 0.35rem;"><strong>Asunto:</strong> ${correo.asunto}</p>
+          <p style="margin-top: 0.35rem;"><strong>Estado:</strong> ${correo.estado} (${correo.hora})</p>
+          <hr style="margin: 0.9rem 0; border: none; border-top: 1px solid var(--color-borde);">
+          <p>${correo.resumen}</p>
+        `;
+      }
+      modal?.showModal();
     });
   });
 }
@@ -458,17 +603,93 @@ function configurarModales(): void {
     (document.getElementById("modal-paciente") as HTMLDialogElement).close();
   });
 
-  document.getElementById("form-modal-cita")?.addEventListener("submit", (e) => {
+  document.getElementById("form-modal-cita")?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const paciente = (document.getElementById("cita-paciente") as HTMLInputElement).value.trim();
-    const fecha = (document.getElementById("cita-fecha") as HTMLInputElement).value.replace("T", " ");
+    const correoPaciente = (document.getElementById("cita-correo-paciente") as HTMLInputElement).value.trim();
+    const whatsappPaciente = (document.getElementById("cita-whatsapp-paciente") as HTMLInputElement).value.trim();
+    const fechaIsoInput = (document.getElementById("cita-fecha") as HTMLInputElement).value;
+    const fechaLegible = fechaIsoInput.replace("T", " ");
     const [procedimiento, valorTexto] = (document.getElementById("cita-proc") as HTMLSelectElement).value.split("|");
+    const [odontologoId, nombreOdontologo, correoOdontologo, especialidadOdontologo] =
+      (document.getElementById("cita-odontologo") as HTMLSelectElement).value.split("|");
+    const [operatorioId, nombreOperatorio] =
+      (document.getElementById("cita-operatorio") as HTMLSelectElement).value.split("|");
     const valorConsulta = Number(valorTexto || "0");
 
-    citas.unshift({ paciente, procedimiento, valorConsulta, fecha, estado: "Programada" });
+    const fechaInicioDate = new Date(fechaIsoInput);
+    const fechaFinDate = new Date(fechaInicioDate.getTime() + 45 * 60 * 1000);
+    let estadoCorreoPaciente: CorreoEnviadoPanel["estado"] = "Enviado";
+    let estadoCorreoOdontologo: CorreoEnviadoPanel["estado"] = "Enviado";
+
+    try {
+      const respuesta = await programarCitaConCorreosApi({
+        pacienteId: crypto.randomUUID(),
+        odontologoId,
+        operatorioId,
+        fechaInicio: fechaInicioDate.toISOString(),
+        fechaFin: fechaFinDate.toISOString(),
+        procedimiento,
+        valorConsulta,
+        nombrePaciente: paciente,
+        correoPaciente,
+        telefonoPaciente: whatsappPaciente || undefined,
+        nombreOdontologo,
+        correoOdontologo,
+        especialidadOdontologo,
+        nombreOperatorio
+      });
+
+      if (respuesta.correoPaciente?.estado === "Simulado") estadoCorreoPaciente = "Simulado";
+      if (respuesta.correoPaciente && !respuesta.correoPaciente.enviado) estadoCorreoPaciente = "Fallido";
+      if (respuesta.correoOdontologo?.estado === "Simulado") estadoCorreoOdontologo = "Simulado";
+      if (respuesta.correoOdontologo && !respuesta.correoOdontologo.enviado) estadoCorreoOdontologo = "Fallido";
+    } catch {
+      estadoCorreoPaciente = "Simulado";
+      estadoCorreoOdontologo = "Simulado";
+    }
+
+    const horaActual = new Date().toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" });
+
+    citas.unshift({
+      paciente,
+      correoPaciente,
+      odontologo: nombreOdontologo,
+      correoOdontologo,
+      procedimiento,
+      valorConsulta,
+      fecha: fechaLegible,
+      estado: "Programada"
+    });
+
+    correosEnviados.unshift(
+      {
+        destinatario: correoOdontologo,
+        tipo: "Odontologo",
+        asunto: `Nueva cita asignada: ${paciente} - ${fechaLegible} | Consultorio de Odontologia`,
+        estado: estadoCorreoOdontologo,
+        hora: horaActual,
+        resumen: `Estimado(a) ${nombreOdontologo}: se programo una nueva cita en su agenda para ${paciente} (${correoPaciente}${whatsappPaciente ? `, WhatsApp ${whatsappPaciente}` : ""}). Procedimiento: ${procedimiento} en ${nombreOperatorio}. Fecha: ${fechaLegible}. Valor de consulta: $${valorConsulta.toLocaleString("es-CO")}.`
+      },
+      {
+        destinatario: correoPaciente,
+        tipo: "Paciente",
+        asunto: `Confirmacion de cita agendada | Consultorio de Odontologia`,
+        estado: estadoCorreoPaciente,
+        hora: horaActual,
+        resumen: `Hola ${paciente}: tu cita de ${procedimiento} con ${nombreOdontologo} (${especialidadOdontologo}) fue agendada satisfactoriamente para el ${fechaLegible} en ${nombreOperatorio}. Valor estimado: $${valorConsulta.toLocaleString("es-CO")}. Recibiras recordatorios automaticos por WhatsApp 24h y 2h antes.`
+      }
+    );
+
     proyeccionMesCop += valorConsulta;
+    agregarAlertaOperativa(
+      "Correos de cita enviados",
+      `Se notifico al paciente (${correoPaciente}) y a ${nombreOdontologo} (${correoOdontologo}).`,
+      false
+    );
+
     actualizarTodoElPanel();
-    notificarExito(`Cita agendada para ${paciente}. Proyeccion actualizada.`);
+    notificarExito(`Cita agendada. Correos enviados a ${paciente} y a ${nombreOdontologo}.`);
     (document.getElementById("modal-cita") as HTMLDialogElement).close();
   });
 

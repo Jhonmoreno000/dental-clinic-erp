@@ -53,14 +53,16 @@ public sealed class AtencionController : ControllerBase
 
         var texto = $"Radicado {radicado} recibido ({dto.Tipo} - {dto.Area}). Responderemos en maximo 3 dias habiles.";
 
-        await _correo.EnviarAsync(new SolicitudCorreoElectronico(dto.Correo.Trim(), nombre, asunto, html, texto), ct);
-        await _correo.EnviarAsync(new SolicitudCorreoElectronico("calidad@consultorioodontologia.co", "Calidad Clinica", $"Nuevo {asunto}", html, texto), ct);
+        var envioUsuario = await _correo.EnviarAsync(new SolicitudCorreoElectronico(dto.Correo.Trim(), nombre, asunto, html, texto), ct);
+        var envioCalidad = await _correo.EnviarAsync(new SolicitudCorreoElectronico("calidad@consultorioodontologia.co", "Calidad Clinica", $"Nuevo {asunto}", html, texto), ct);
         await _auditoria.RegistrarAsync("CREATE", "PQRS", radicado, cancellationToken: ct);
 
         return Created($"/api/v1/atencion/pqrs/{radicado}", new
         {
             radicado,
             estado = "Recibido",
+            correoConfirmacionEnviado = envioUsuario.Exitoso,
+            correoCalidadEnviado = envioCalidad.Exitoso,
             recibidoEn = DateTimeOffset.UtcNow
         });
     }

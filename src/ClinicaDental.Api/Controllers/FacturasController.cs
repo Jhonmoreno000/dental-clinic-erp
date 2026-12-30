@@ -1,11 +1,13 @@
 using ClinicaDental.Aplicacion.Facturacion;
 using ClinicaDental.Dominio.Facturacion;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ClinicaDental.Api.Controllers;
 
 [ApiController]
 [Route("api/v1/facturas")]
+[Authorize(Roles = "ADMIN,FACTURACION,RECEPCION")]
 public sealed class FacturasController : ControllerBase
 {
     private readonly RegistrarPagoManejador _registrarPago;

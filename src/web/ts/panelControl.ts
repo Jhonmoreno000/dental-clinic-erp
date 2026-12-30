@@ -3,9 +3,9 @@ import {
   listarOdontologosApi,
   programarCitaConCorreosApi
 } from "./clienteApi.js";
-import { descargarFacturaPdf } from "./facturaPdf.js";
 import { renderizarGraficasFinancieras } from "./graficas.js";
 import { notificarAlerta, notificarExito, notificarInfo } from "./notificaciones.js";
+import { escaparHtml } from "./seguridadHtml.js";
 
 interface CitaPanel {
   paciente: string;
@@ -265,10 +265,10 @@ function renderizarAlertas(): void {
     const div = document.createElement("div");
     div.className = `item-alerta${alerta.critica ? " critica" : ""}`;
     div.innerHTML = `
-      <strong>${alerta.titulo}</strong>
-      <p style="margin-top: 0.2rem; color: var(--color-texto-secundario);">${alerta.detalle}</p>
+      <strong>${escaparHtml(alerta.titulo)}</strong>
+      <p style="margin-top: 0.2rem; color: var(--color-texto-secundario);">${escaparHtml(alerta.detalle)}</p>
       <div class="item-alerta-pie">
-        <span>${alerta.hora}</span>
+        <span>${escaparHtml(alerta.hora)}</span>
         <button type="button" class="boton-frame" data-resolver-alerta="${alerta.id}">Atendida</button>
       </div>
     `;
@@ -352,12 +352,12 @@ function renderizarTablaCitas(): void {
       cita.estado === "Cancelada" ? "estado-cancelada" : "estado-pendiente";
 
     tr.innerHTML = `
-      <td><strong>${cita.paciente}</strong><br><small style="color: var(--color-texto-secundario);">${cita.correoPaciente}</small></td>
-      <td>${cita.odontologo}</td>
-      <td>${cita.procedimiento}</td>
+      <td><strong>${escaparHtml(cita.paciente)}</strong><br><small style="color: var(--color-texto-secundario);">${escaparHtml(cita.correoPaciente)}</small></td>
+      <td>${escaparHtml(cita.odontologo)}</td>
+      <td>${escaparHtml(cita.procedimiento)}</td>
       <td>$${cita.valorConsulta.toLocaleString("es-CO")}</td>
-      <td>${cita.fecha}</td>
-      <td><span class="insignia-estado ${claseEstado}">${cita.estado}</span></td>
+      <td>${escaparHtml(cita.fecha)}</td>
+      <td><span class="insignia-estado ${claseEstado}">${escaparHtml(cita.estado)}</span></td>
       <td class="acciones-celda">
         <button type="button" class="boton-frame" data-wa-accion="Confirmada" data-idx="${idx}">Confirmar</button>
         <button type="button" class="boton-frame" data-posponer-idx="${idx}">Posponer</button>
@@ -396,7 +396,7 @@ function renderizarTablaCitas(): void {
     btn.addEventListener("click", () => {
       const cita = citas[Number(btn.dataset.cobrarIdx)];
       cita.estado = "Pagada";
-      registrarFacturaYDescargar(cita.paciente, cita.procedimiento, cita.valorConsulta, "Tarjeta");
+      void registrarFacturaYDescargar(cita.paciente, cita.procedimiento, cita.valorConsulta, "Tarjeta");
     });
   });
 }
@@ -412,11 +412,11 @@ function renderizarTablaCorreos(): void {
       correo.estado === "Enviado" || correo.estado === "Simulado" ? "estado-confirmada" : "estado-cancelada";
 
     tr.innerHTML = `
-      <td><strong>${correo.destinatario}</strong></td>
-      <td>${correo.tipo}</td>
-      <td>${correo.asunto}</td>
-      <td><span class="insignia-estado ${claseEstado}">${correo.estado}</span></td>
-      <td>${correo.hora}</td>
+      <td><strong>${escaparHtml(correo.destinatario)}</strong></td>
+      <td>${escaparHtml(correo.tipo)}</td>
+      <td>${escaparHtml(correo.asunto)}</td>
+      <td><span class="insignia-estado ${claseEstado}">${escaparHtml(correo.estado)}</span></td>
+      <td>${escaparHtml(correo.hora)}</td>
       <td><button type="button" class="boton-frame" data-ver-correo-idx="${idx}">Ver correo</button></td>
     `;
     cuerpo.appendChild(tr);
@@ -429,11 +429,11 @@ function renderizarTablaCorreos(): void {
       const contenido = document.getElementById("contenido-vista-correo");
       if (contenido) {
         contenido.innerHTML = `
-          <p><strong>Para:</strong> ${correo.destinatario} (${correo.tipo})</p>
-          <p style="margin-top: 0.35rem;"><strong>Asunto:</strong> ${correo.asunto}</p>
-          <p style="margin-top: 0.35rem;"><strong>Estado:</strong> ${correo.estado} (${correo.hora})</p>
+          <p><strong>Para:</strong> ${escaparHtml(correo.destinatario)} (${escaparHtml(correo.tipo)})</p>
+          <p style="margin-top: 0.35rem;"><strong>Asunto:</strong> ${escaparHtml(correo.asunto)}</p>
+          <p style="margin-top: 0.35rem;"><strong>Estado:</strong> ${escaparHtml(correo.estado)} (${escaparHtml(correo.hora)})</p>
           <hr style="margin: 0.9rem 0; border: none; border-top: 1px solid var(--color-borde);">
-          <p>${correo.resumen}</p>
+          <p>${escaparHtml(correo.resumen)}</p>
         `;
       }
       modal?.showModal();
@@ -457,11 +457,11 @@ function renderizarTablaPacientes(): void {
       const tieneAlerta = !p.alertaMedica.toLowerCase().includes("sin alergias");
       const tr = document.createElement("tr");
       tr.innerHTML = `
-        <td><strong>${p.nombre}</strong></td>
-        <td>${p.documento}</td>
-        <td>${p.whatsapp}</td>
-        <td><span class="insignia-estado ${tieneAlerta ? "estado-cancelada" : "estado-confirmada"}">${p.alertaMedica}</span></td>
-        <td>${p.ultimoControl}</td>
+        <td><strong>${escaparHtml(p.nombre)}</strong></td>
+        <td>${escaparHtml(p.documento)}</td>
+        <td>${escaparHtml(p.whatsapp)}</td>
+        <td><span class="insignia-estado ${tieneAlerta ? "estado-cancelada" : "estado-confirmada"}">${escaparHtml(p.alertaMedica)}</span></td>
+        <td>${escaparHtml(p.ultimoControl)}</td>
       `;
       cuerpo.appendChild(tr);
     });
@@ -475,20 +475,21 @@ function renderizarTablaFacturas(): void {
   facturas.forEach((fac, idx) => {
     const tr = document.createElement("tr");
     tr.innerHTML = `
-      <td><strong>${fac.numero}</strong></td>
-      <td>${fac.paciente}</td>
-      <td>${fac.procedimiento}</td>
-      <td>${fac.metodoPago}</td>
+      <td><strong>${escaparHtml(fac.numero)}</strong></td>
+      <td>${escaparHtml(fac.paciente)}</td>
+      <td>${escaparHtml(fac.procedimiento)}</td>
+      <td>${escaparHtml(fac.metodoPago)}</td>
       <td>$${fac.total.toLocaleString("es-CO")}</td>
-      <td><span class="insignia-estado estado-confirmada">${fac.estado}</span></td>
+      <td><span class="insignia-estado estado-confirmada">${escaparHtml(fac.estado)}</span></td>
       <td><button type="button" class="boton-frame activo" data-pdf-idx="${idx}">Descargar PDF</button></td>
     `;
     cuerpo.appendChild(tr);
   });
 
   cuerpo.querySelectorAll<HTMLButtonElement>("[data-pdf-idx]").forEach((btn) => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", async () => {
       const fac = facturas[Number(btn.dataset.pdfIdx)];
+      const { descargarFacturaPdf } = await import("./facturaPdf.js");
       descargarFacturaPdf({
         numero: fac.numero,
         fecha: fac.fecha,
@@ -511,23 +512,23 @@ function renderizarTablaEsterilizacion(): void {
   ciclosEsterilizacion.forEach((ciclo) => {
     const tr = document.createElement("tr");
     tr.innerHTML = `
-      <td><strong>${ciclo.lote}</strong></td>
-      <td>${ciclo.equipo}</td>
-      <td>${ciclo.temperatura}</td>
-      <td>${ciclo.indicador}</td>
-      <td>${ciclo.vencimiento}</td>
+      <td><strong>${escaparHtml(ciclo.lote)}</strong></td>
+      <td>${escaparHtml(ciclo.equipo)}</td>
+      <td>${escaparHtml(ciclo.temperatura)}</td>
+      <td>${escaparHtml(ciclo.indicador)}</td>
+      <td>${escaparHtml(ciclo.vencimiento)}</td>
       <td><span class="insignia-estado ${ciclo.vigente ? "estado-confirmada" : "estado-pendiente"}">${ciclo.vigente ? "Vigente" : "Por vencer"}</span></td>
     `;
     cuerpo.appendChild(tr);
   });
 }
 
-function registrarFacturaYDescargar(
+async function registrarFacturaYDescargar(
   paciente: string,
   procedimiento: string,
   monto: number,
   metodoPago: string
-): void {
+): Promise<void> {
   const numero = `FAC-${1044 + facturas.length}`;
   const fecha = new Date().toLocaleDateString("es-CO");
 
@@ -544,6 +545,7 @@ function registrarFacturaYDescargar(
   ingresosMesCop += monto;
   actualizarTodoElPanel();
 
+  const { descargarFacturaPdf } = await import("./facturaPdf.js");
   descargarFacturaPdf({
     numero,
     fecha,
@@ -700,7 +702,7 @@ function configurarModales(): void {
     const monto = Number((document.getElementById("pago-monto") as HTMLInputElement).value);
     const metodo = (document.getElementById("pago-metodo") as HTMLSelectElement).value;
 
-    registrarFacturaYDescargar(paciente, procedimiento, monto, metodo);
+    void registrarFacturaYDescargar(paciente, procedimiento, monto, metodo);
     (document.getElementById("modal-pago") as HTMLDialogElement).close();
   });
 

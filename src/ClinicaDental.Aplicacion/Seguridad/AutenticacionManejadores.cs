@@ -12,7 +12,8 @@ public sealed record RegistrarUsuarioComando(
     string Correo,
     string Contrasena,
     string? TelefonoWhatsapp = null,
-    string RolCodigo = "PACIENTE");
+    string RolCodigo = "PACIENTE",
+    bool PermitirRolPrivilegiado = false);
 
 public sealed record IniciarSesionComando(
     string Correo,
@@ -76,7 +77,7 @@ public sealed class RegistrarUsuarioManejador
         if (await _usuarios.ExisteCorreoAsync(correoNormalizado, cancellationToken))
             throw new ExcepcionDominio("CORREO_DUPLICADO", "Ya existe una cuenta registrada con este correo electronico.");
 
-        var rolCodigo = RolesPermitidos.Contains(comando.RolCodigo)
+        var rolCodigo = comando.PermitirRolPrivilegiado && RolesPermitidos.Contains(comando.RolCodigo)
             ? comando.RolCodigo.Trim().ToUpperInvariant()
             : "PACIENTE";
 

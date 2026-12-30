@@ -2,15 +2,19 @@
   "name": "clinica-dental-web",
   "version": "1.0.0",
   "private": true,
-  "description": "Frontend en HTML5, CSS3 y TypeScript para Dental Clinic ERP",
+  "type": "module",
+  "description": "Frontend en HTML5, CSS3 y TypeScript para Consultorio de Odontologia ERP",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
   "devDependencies": {
+    "jsdom": "^31.3.0",
     "typescript": "^5.8.2",
-    "vite": "^8.4.2"
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "@fontsource/plus-jakarta-sans": "^6.0.2",

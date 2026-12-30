@@ -1,4 +1,5 @@
 import { Notyf } from "notyf";
+import { escaparHtml } from "./seguridadHtml.js";
 
 let instanciaNotyf: Notyf | null = null;
 
@@ -28,13 +29,13 @@ function obtenerNotyf(): Notyf {
 }
 
 export function notificarExito(mensaje: string): void {
-  obtenerNotyf().success(mensaje);
+  obtenerNotyf().success(escaparHtml(mensaje));
 }
 
 export function notificarAlerta(mensaje: string): void {
-  obtenerNotyf().error(mensaje);
+  obtenerNotyf().error(escaparHtml(mensaje));
 }
 
 export function notificarInfo(mensaje: string): void {
-  obtenerNotyf().open({ type: "info", message: mensaje });
+  obtenerNotyf().open({ type: "info", message: escaparHtml(mensaje) });
 }

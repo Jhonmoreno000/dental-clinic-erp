@@ -25,6 +25,9 @@
   --color-fondo-primario: #f3f4f2;
   --color-fondo-secundario: #ffffff;
   --color-fondo-banda: #e9eeeb;
+  --color-fondo-institucional: #1f2d33;
+  --color-texto-institucional: #eef2f1;
+  --color-texto-institucional-suave: #b8c4c8;
   --color-fondo-solido: #ffffff;
   --color-fondo-acento: #e2ebe7;
 
@@ -56,11 +59,14 @@
 
 /* Modo Oscuro Mate de Alto Confort Visual */
 [data-tema="oscuro"] {
-  --color-fondo-primario: #121719;
-  --color-fondo-secundario: #1a2124;
-  --color-fondo-banda: #161d20;
-  --color-fondo-solido: #1a2124;
-  --color-fondo-acento: #1e2d29;
+  --color-fondo-primario: #111618;
+  --color-fondo-secundario: #192023;
+  --color-fondo-banda: #151c1f;
+  --color-fondo-institucional: #151c1f;
+  --color-texto-institucional: #e6ebea;
+  --color-texto-institucional-suave: #9ba8ad;
+  --color-fondo-solido: #192023;
+  --color-fondo-acento: #1f2e2a;
 
   --color-texto-primario: #e6ebea;
   --color-texto-secundario: #9ba8ad;

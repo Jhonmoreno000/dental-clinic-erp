@@ -1,3 +1,5 @@
+import { createIcons, icons } from "lucide";
+
 interface FrameClinico {
   src: string;
   alt: string;
@@ -109,14 +111,16 @@ export function inicializarMenuMovil(): void {
   boton.addEventListener("click", () => {
     const abierto = menu.classList.toggle("abierto");
     boton.setAttribute("aria-expanded", String(abierto));
-    boton.textContent = abierto ? "X" : "=";
+    boton.innerHTML = `<i data-lucide="${abierto ? "x" : "menu"}" class="icono-lucide"></i>`;
+    createIcons({ icons });
   });
 
   menu.querySelectorAll("a").forEach((enlace) => {
     enlace.addEventListener("click", () => {
       menu.classList.remove("abierto");
       boton.setAttribute("aria-expanded", "false");
-      boton.textContent = "=";
+      boton.innerHTML = `<i data-lucide="menu" class="icono-lucide"></i>`;
+      createIcons({ icons });
     });
   });
 }

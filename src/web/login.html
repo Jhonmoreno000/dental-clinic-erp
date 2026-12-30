@@ -4,19 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Iniciar Sesion | Consultorio de Odontologia</title>
-  <link rel="icon" type="image/svg+xml" href="assets/imagenes/icono-clinica.svg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f5d50'/%3E%3Cpath d='M16 9v14M9 16h14' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/estilos/estilos.css">
 </head>
 <body>
   <header class="encabezado">
     <nav class="barra-navegacion" aria-label="Navegacion de acceso">
       <a href="index.html" class="marca-clinica">
-        <img src="assets/imagenes/icono-clinica.svg" class="icono-marca" alt="Logo Consultorio de Odontologia">
+        <span class="marca-icono" aria-hidden="true"><i data-lucide="shield-plus"></i></span>
         <span>Consultorio de Odontologia</span>
       </a>
       <div class="acciones-nav">
-        <button id="boton-tema" class="boton boton-secundario" type="button">Modo Oscuro</button>
-        <a href="index.html" class="boton boton-secundario">Volver al Inicio</a>
+        <button id="boton-tema" class="boton boton-secundario" type="button" aria-label="Alternar modo oscuro">
+          <i data-lucide="moon" class="icono-lucide"></i>
+          <span class="texto-tema">Modo Oscuro</span>
+        </button>
+        <a href="index.html" class="boton boton-secundario">
+          <i data-lucide="arrow-left" class="icono-lucide"></i>
+          <span>Inicio</span>
+        </a>
       </div>
     </nav>
   </header>
@@ -45,15 +51,24 @@
 
         <form id="formulario-login">
           <div class="campo-formulario">
-            <label for="correo">Correo electronico</label>
+            <label for="correo" class="etiqueta-con-icono">
+              <i data-lucide="mail" class="icono-lucide"></i>
+              <span>Correo electronico</span>
+            </label>
             <input id="correo" name="correo" type="email" required placeholder="nombre@correo.com" autocomplete="username">
           </div>
           <div class="campo-formulario">
-            <label for="contrasena">Contrasena</label>
+            <label for="contrasena" class="etiqueta-con-icono">
+              <i data-lucide="lock" class="icono-lucide"></i>
+              <span>Contrasena</span>
+            </label>
             <input id="contrasena" name="contrasena" type="password" required placeholder="Escribe tu contrasena" autocomplete="current-password">
           </div>
           <div class="campo-formulario">
-            <label for="rol">Tipo de usuario</label>
+            <label for="rol" class="etiqueta-con-icono">
+              <i data-lucide="user-check" class="icono-lucide"></i>
+              <span>Tipo de usuario</span>
+            </label>
             <select id="rol" name="rol">
               <option value="Odontologo">Odontologo / Especialista</option>
               <option value="Recepcion">Recepcion y Agenda</option>
@@ -63,10 +78,14 @@
             </select>
           </div>
           <div style="display: flex; justify-content: flex-end; margin-bottom: 1rem;">
-            <a href="recuperar.html" class="enlace-legal" style="font-size: 0.88rem;">¿Olvidaste tu contrasena?</a>
+            <a href="recuperar.html" class="enlace-legal etiqueta-con-icono" style="font-size: 0.88rem;">
+              <i data-lucide="key-round" class="icono-lucide"></i>
+              <span>¿Olvidaste tu contrasena?</span>
+            </a>
           </div>
           <button type="submit" class="boton boton-primario" style="width: 100%;">
-            Ingresar al Consultorio
+            <i data-lucide="log-in" class="icono-lucide"></i>
+            <span>Ingresar al Consultorio</span>
           </button>
         </form>
 

@@ -25,6 +25,7 @@ Este índice centraliza el cuerpo documental oficial de **Dental Clinic ERP** y 
 | 16 | [Manual de Usuario por Rol](16-manual-usuario.md) | Operación | Guías operativas de clínica |
 | 17 | [Esquema DDL PostgreSQL 16](database/schema.sql) | Datos | DDL ejecutable en 5 esquemas |
 | 18 | [Contrato de Interfaz OpenAPI v3.0](api/openapi.yaml) | API | Especificación REST formal |
+| 19 | [Autenticación JWT y Correos de Citas](17-autenticacion-y-correos-citas.md) | Seguridad / Notificaciones | JWT Bearer, PBKDF2-SHA512 y SMTP MailKit |
 
 ## Rutas de Lectura por Perfil
 

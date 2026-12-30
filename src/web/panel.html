@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Panel Clinico | Consultorio de Odontologia</title>
-  <link rel="icon" type="image/svg+xml" href="assets/imagenes/icono-clinica.svg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f5d50'/%3E%3Cpath d='M16 9v14M9 16h14' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/estilos/estilos.css">
 </head>
 <body>
   <header class="encabezado">
     <nav class="barra-navegacion" aria-label="Navegacion del panel">
       <a href="index.html" class="marca-clinica">
-        <img src="assets/imagenes/icono-clinica.svg" class="icono-marca" alt="Logo Consultorio de Odontologia">
+        <span class="marca-icono" aria-hidden="true"><i data-lucide="shield-plus"></i></span>
         <span>Consultorio de Odontologia</span>
       </a>
       <div class="acciones-nav">
@@ -29,8 +29,14 @@
             <div id="lista-alertas-panel" class="lista-alertas"></div>
           </div>
         </div>
-        <button id="boton-tema" class="boton boton-secundario" type="button">Modo Oscuro</button>
-        <a href="login.html" id="boton-cerrar-sesion" class="boton boton-secundario">Salir</a>
+        <button id="boton-tema" class="boton boton-secundario" type="button" aria-label="Alternar modo oscuro">
+          <i data-lucide="moon" class="icono-lucide"></i>
+          <span class="texto-tema">Modo Oscuro</span>
+        </button>
+        <a href="login.html" id="boton-cerrar-sesion" class="boton boton-secundario">
+          <i data-lucide="log-out" class="icono-lucide"></i>
+          <span class="ocultar-movil">Salir</span>
+        </a>
       </div>
     </nav>
   </header>
@@ -57,10 +63,10 @@
         <i data-lucide="smile" class="icono-lucide"></i><span>Mapa Dental</span>
       </button>
       <hr style="border: 0; border-top: 1px solid var(--color-borde); margin: 0.5rem 0;">
-      <button id="btn-abrir-modal-cita" class="boton boton-panel-acento" type="button" style="width: 100%;">
+      <button id="btn-abrir-modal-cita" class="boton boton-panel-acento" type="button">
         <i data-lucide="calendar-plus" class="icono-lucide"></i><span>Agendar Cita</span>
       </button>
-      <button id="btn-abrir-modal-paciente" class="boton boton-secundario" type="button" style="width: 100%;">
+      <button id="btn-abrir-modal-paciente" class="boton boton-secundario" type="button">
         <i data-lucide="user-plus" class="icono-lucide"></i><span>Nuevo Paciente</span>
       </button>
     </aside>

@@ -88,6 +88,10 @@ export function inicializarPanelOperativo(): void {
   configurarFiltros();
   actualizarTodoElPanel();
   configurarModales();
+
+  window.addEventListener("tema-cambiado", () => {
+    renderizarGraficasFinancieras(ingresosMesCop / 1000000, proyeccionMesCop / 1000000);
+  });
 }
 
 function configurarNavegacionSidebar(): void {

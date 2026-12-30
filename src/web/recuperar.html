@@ -4,19 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Recuperar Contrasena | Consultorio de Odontologia</title>
-  <link rel="icon" type="image/svg+xml" href="assets/imagenes/icono-clinica.svg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f5d50'/%3E%3Cpath d='M16 9v14M9 16h14' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/estilos/estilos.css">
 </head>
 <body>
   <header class="encabezado">
     <nav class="barra-navegacion" aria-label="Navegacion de recuperacion">
       <a href="index.html" class="marca-clinica">
-        <img src="assets/imagenes/icono-clinica.svg" class="icono-marca" alt="Logo Consultorio de Odontologia">
+        <span class="marca-icono" aria-hidden="true"><i data-lucide="shield-plus"></i></span>
         <span>Consultorio de Odontologia</span>
       </a>
       <div class="acciones-nav">
-        <button id="boton-tema" class="boton boton-secundario" type="button">Modo Oscuro</button>
-        <a href="login.html" class="boton boton-secundario">Volver a Iniciar Sesion</a>
+        <button id="boton-tema" class="boton boton-secundario" type="button" aria-label="Alternar modo oscuro">
+          <i data-lucide="moon" class="icono-lucide"></i>
+          <span class="texto-tema">Modo Oscuro</span>
+        </button>
+        <a href="login.html" class="boton boton-secundario">
+          <i data-lucide="arrow-left" class="icono-lucide"></i>
+          <span>Volver</span>
+        </a>
       </div>
     </nav>
   </header>
@@ -31,25 +37,36 @@
 
       <form id="formulario-recuperar-paso1">
         <div class="campo-formulario">
-          <label for="rec-contacto">Correo electronico o WhatsApp</label>
+          <label for="rec-contacto" class="etiqueta-con-icono">
+            <i data-lucide="mail" class="icono-lucide"></i>
+            <span>Correo electronico o WhatsApp</span>
+          </label>
           <input id="rec-contacto" type="text" required placeholder="nombre@correo.com o +57 300...">
         </div>
         <button type="submit" class="boton boton-primario" style="width: 100%;">
-          Enviar Codigo de Verificacion
+          <i data-lucide="send" class="icono-lucide"></i>
+          <span>Enviar Codigo de Verificacion</span>
         </button>
       </form>
 
       <form id="formulario-recuperar-paso2" style="display: none; margin-top: 1.25rem;">
         <div class="campo-formulario">
-          <label for="rec-codigo">Codigo de 6 digitos</label>
+          <label for="rec-codigo" class="etiqueta-con-icono">
+            <i data-lucide="key-round" class="icono-lucide"></i>
+            <span>Codigo de 6 digitos</span>
+          </label>
           <input id="rec-codigo" type="text" maxlength="6" required placeholder="Ej. 482910">
         </div>
         <div class="campo-formulario">
-          <label for="rec-nueva-clave">Nueva contrasena</label>
+          <label for="rec-nueva-clave" class="etiqueta-con-icono">
+            <i data-lucide="lock" class="icono-lucide"></i>
+            <span>Nueva contrasena</span>
+          </label>
           <input id="rec-nueva-clave" type="password" minlength="8" required placeholder="Minimo 8 caracteres">
         </div>
         <button type="submit" class="boton boton-primario" style="width: 100%;">
-          Guardar Nueva Contrasena
+          <i data-lucide="check-circle-2" class="icono-lucide"></i>
+          <span>Guardar Nueva Contrasena</span>
         </button>
       </form>
 

@@ -29,6 +29,23 @@ public sealed class AutenticacionPruebas
     }
 
     [Fact]
+    public async Task RegistrarUsuario_PublicoIntentandoRolAdmin_DebeForzarRolPaciente()
+    {
+        var usuarios = new RepositorioUsuariosMemoria();
+        var manejador = new RegistrarUsuarioManejador(
+            usuarios,
+            new HashFalso(),
+            new GeneradorJwtFalso(),
+            new AuditoriaFalsa(),
+            new UnidadDeTrabajoFalsa());
+
+        var resultado = await manejador.EjecutarAsync(
+            new RegistrarUsuarioComando("Atacante", "atacante@ejemplo.co", "ClaveSegura2026!", null, RolCodigo: "ADMIN", PermitirRolPrivilegiado: false));
+
+        Assert.Equal("PACIENTE", resultado.Rol);
+    }
+
+    [Fact]
     public async Task IniciarSesion_CincoIntentosFallidos_DebeBloquearCuenta()
     {
         var usuarios = new RepositorioUsuariosMemoria();

@@ -240,3 +240,31 @@ export async function obtenerAlertasSeguimiento(): Promise<RespuestaAlertas> {
 
   return (await respuesta.json()) as RespuestaAlertas;
 }
+
+export interface SolicitudPqrsApi {
+  tipo: string;
+  area: string;
+  nombre: string;
+  correo: string;
+  detalle: string;
+}
+
+export interface RespuestaPqrsApi {
+  radicado: string;
+  estado: string;
+  recibidoEn: string;
+}
+
+export async function enviarSolicitudPqrsApi(solicitud: SolicitudPqrsApi): Promise<RespuestaPqrsApi> {
+  const respuesta = await fetch(`${URL_BASE_API}/atencion/pqrs`, {
+    method: "POST",
+    headers: construirCabeceras(true),
+    body: JSON.stringify(solicitud)
+  });
+
+  if (!respuesta.ok) {
+    throw new Error(await leerErrorApi(respuesta, `Error HTTP ${respuesta.status} al radicar PQRS.`));
+  }
+
+  return (await respuesta.json()) as RespuestaPqrsApi;
+}

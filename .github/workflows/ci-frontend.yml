@@ -41,5 +41,8 @@ jobs:
       - name: Verificar tipos estrictos
         run: npm run typecheck
 
+      - name: Ejecutar pruebas unitarias frontend (Vitest)
+        run: npm test
+
       - name: Compilar modulos TypeScript
         run: npm run build

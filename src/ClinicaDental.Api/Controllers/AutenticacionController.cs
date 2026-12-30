@@ -6,6 +6,12 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace ClinicaDental.Api.Controllers;
 
+public sealed record RegistrarCuentaPublicaSolicitud(
+    string NombreCompleto,
+    string Correo,
+    string Contrasena,
+    string? TelefonoWhatsapp = null);
+
 [ApiController]
 [Route("api/v1/autenticacion")]
 public sealed class AutenticacionController : ControllerBase
@@ -32,8 +38,16 @@ public sealed class AutenticacionController : ControllerBase
 
     [HttpPost("registrar")]
     [AllowAnonymous]
-    public async Task<IActionResult> Registrar([FromBody] RegistrarUsuarioComando comando, CancellationToken ct)
+    public async Task<IActionResult> Registrar([FromBody] RegistrarCuentaPublicaSolicitud solicitud, CancellationToken ct)
     {
+        var comando = new RegistrarUsuarioComando(
+            solicitud.NombreCompleto,
+            solicitud.Correo,
+            solicitud.Contrasena,
+            solicitud.TelefonoWhatsapp,
+            RolCodigo: "PACIENTE",
+            PermitirRolPrivilegiado: false);
+
         var resultado = await _registrar.EjecutarAsync(comando, ct);
         return Created("/api/v1/autenticacion/perfil", resultado);
     }

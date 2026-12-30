@@ -25,8 +25,10 @@ public sealed class ManejadorExcepcionesMiddleware
         {
             var estado = ex.Codigo switch
             {
-                "DOCUMENTO_DUPLICADO" or "HORARIO_OCUPADO" => HttpStatusCode.Conflict,
-                "ENCUENTRO_NO_ENCONTRADO" or "FACTURA_NO_ENCONTRADA" => HttpStatusCode.NotFound,
+                "CREDENCIALES_INVALIDAS" => HttpStatusCode.Unauthorized,
+                "CUENTA_BLOQUEADA" => HttpStatusCode.TooManyRequests,
+                "DOCUMENTO_DUPLICADO" or "CORREO_DUPLICADO" or "HORARIO_OCUPADO" => HttpStatusCode.Conflict,
+                "ENCUENTRO_NO_ENCONTRADO" or "FACTURA_NO_ENCONTRADA" or "CITA_NO_ENCONTRADA" => HttpStatusCode.NotFound,
                 _ => HttpStatusCode.UnprocessableEntity
             };
 

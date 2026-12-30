@@ -1,4 +1,4 @@
-import { createIcons, icons } from "lucide";
+import { renderizarIconos } from "./iconos.js";
 
 interface FrameClinico {
   src: string;
@@ -67,7 +67,7 @@ export function inicializarVisorFrames(): void {
   const imagen = document.getElementById("imagen-frame-actual") as HTMLImageElement | null;
   const descripcion = document.getElementById("descripcion-frame");
   const botonReproducir = document.getElementById("boton-reproducir-frames");
-  const botonesFrame = document.querySelectorAll<HTMLButtonElement>(".boton-frame");
+  const botonesFrame = document.querySelectorAll<HTMLButtonElement>("#protocolo .boton-frame");
 
   if (!imagen || !descripcion || botonesFrame.length === 0) return;
 
@@ -97,7 +97,7 @@ export function inicializarVisorFrames(): void {
 
   botonReproducir?.addEventListener("click", () => {
     reproduciendo = !reproduciendo;
-    botonReproducir.textContent = reproduciendo ? "Pausar Animacion" : "Reanudar Animacion";
+    botonReproducir.textContent = reproduciendo ? "Pausar Recorrido" : "Reanudar Recorrido";
   });
 
   window.addEventListener("beforeunload", () => window.clearInterval(temporizador));
@@ -112,7 +112,7 @@ export function inicializarMenuMovil(): void {
     const abierto = menu.classList.toggle("abierto");
     boton.setAttribute("aria-expanded", String(abierto));
     boton.innerHTML = `<i data-lucide="${abierto ? "x" : "menu"}" class="icono-lucide"></i>`;
-    createIcons({ icons });
+    renderizarIconos();
   });
 
   menu.querySelectorAll("a").forEach((enlace) => {
@@ -120,7 +120,7 @@ export function inicializarMenuMovil(): void {
       menu.classList.remove("abierto");
       boton.setAttribute("aria-expanded", "false");
       boton.innerHTML = `<i data-lucide="menu" class="icono-lucide"></i>`;
-      createIcons({ icons });
+      renderizarIconos();
     });
   });
 }

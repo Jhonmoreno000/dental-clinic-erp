@@ -3,297 +3,366 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Consultorio de Odontologia especializado en rehabilitacion oral, micro-diseno estetico, endodoncia, implantologia guiada y seguimiento automatizado de citas.">
-  <title>Consultorio de Odontologia | Atencion Clinica Especializada</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f5d50'/%3E%3Cpath d='M16 9v14M9 16h14' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f7fafc">
+  <meta name="description" content="Práctica odontológica de especialidades en Medellín, El Poblado. Rehabilitación oral, endodoncia microscópica, implantología guiada por tomografía y custodia clínica certificada.">
+  <title>Consultorio de Odontología | Medellín — Práctica Clínica</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f2740'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23f7fafc' stroke-width='2.2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/estilos/estilos.css">
 </head>
 <body>
+  <a href="#contenido-principal" class="enlace-saltar">Saltar al contenido</a>
+
   <header class="encabezado">
-    <nav class="barra-navegacion" aria-label="Navegacion principal">
+    <nav class="barra-navegacion" aria-label="Navegación principal">
       <a href="index.html" class="marca-clinica">
-        <span class="marca-icono" aria-hidden="true"><i data-lucide="shield-plus"></i></span>
-        <span>Consultorio de Odontologia</span>
+        <span>Consultorio de Odontología</span>
+        <span class="marca-subtitulo">Medellín</span>
       </a>
       <ul class="enlaces-nav">
-        <li><a href="#microdisenos">Diseno Estetico</a></li>
+        <li><a href="#practica">Práctica</a></li>
         <li><a href="#especialidades">Especialidades</a></li>
-        <li><a href="#flujo-digital">Protocolo Clinico</a></li>
-        <li><a href="#ubicacion">Sede y Horarios</a></li>
+        <li><a href="#microdisenos">Casos</a></li>
+        <li><a href="#flujo-digital">Protocolo</a></li>
+        <li><a href="#ubicacion">Sede</a></li>
       </ul>
       <div class="acciones-nav">
-        <button id="boton-tema" class="boton boton-secundario" type="button" aria-label="Alternar modo oscuro">
-          <i data-lucide="moon" class="icono-lucide"></i>
+        <button id="boton-tema" class="boton boton-secundario boton-sm" type="button" aria-label="Cambiar a modo oscuro" aria-pressed="false">
+          <i data-lucide="moon" class="icono-sm" aria-hidden="true"></i>
           <span class="texto-tema">Modo Oscuro</span>
         </button>
-        <a href="registro.html" class="boton boton-secundario ocultar-movil">
-          <i data-lucide="user-plus" class="icono-lucide"></i>
-          <span>Crear Cuenta</span>
-        </a>
-        <a href="login.html" class="boton boton-primario ocultar-movil">
-          <i data-lucide="log-in" class="icono-lucide"></i>
-          <span>Ingresar</span>
-        </a>
-        <button id="boton-menu-movil" class="boton-menu-movil" type="button" aria-label="Abrir menu" aria-expanded="false">
-          <i data-lucide="menu" class="icono-lucide"></i>
+        <a href="registro.html" class="boton boton-fantasma boton-sm ocultar-movil">Crear cuenta</a>
+        <a href="login.html" class="boton boton-primario boton-sm ocultar-movil">Portal Clínico</a>
+        <button id="boton-menu-movil" class="boton-menu-movil" type="button" aria-label="Abrir menú" aria-expanded="false">
+          <i data-lucide="menu" class="icono-lucide" aria-hidden="true"></i>
         </button>
       </div>
     </nav>
-    <div id="menu-movil" class="menu-movil" aria-label="Menu movil">
-      <a href="#microdisenos">Diseno Estetico</a>
+    <div id="menu-movil" class="menu-movil" aria-label="Menú móvil">
+      <a href="#practica">Práctica</a>
       <a href="#especialidades">Especialidades</a>
-      <a href="#flujo-digital">Protocolo Clinico</a>
-      <a href="#ubicacion">Sede y Horarios</a>
-      <a href="registro.html">Crear Cuenta</a>
-      <a href="login.html" class="boton boton-primario" style="margin-top: 0.35rem;">Ingresar</a>
+      <a href="#microdisenos">Casos</a>
+      <a href="#flujo-digital">Protocolo</a>
+      <a href="#ubicacion">Sede</a>
+      <a href="registro.html">Crear cuenta</a>
+      <a href="login.html" class="boton boton-primario">Portal Clínico</a>
     </div>
   </header>
 
-  <main>
+  <main id="contenido-principal">
     <section class="seccion-hero">
       <div class="contenedor rejilla-hero">
         <div class="revelar-scroll visible">
-          <span class="etiqueta-clinica">Atencion Odontologica Especializada</span>
-          <h1 class="titulo-hero">Diagnostico preciso y rehabilitacion oral con respaldo clinico</h1>
+          <span class="eyebrow-mono">Medellín · El Poblado · Práctica Multiespecialidad</span>
+          <h1 class="titulo-hero">
+            Odontología restauradora de <em>precisión</em>, sin concesiones.
+          </h1>
           <p class="subtitulo-hero">
-            Ofrecemos atencion integral en nueve especialidades odontologicas, planificacion digital tridimensional, control riguroso de esterilizacion y confirmacion oportuna de citas por WhatsApp.
+            Cada caso inicia con diagnóstico tomográfico y escaneo óptico intraoral. Integramos nueve especialidades bajo historia clínica auditable, esterilización Clase B trazable por lote y seguimiento puntual de citas.
           </p>
           <div class="grupo-acciones">
-            <a href="registro.html" class="boton boton-primario">
-              <i data-lucide="calendar-check" class="icono-lucide"></i>
-              <span>Solicitar Valoracion</span>
-            </a>
-            <a href="#especialidades" class="boton boton-secundario">
-              <i data-lucide="stethoscope" class="icono-lucide"></i>
-              <span>Conocer Especialidades</span>
+            <a href="registro.html" class="boton boton-primario">Solicitar valoración inicial</a>
+            <a href="#especialidades" class="enlace-editorial">
+              <span>Consultar arancel y especialidades</span>
+              <i data-lucide="arrow-down" class="icono-sm" aria-hidden="true"></i>
             </a>
           </div>
-          <div class="metricas-hero">
-            <div>
-              <span class="metrica-valor">9</span>
-              <span class="metrica-etiqueta">Especialidades odontologicas</span>
+          <div class="indice-hero">
+            <div class="indice-hero-item">
+              <span class="numero-indice">01</span>
+              <strong>Nueve especialidades</strong>
+              <span>Endodoncia, implantes, rehabilitación y prevención</span>
             </div>
-            <div>
-              <span class="metrica-valor">100%</span>
-              <span class="metrica-etiqueta">Esterilizacion certificada</span>
+            <div class="indice-hero-item">
+              <span class="numero-indice">02</span>
+              <strong>Bioseguridad verificable</strong>
+              <span>Ciclos de autoclave con control biológico por lote</span>
             </div>
-            <div>
-              <span class="metrica-valor">24h y 2h</span>
-              <span class="metrica-etiqueta">Recordatorios por WhatsApp</span>
+            <div class="indice-hero-item">
+              <span class="numero-indice">03</span>
+              <strong>Historia clínica íntegra</strong>
+              <span>Firma digital inmutable y consentimiento informado</span>
             </div>
           </div>
         </div>
-        <div class="marco-visual-hero revelar-scroll visible">
-          <img src="assets/imagenes/clinica-operatorio.jpg" alt="Consultorio odontologico equipado con unidad dental y escaner digital">
+
+        <figure class="figura-hero revelar-scroll visible">
+          <div class="marco-visual-hero">
+            <img src="assets/imagenes/hero-consultorio-medellin.jpg" width="864" height="1152" fetchpriority="high" alt="Operatorio odontológico principal en El Poblado, Medellín">
+          </div>
+          <figcaption class="pie-figura">
+            <span>Operatorio principal · El Poblado, Medellín</span>
+            <span>Diagnóstico óptico y esterilización Clase B</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="practica" class="seccion seccion-papel">
+      <div class="contenedor rejilla-practica">
+        <div class="revelar-scroll">
+          <span class="eyebrow-mono">La Práctica y Dirección Clínica</span>
+          <blockquote class="cita-manifiesto">
+            “Preservar el tejido sano exige tiempo diagnóstico, criterio protésico y una documentación clínica que no admite improvisaciones.”
+          </blockquote>
+          <p style="color: var(--color-texto-secundario); max-width: 50ch; font-size: 0.96rem;">
+            Nuestro equipo trabaja sobre un expediente unificado con resguardo confidencial de datos sensibles y trazabilidad de cada encuentro clínico conforme a la Resolución 1995 de 1999 y la Ley 1581 de 2012.
+          </p>
+        </div>
+
+        <div class="revelar-scroll">
+          <span class="eyebrow-mono">Equipo de Especialistas</span>
+          <div id="lista-especialistas-api" class="lista-especialistas" aria-live="polite">
+            <p class="celda-subtexto" style="padding: 1rem 0;">Consultando especialistas activos…</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="microdisenos" class="seccion seccion-blanca">
+    <section id="especialidades" class="seccion">
+      <div class="contenedor">
+        <div class="encabezado-seccion-grid revelar-scroll">
+          <div>
+            <span class="eyebrow-mono">Índice Clínico y Arancel Vigente</span>
+            <h2>Especialidades y tarifas <em>de referencia</em></h2>
+          </div>
+          <p>
+            Este índice se alimenta directamente del catálogo maestro del consultorio. Los tiempos base y requisitos de consentimiento informado corresponden al protocolo operativo vigente.
+          </p>
+        </div>
+
+        <div id="filtros-especialidades-api" class="filtros-especialidades" role="group" aria-label="Filtrar especialidades"></div>
+
+        <div class="tabla-arancel">
+          <div class="fila-arancel fila-arancel-cabecera" aria-hidden="true">
+            <span>Código</span>
+            <span>Procedimiento</span>
+            <span>Especialidad</span>
+            <span>Duración</span>
+            <span>Tarifa base</span>
+            <span style="text-align: right;">Reserva</span>
+          </div>
+          <div id="tabla-arancel-cuerpo" aria-live="polite">
+            <p class="celda-subtexto" style="padding: 1.5rem 0;">Cargando catálogo clínico…</p>
+          </div>
+        </div>
+
+        <p class="nota-arancel-pie">
+          Valores expresados en pesos colombianos (COP). La cotización definitiva depende de la valoración diagnóstica presencial.
+        </p>
+      </div>
+    </section>
+
+    <section id="microdisenos" class="seccion seccion-piedra">
       <div class="contenedor rejilla-microdiseno">
         <div class="revelar-scroll">
-          <div class="comparador-dsd">
-            <img src="assets/imagenes/microdiseno-dental.jpg" alt="Restauracion ceramica y micro-diseno dental finalizado">
-            <img id="capa-antes" class="capa-antes" src="assets/imagenes/dsd-escaneo-previo.jpg" alt="Escaneo intraoral digital y medicion de proporciones dentales">
+          <div class="comparador-dsd" aria-label="Comparador interactivo de escaneo digital y resultado restaurador">
+            <img src="assets/imagenes/caso-sonrisa-natural.jpg" width="1152" height="864" loading="lazy" alt="Resultado final de rehabilitación cerámica conservadora con esmalte natural">
+            <img id="capa-antes" class="capa-antes" src="assets/imagenes/caso-escaneo-3d.jpg" width="1152" height="864" loading="lazy" alt="Escaneo intraoral 3D previo y análisis anatómico de proporciones">
+            <span class="etiqueta-comparador etiqueta-antes">Escaneo 3D</span>
+            <span class="etiqueta-comparador etiqueta-despues">Restauración</span>
+            <div class="linea-comparador" aria-hidden="true"></div>
+            <div class="manija-comparador" aria-hidden="true">
+              <i data-lucide="move-horizontal" class="icono-sm"></i>
+            </div>
           </div>
-          <label for="control-comparador" class="metrica-etiqueta" style="display: block; margin-top: 0.6rem;">
-            Desliza el control para comparar la evaluacion digital inicial con el resultado restaurador
-          </label>
-          <input id="control-comparador" class="control-comparador" type="range" min="0" max="100" value="50">
-        </div>
-        <div class="revelar-scroll">
-          <span class="insignia-especialidad">Estetica y Rehabilitacion Oral</span>
-          <h2>Micro-diseno dental conservador y natural</h2>
-          <p>
-            Planificamos cada restauracion a partir del escaneo intraoral digital, preservando el esmalte sano y logrando proporciones armonicas con el rostro del paciente.
-          </p>
-          <div class="rejilla-tarjetas" style="margin-top: 1.5rem;">
-            <article class="tarjeta">
-              <div class="caja-icono-tarjeta" aria-hidden="true"><i data-lucide="sparkles"></i></div>
-              <h3>Carillas Ceramicas</h3>
-              <p>Laminas de porcelana de espesor controlado que restauran forma, color y funcion masticatoria.</p>
-            </article>
-            <article class="tarjeta">
-              <div class="caja-icono-tarjeta" aria-hidden="true"><i data-lucide="scan-line"></i></div>
-              <h3>Escaneo Intraoral 3D</h3>
-              <p>Captura optica de alta precision que sustituye los moldes tradicionales y reduce tiempos en consulta.</p>
-            </article>
+          <input id="control-comparador" class="control-comparador" type="range" min="0" max="100" value="50" aria-label="Ajustar comparación antes y después">
+          <div class="pie-figura" style="margin-top: 0.35rem; border-top: 0; padding-top: 0;">
+            <span>Caso de micro-diseño cerámico aditivo</span>
+            <span>Arrastra para comparar</span>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section id="especialidades" class="seccion seccion-piedra">
-      <div class="contenedor">
-        <div class="encabezado-seccion revelar-scroll">
-          <span class="insignia-especialidad">Portafolio Clinico</span>
-          <h2>Especialidades del Consultorio de Odontologia</h2>
-          <p>Todos los procedimientos cuentan con valoracion diagnostica, consentimiento informado y seguimiento de evolucion.</p>
-        </div>
-        <div class="rejilla-tarjetas">
-          <article class="tarjeta revelar-scroll">
-            <div class="caja-icono-tarjeta" aria-hidden="true"><i data-lucide="activity"></i></div>
-            <span class="insignia-especialidad">Endodoncia</span>
-            <h3>Terapia de conductos</h3>
-            <p>Tratamientos unirradiculares y multirradiculares con localizacion apical electronica y control radiografico.</p>
-          </article>
-          <article class="tarjeta revelar-scroll">
-            <div class="caja-icono-tarjeta" aria-hidden="true"><i data-lucide="layers"></i></div>
-            <span class="insignia-especialidad">Implantologia</span>
-            <h3>Implantes guiados</h3>
-            <p>Rehabilitacion de piezas ausentes mediante planeacion tomografica tridimensional y protesis personalizadas.</p>
-          </article>
-          <article class="tarjeta revelar-scroll">
-            <div class="caja-icono-tarjeta" aria-hidden="true"><i data-lucide="shield-check"></i></div>
-            <span class="insignia-especialidad">Periodoncia</span>
-            <h3>Salud de encias y soporte</h3>
-            <p>Evaluacion periodontal por pieza dental, profilaxis profunda y manejo especializado de tejidos de soporte.</p>
-          </article>
-          <article class="tarjeta revelar-scroll">
-            <div class="caja-icono-tarjeta" aria-hidden="true"><i data-lucide="smile"></i></div>
-            <span class="insignia-especialidad">Ortodoncia y Pediatria</span>
-            <h3>Alineacion y prevencion</h3>
-            <p>Correccion de mordida con brackets o alineadores, junto con prevencion temprana para ninos y adolescentes.</p>
-          </article>
+        <div class="revelar-scroll">
+          <span class="eyebrow-mono">Estudio de Caso · Estética Aditiva</span>
+          <h2 style="font-family: var(--fuente-editorial); font-size: clamp(2rem, 3.2vw, 2.7rem); font-weight: 600; line-height: 1.08; margin-bottom: 1rem;">
+            Láminas cerámicas diseñadas desde el escaneo óptico
+          </h2>
+          <p style="color: var(--color-texto-secundario); font-size: 0.96rem;">
+            Sustituimos las impresiones tradicionales por captura óptica de alta resolución. Esto permite evaluar simetría, espesor mínimo de esmalte y oclusión antes de preparar una sola pieza dental.
+          </p>
+
+          <dl class="ficha-tecnica">
+            <div class="ficha-tecnica-fila">
+              <dt>Captura inicial</dt>
+              <dd>Escaneo intraoral 3D + registro fotográfico</dd>
+            </div>
+            <div class="ficha-tecnica-fila">
+              <dt>Material restaurador</dt>
+              <dd>Porcelana feldespática / disilicato de litio</dd>
+            </div>
+            <div class="ficha-tecnica-fila">
+              <dt>Enfoque</dt>
+              <dd>Mínimamente invasivo con preservación de esmalte</dd>
+            </div>
+            <div class="ficha-tecnica-fila">
+              <dt>Consentimiento</dt>
+              <dd>Firma digital obligatoria antes del cementado</dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
 
     <section id="flujo-digital" class="seccion seccion-institucional">
       <div class="contenedor">
-        <div class="encabezado-seccion revelar-scroll">
-          <span class="insignia-especialidad">Protocolo de Atencion</span>
-          <h2>Etapas de tu tratamiento odontologico</h2>
-          <p id="descripcion-frame">Etapa 1 de 4: Diagnostico clinico y escaneo digital tridimensional.</p>
+        <div class="encabezado-seccion-grid revelar-scroll">
+          <div>
+            <span class="eyebrow-mono">Protocolo Clínico</span>
+            <h2>Cuatro etapas <em>trazables</em></h2>
+          </div>
+          <p>Desde la primera exploración hasta el control postoperatorio, cada fase queda registrada en la historia clínica electrónica y verificada por el especialista.</p>
         </div>
-        <div class="visor-frames revelar-scroll">
-          <img id="imagen-frame-actual" src="assets/imagenes/dsd-escaneo-previo.jpg" alt="Etapa del protocolo odontologico">
-          <div class="barra-controles-frame">
-            <div class="lista-frames-btn" role="group" aria-label="Etapas del protocolo clinico">
-              <button type="button" class="boton-frame activo" data-frame="0">1. Diagnostico 3D</button>
-              <button type="button" class="boton-frame" data-frame="1">2. Diseno Estetico</button>
-              <button type="button" class="boton-frame" data-frame="2">3. Implantologia</button>
-              <button type="button" class="boton-frame" data-frame="3">4. Atencion Clinica</button>
+
+        <div class="rejilla-protocolo revelar-scroll">
+          <div class="lista-etapas-protocolo" role="group" aria-label="Etapas del protocolo clínico">
+            <button type="button" class="etapa-btn activo" data-frame="0" aria-pressed="true">
+              <span class="numero-indice">01</span>
+              <strong>Diagnóstico 3D y Periodoncia</strong>
+            </button>
+            <button type="button" class="etapa-btn" data-frame="1" aria-pressed="false">
+              <span class="numero-indice">02</span>
+              <strong>Diseño Estético Digital</strong>
+            </button>
+            <button type="button" class="etapa-btn" data-frame="2" aria-pressed="false">
+              <span class="numero-indice">03</span>
+              <strong>Implantología Guiada CBCT</strong>
+            </button>
+            <button type="button" class="etapa-btn" data-frame="3" aria-pressed="false">
+              <span class="numero-indice">04</span>
+              <strong>Bioseguridad y Seguimiento</strong>
+            </button>
+          </div>
+
+          <div class="visor-frames">
+            <img id="imagen-frame-actual" src="assets/imagenes/etapa-diagnostico.jpg" width="1344" height="756" loading="lazy" alt="Especialista revisando radiografía panorámica digital junto al paciente en Medellín">
+            <div class="barra-progreso-frame" aria-hidden="true">
+              <span id="barra-progreso-frame" class="barra-progreso-frame-relleno"></span>
             </div>
-            <button id="boton-reproducir-frames" type="button" class="boton boton-primario">Pausar Recorrido</button>
+            <div class="barra-controles-frame">
+              <p id="descripcion-frame">Etapa 01 de 04 — Registro fotográfico, escaneo óptico y evaluación periodontal.</p>
+              <button id="boton-reproducir-frames" type="button" class="boton boton-secundario boton-sm" aria-pressed="false">
+                <i data-lucide="pause" class="icono-sm" aria-hidden="true"></i>
+                <span>Pausar secuencia</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="ubicacion" class="seccion">
+    <section id="ubicacion" class="seccion seccion-papel">
       <div class="contenedor rejilla-ubicacion">
-        <div class="tarjeta revelar-scroll">
-          <span class="insignia-especialidad">Sede Principal</span>
-          <h2>Ubicacion y horarios de atencion</h2>
+        <div class="revelar-scroll">
+          <span class="eyebrow-mono">Sede Principal · Medellín</span>
+          <h2 style="font-family: var(--fuente-editorial); font-size: clamp(2rem, 3.2vw, 2.7rem); font-weight: 600; line-height: 1.08; margin-bottom: 1.25rem;">
+            Torre Médica El Poblado
+          </h2>
           <div class="fila-dato-icono">
-            <i data-lucide="map-pin"></i>
-            <p>Torre Medica Centro Clinico, Piso 4, Consultorio 402. Acceso para movilidad reducida y estacionamiento para pacientes.</p>
+            <i data-lucide="map-pin" aria-hidden="true"></i>
+            <p>Cra. 43A # 14-109, Piso 4, Consultorio 402, El Poblado, Medellín. Acceso para movilidad reducida y parqueadero cubierto.</p>
           </div>
           <div class="fila-dato-icono">
-            <i data-lucide="clock"></i>
-            <p><strong>Horario:</strong> Lunes a Viernes de 07:30 a 19:00 | Sabados de 08:00 a 14:00</p>
+            <i data-lucide="clock" aria-hidden="true"></i>
+            <div>
+              <p>Lunes a Viernes de 07:30 a 19:00 · Sábados de 08:00 a 14:00.</p>
+              <span id="estado-horario-clinica" class="estado-horario-vivo abierto">Abierto ahora · Lun–Vie 07:30–19:00</span>
+            </div>
           </div>
           <div class="fila-dato-icono">
-            <i data-lucide="message-circle"></i>
-            <p><strong>Confirmacion de citas:</strong> Envio automatico por WhatsApp 24 horas y 2 horas antes de la consulta.</p>
+            <i data-lucide="message-circle" aria-hidden="true"></i>
+            <p>Atención y recordatorios automáticos por WhatsApp al +57 300 456 7890, 24 h y 2 h antes de cada consulta.</p>
           </div>
-          <div style="margin-top: 1.5rem;">
-            <a href="login.html" class="boton boton-primario">
-              <i data-lucide="arrow-right" class="icono-lucide"></i>
-              <span>Acceder al Portal de Citas</span>
+          <div class="grupo-acciones" style="margin-top: 1.75rem; margin-bottom: 0;">
+            <a href="login.html" class="boton boton-primario">Ingresar al Portal</a>
+            <a href="https://maps.google.com/?q=Carrera+43A+14-109+El+Poblado+Medellin" target="_blank" rel="noopener noreferrer" class="enlace-editorial">
+              <span>Abrir en Google Maps</span>
+              <i data-lucide="external-link" class="icono-sm" aria-hidden="true"></i>
             </a>
           </div>
         </div>
-        <iframe
-          class="mapa-embebido revelar-scroll"
-          title="Mapa de ubicacion del Consultorio de Odontologia"
-          loading="lazy"
-          src="https://www.openstreetmap.org/export/embed.html?bbox=-74.085%2C4.645%2C-74.055%2C4.675&layer=mapnik">
-        </iframe>
+
+        <div class="contenedor-mapa revelar-scroll">
+          <iframe
+            class="mapa-embebido"
+            title="Mapa de ubicación del Consultorio de Odontología en El Poblado, Medellín"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-75.576%2C6.201%2C-75.558%2C6.216&amp;layer=mapnik&amp;marker=6.2088%2C-75.5670">
+          </iframe>
+          <div class="mapa-pie-acciones">
+            <span>El Poblado · Milla de Oro, Medellín, Antioquia</span>
+            <a href="https://www.openstreetmap.org/?mlat=6.2088&amp;mlon=-75.5670#map=16/6.2088/-75.5670" target="_blank" rel="noopener noreferrer" class="enlace-editorial" style="font-size: 0.78rem;">
+              Mapa completo
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="pie-pagina" aria-label="Informacion institucional y canales de atencion">
+  <footer class="pie-pagina" aria-label="Información institucional y canales de atención">
     <div class="contenedor">
       <div class="rejilla-pie">
         <div class="columna-pie">
-          <a href="index.html" class="marca-pie">
-            <span class="marca-icono" aria-hidden="true"><i data-lucide="shield-plus"></i></span>
-            <span>Consultorio de Odontologia</span>
-          </a>
+          <a href="index.html" class="marca-pie">Consultorio de Odontología</a>
           <p class="descripcion-pie">
-            Atencion odontologica integral con diagnostico digital 3D, trazabilidad de bioseguridad y seguimiento continuo por WhatsApp y correo electronico para cada paciente.
+            Práctica odontológica multiespecialidad en Medellín con historia clínica inmutable, resguardo confidencial de datos sensibles y trazabilidad de bioseguridad.
           </p>
-          <div class="redes-sociales" aria-label="Redes sociales del consultorio">
-            <a class="enlace-red-social" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" data-icono-red="instagram"></a>
-            <a class="enlace-red-social" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" data-icono-red="facebook"></a>
-            <a class="enlace-red-social" href="https://wa.me/573004567890" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp" data-icono-red="whatsapp"></a>
-            <a class="enlace-red-social" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube" data-icono-red="youtube"></a>
-            <a class="enlace-red-social" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok" data-icono-red="tiktok"></a>
+          <div class="redes-sociales" aria-label="Redes sociales">
+            <a class="enlace-red-social" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-icono-red="instagram"></a>
+            <a class="enlace-red-social" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" data-icono-red="facebook"></a>
+            <a class="enlace-red-social" href="https://wa.me/573004567890" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" data-icono-red="whatsapp"></a>
+            <a class="enlace-red-social" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube" data-icono-red="youtube"></a>
+            <a class="enlace-red-social" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok" data-icono-red="tiktok"></a>
           </div>
         </div>
 
         <div class="columna-pie">
-          <h3>Servicios y Portal</h3>
+          <h3>Navegación</h3>
           <ul class="lista-pie">
-            <li><a href="#microdiseno"><i data-lucide="chevron-right"></i><span>Diseno Estetico Digital</span></a></li>
-            <li><a href="#especialidades"><i data-lucide="chevron-right"></i><span>Especialidades Clinicas</span></a></li>
-            <li><a href="#protocolo"><i data-lucide="chevron-right"></i><span>Protocolo Odontologico</span></a></li>
-            <li><a href="#ubicacion"><i data-lucide="chevron-right"></i><span>Sede y Horarios</span></a></li>
-            <li><a href="login.html"><i data-lucide="chevron-right"></i><span>Portal de Citas y Panel</span></a></li>
-            <li><a href="registro.html"><i data-lucide="chevron-right"></i><span>Crear Cuenta de Paciente</span></a></li>
+            <li><a href="#practica">Práctica y especialistas</a></li>
+            <li><a href="#especialidades">Especialidades y arancel</a></li>
+            <li><a href="#microdisenos">Casos clínicos</a></li>
+            <li><a href="#flujo-digital">Protocolo digital</a></li>
+            <li><a href="#ubicacion">Sede y horarios</a></li>
+            <li><a href="login.html">Portal clínico</a></li>
           </ul>
         </div>
 
         <div class="columna-pie">
-          <h3>Informacion y Contacto</h3>
+          <h3>Contacto Directo</h3>
           <div class="item-contacto-pie">
-            <i data-lucide="map-pin"></i>
-            <span>Calle 93 # 14-20, Torre Medica Centro Clinico, Piso 4, Consultorio 402, Bogota.</span>
+            <i data-lucide="map-pin" aria-hidden="true"></i>
+            <span>Cra. 43A # 14-109, Torre Médica El Poblado, Cons. 402, Medellín.</span>
           </div>
           <div class="item-contacto-pie">
-            <i data-lucide="clock"></i>
-            <span>Lunes a Viernes: 07:30 a 19:00<br>Sabados: 08:00 a 14:00</span>
+            <i data-lucide="phone" aria-hidden="true"></i>
+            <span>+57 300 456 7890</span>
           </div>
           <div class="item-contacto-pie">
-            <i data-lucide="phone"></i>
-            <span>Citas y WhatsApp: +57 300 456 7890<br>Urgencias prioritarias con cita diaria</span>
-          </div>
-          <div class="item-contacto-pie">
-            <i data-lucide="mail"></i>
+            <i data-lucide="mail" aria-hidden="true"></i>
             <span>citas@consultorioodontologia.co<br>calidad@consultorioodontologia.co</span>
-          </div>
-          <div class="item-contacto-pie">
-            <i data-lucide="shield-check"></i>
-            <span>Habilitacion sanitaria vigente y esterilizacion trazable por lote.</span>
           </div>
         </div>
 
-        <div class="columna-pie">
-          <h3>Quejas, Reclamos y Mejoras</h3>
+        <div class="columna-pie" id="pqrs">
+          <h3>Canal PQRS Oficial</h3>
           <div class="caja-pqrs-pie">
-            <p>
-              Tu experiencia orienta nuestra mejora continua. Radica quejas, reclamos, felicitaciones o sugerencias con numero de seguimiento oficial.
-            </p>
-            <button id="btn-abrir-modal-pqrs" type="button" class="boton boton-primario" style="width: 100%;">
-              <i data-lucide="message-square-plus" class="icono-lucide"></i>
-              <span>Radicar Queja o Mejora</span>
+            <p>Radica quejas, reclamos, sugerencias o felicitaciones con número de seguimiento oficial almacenado en nuestro sistema.</p>
+            <button id="btn-abrir-modal-pqrs" type="button" class="boton boton-primario boton-ancho boton-sm">
+              Radicar solicitud PQRS
             </button>
-            <p class="meta-pqrs-pie">
-              Respuesta formal en maximo 3 dias habiles. Atencion confidencial bajo Ley 1581 de 2012.
-            </p>
+            <p class="meta-pqrs-pie">Respuesta formal en máximo 3 días hábiles · Ley 1581 de 2012</p>
           </div>
         </div>
       </div>
 
       <div class="pie-inferior">
-        <span>&copy; 2026 Consultorio de Odontologia. Todos los derechos reservados. Proteccion de datos Ley 1581 de 2012.</span>
+        <span>&copy; 2026 Consultorio de Odontología · Medellín. Todos los derechos reservados.</span>
         <div class="enlaces-legales-pie">
-          <a href="privacidad.html" class="enlace-legal">Politica de Privacidad y Cookies</a>
-          <a href="terminos.html" class="enlace-legal">Terminos y Seguridad</a>
-          <a href="#pqrs" id="enlace-pqrs-pie" class="enlace-legal">Canal de Quejas y Mejoras (PQRS)</a>
+          <a href="privacidad.html" class="enlace-legal">Privacidad y Cookies</a>
+          <a href="terminos.html" class="enlace-legal">Términos y Seguridad</a>
+          <a href="#pqrs" id="enlace-pqrs-pie" class="enlace-legal">PQRS</a>
         </div>
       </div>
     </div>
@@ -301,50 +370,50 @@
 
   <dialog id="modal-pqrs" class="modal-clinico" aria-labelledby="titulo-modal-pqrs">
     <div class="modal-cabecera">
-      <h2 id="titulo-modal-pqrs">Canal de Quejas, Reclamos y Mejoras</h2>
-      <button type="button" class="boton boton-secundario" data-cerrar-modal="modal-pqrs">Cerrar</button>
+      <h2 id="titulo-modal-pqrs">Radicación PQRS</h2>
+      <button type="button" class="boton boton-secundario boton-sm" data-cerrar-modal="modal-pqrs">Cerrar</button>
     </div>
-    <p style="font-size: 0.9rem; color: var(--color-texto-secundario); margin-bottom: 1rem;">
-      Comparte tu observacion para mejorar la calidad de nuestra atencion odontologica. Recibiras un numero de radicado inmediato.
-    </p>
+    <p class="nota-formulario">Tu solicitud se registra de forma segura en el sistema clínico y genera un número de radicado oficial.</p>
     <form id="form-modal-pqrs">
-      <div class="campo-formulario">
-        <label for="pqrs-tipo">Tipo de solicitud</label>
-        <select id="pqrs-tipo">
-          <option value="Sugerencia de mejora">Sugerencia de mejora</option>
-          <option value="Queja">Queja sobre el servicio</option>
-          <option value="Reclamo">Reclamo administrativo o de facturacion</option>
-          <option value="Felicitacion">Felicitacion al equipo clinico</option>
-        </select>
-      </div>
-      <div class="campo-formulario">
-        <label for="pqrs-area">Area relacionada</label>
-        <select id="pqrs-area">
-          <option value="Atencion odontologica">Atencion odontologica</option>
-          <option value="Agenda y puntualidad">Agenda y puntualidad</option>
-          <option value="Instalaciones y bioseguridad">Instalaciones y bioseguridad</option>
-          <option value="Facturacion y pagos">Facturacion y pagos</option>
-          <option value="Atencion al paciente">Atencion al paciente</option>
-        </select>
+      <div class="campo-fila-2">
+        <div class="campo-formulario">
+          <label for="pqrs-tipo">Tipo de solicitud</label>
+          <select id="pqrs-tipo">
+            <option value="Sugerencia de mejora">Sugerencia de mejora</option>
+            <option value="Queja">Queja</option>
+            <option value="Reclamo">Reclamo</option>
+            <option value="Felicitación">Felicitación</option>
+          </select>
+        </div>
+        <div class="campo-formulario">
+          <label for="pqrs-area">Área relacionada</label>
+          <select id="pqrs-area">
+            <option value="Atención odontológica">Atención odontológica</option>
+            <option value="Agenda y puntualidad">Agenda y puntualidad</option>
+            <option value="Bioseguridad">Bioseguridad</option>
+            <option value="Facturación">Facturación</option>
+          </select>
+        </div>
       </div>
       <div class="campo-formulario">
         <label for="pqrs-nombre">Nombre completo (opcional)</label>
-        <input id="pqrs-nombre" type="text" placeholder="Puedes dejarlo vacio para envio anonimo">
+        <input id="pqrs-nombre" type="text" autocomplete="name" placeholder="Déjalo vacío para envío anónimo…">
       </div>
       <div class="campo-formulario">
-        <label for="pqrs-correo">Correo electronico para respuesta</label>
-        <input id="pqrs-correo" type="email" required placeholder="tu.correo@ejemplo.com">
+        <label for="pqrs-correo">Correo para respuesta</label>
+        <input id="pqrs-correo" type="email" required autocomplete="email" spellcheck="false" placeholder="nombre@correo.com…">
+      </div>
+      <div class="campo-trampa-bot" aria-hidden="true">
+        <label for="pqrs-sitio-web">No completar este campo</label>
+        <input id="pqrs-sitio-web" name="sitioWeb" type="text" tabindex="-1" autocomplete="off">
       </div>
       <div class="campo-formulario">
-        <label for="pqrs-mensaje">Detalle de tu queja o propuesta de mejora</label>
-        <textarea id="pqrs-mensaje" required minlength="12" placeholder="Describe lo ocurrido o la mejora que te gustaria ver en el consultorio..."></textarea>
+        <label for="pqrs-mensaje">Detalle</label>
+        <textarea id="pqrs-mensaje" required minlength="12" placeholder="Describe tu solicitud o sugerencia…"></textarea>
       </div>
-      <button type="submit" class="boton boton-primario" style="width: 100%;">
-        <i data-lucide="send" class="icono-lucide"></i>
-        <span>Enviar Solicitud</span>
-      </button>
+      <button type="submit" class="boton boton-primario boton-ancho">Enviar solicitud oficial</button>
     </form>
-    <p id="mensaje-pqrs" role="status" style="margin-top: 1rem; font-size: 0.9rem; font-weight: 600; color: var(--color-marca-primario);"></p>
+    <p id="mensaje-pqrs" class="mensaje-estado" role="status" aria-live="polite"></p>
   </dialog>
 
   <script type="module" src="/ts/aplicacion.ts"></script>

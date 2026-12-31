@@ -1,32 +1,51 @@
 import { Chart, registerables } from "chart.js";
 
 Chart.register(...registerables);
-Chart.defaults.font.family = '"Source Sans 3", system-ui, sans-serif';
+Chart.defaults.font.family = '"Inter", system-ui, sans-serif';
+
+export interface DatosGraficasReales {
+  serieEtiquetas: string[];
+  serieIngresos: number[];
+  serieProyeccion: number[];
+  distribucionLabels: string[];
+  distribucionValores: number[];
+}
 
 let graficaProyeccion: Chart | null = null;
 let graficaEspecialidades: Chart | null = null;
-let graficaConfirmacion: Chart | null = null;
+let ultimoDatos: DatosGraficasReales | null = null;
+let resizeRegistrado = false;
+let timerResize: number | undefined;
 
-function colorTextoTema(): string {
-  const oscuro = document.documentElement.getAttribute("data-tema") === "oscuro";
-  return oscuro ? "#b8c4c8" : "#526066";
+function esTemaOscuro(): boolean {
+  return document.documentElement.getAttribute("data-tema") === "oscuro";
 }
 
-function colorGrillaTema(): string {
-  const oscuro = document.documentElement.getAttribute("data-tema") === "oscuro";
-  return oscuro ? "rgba(184, 196, 200, 0.12)" : "rgba(27, 38, 44, 0.08)";
+function colorTexto(): string {
+  return esTemaOscuro() ? "#a3bacf" : "#425b73";
 }
 
-export function renderizarGraficasFinancieras(
-  ingresosMesActualMillones: number,
-  proyeccionMesActualMillones = 24.0
-): void {
-  renderizarProyeccionChartJs(ingresosMesActualMillones, proyeccionMesActualMillones);
-  renderizarEspecialidadesChartJs();
-  renderizarConfirmacionChartJs();
+function colorGrilla(): string {
+  return esTemaOscuro() ? "rgba(240, 245, 250, 0.08)" : "rgba(15, 39, 64, 0.08)";
 }
 
-function renderizarProyeccionChartJs(ingresosDic: number, proyeccionDic: number): void {
+export function renderizarGraficasFinancieras(datos: DatosGraficasReales): void {
+  ultimoDatos = datos;
+  renderizarProyeccion(datos);
+  renderizarEspecialidades(datos);
+
+  if (!resizeRegistrado) {
+    resizeRegistrado = true;
+    window.addEventListener("resize", () => {
+      window.clearTimeout(timerResize);
+      timerResize = window.setTimeout(() => {
+        if (ultimoDatos) renderizarEspecialidades(ultimoDatos);
+      }, 180);
+    });
+  }
+}
+
+function renderizarProyeccion(datos: DatosGraficasReales): void {
   const canvas = document.getElementById("grafica-proyeccion") as HTMLCanvasElement | null;
   if (!canvas) return;
 
@@ -34,36 +53,32 @@ function renderizarProyeccionChartJs(ingresosDic: number, proyeccionDic: number)
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  const gradiente = ctx.createLinearGradient(0, 0, 0, 260);
-  gradiente.addColorStop(0, "rgba(47, 93, 80, 0.86)");
-  gradiente.addColorStop(1, "rgba(47, 93, 80, 0.32)");
+  const oscuro = esTemaOscuro();
+  const barra = oscuro ? "#3b82b0" : "#164e73";
+  const linea = oscuro ? "#6ebac0" : "#2a7886";
 
   graficaProyeccion = new Chart(ctx, {
     type: "bar",
     data: {
-      labels: ["Jul", "Ago", "Sep", "Oct", "Nov", "Dic"],
+      labels: datos.serieEtiquetas,
       datasets: [
         {
           type: "bar",
-          label: "Ingresos Cobrados (M COP)",
-          data: [14.2, 16.0, 15.4, 17.8, 16.9, Number(ingresosDic.toFixed(2))],
-          backgroundColor: gradiente,
-          borderColor: "#2f5d50",
-          borderWidth: 1,
-          borderRadius: 8,
-          barPercentage: 0.54
+          label: "Ingresos cobrados (M COP)",
+          data: datos.serieIngresos,
+          backgroundColor: barra,
+          borderRadius: 2,
+          barPercentage: 0.52
         },
         {
           type: "line",
-          label: "Proyeccion Odontologo (M COP)",
-          data: [15.0, 16.5, 17.5, 19.0, 21.0, Number(proyeccionDic.toFixed(2))],
-          borderColor: "#9c7a4c",
-          backgroundColor: "rgba(156, 122, 76, 0.1)",
-          borderWidth: 2.8,
-          tension: 0.34,
-          pointRadius: 4.5,
-          pointHoverRadius: 6.5,
-          pointBackgroundColor: "#9c7a4c",
+          label: "Proyección agenda (M COP)",
+          data: datos.serieProyeccion,
+          borderColor: linea,
+          borderWidth: 2,
+          tension: 0.25,
+          pointRadius: 3.5,
+          pointBackgroundColor: linea,
           fill: false
         }
       ]
@@ -75,30 +90,27 @@ function renderizarProyeccionChartJs(ingresosDic: number, proyeccionDic: number)
       plugins: {
         legend: {
           position: "top",
-          labels: { color: colorTextoTema(), usePointStyle: true, padding: 14 }
+          labels: { color: colorTexto(), usePointStyle: true, padding: 16, boxWidth: 8 }
         },
         tooltip: {
           callbacks: {
-            label: (context) => `${context.dataset.label}: $${context.parsed.y}M COP`
+            label: (c) => `${c.dataset.label}: $${c.parsed.y}M COP`
           }
         }
       },
       scales: {
-        x: { grid: { display: false }, ticks: { color: colorTextoTema() } },
+        x: { grid: { display: false }, ticks: { color: colorTexto() } },
         y: {
           beginAtZero: true,
-          grid: { color: colorGrillaTema() },
-          ticks: {
-            color: colorTextoTema(),
-            callback: (val) => `$${val}M`
-          }
+          grid: { color: colorGrilla() },
+          ticks: { color: colorTexto(), callback: (v) => `$${v}M` }
         }
       }
     }
   });
 }
 
-function renderizarEspecialidadesChartJs(): void {
+function renderizarEspecialidades(datos: DatosGraficasReales): void {
   const canvas = document.getElementById("grafica-especialidades") as HTMLCanvasElement | null;
   if (!canvas) return;
 
@@ -106,93 +118,44 @@ function renderizarEspecialidadesChartJs(): void {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
+  const oscuro = esTemaOscuro();
+  const enMovil = window.innerWidth < 768;
+  const tieneDatos = datos.distribucionValores.some((v) => v > 0);
+
+  const labels = tieneDatos ? datos.distribucionLabels : ["Sin registros aún"];
+  const valores = tieneDatos ? datos.distribucionValores : [100];
+  const colores = tieneDatos
+    ? oscuro
+      ? ["#76b8de", "#6ebac0", "#5594bf", "#8f96d4", "#6b859e"]
+      : ["#164e73", "#2a7886", "#4b8cb5", "#5c63a2", "#7e95ab"]
+    : [oscuro ? "#20364d" : "#d8e3ec"];
+
   graficaEspecialidades = new Chart(ctx, {
     type: "doughnut",
     data: {
-      labels: ["Implantologia 3D", "Diseno Estetico", "Endodoncia", "Ortodoncia", "Operatoria"],
+      labels,
       datasets: [
         {
-          data: [34, 28, 18, 12, 8],
-          backgroundColor: ["#2f5d50", "#9c7a4c", "#3e5c76", "#5c8374", "#7b8a8f"],
-          borderWidth: 0,
-          hoverOffset: 7
+          data: valores,
+          backgroundColor: colores,
+          borderWidth: 2,
+          borderColor: oscuro ? "#112030" : "#ffffff"
         }
       ]
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      cutout: "64%",
+      cutout: "66%",
       plugins: {
         legend: {
-          position: "right",
-          labels: { color: colorTextoTema(), usePointStyle: true, padding: 12 }
+          position: enMovil ? "bottom" : "right",
+          labels: { color: colorTexto(), usePointStyle: true, padding: 12, boxWidth: 8 }
         },
         tooltip: {
           callbacks: {
-            label: (context) => ` ${context.label}: ${context.parsed}% de ingresos`
+            label: (c) => (tieneDatos ? ` ${c.label}: ${c.parsed}%` : " Sin movimientos facturados")
           }
-        }
-      }
-    }
-  });
-}
-
-function renderizarConfirmacionChartJs(): void {
-  const canvas = document.getElementById("grafica-confirmacion") as HTMLCanvasElement | null;
-  if (!canvas) return;
-
-  graficaConfirmacion?.destroy();
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-
-  const gradArea = ctx.createLinearGradient(0, 0, 0, 220);
-  gradArea.addColorStop(0, "rgba(62, 92, 118, 0.28)");
-  gradArea.addColorStop(1, "rgba(62, 92, 118, 0.02)");
-
-  graficaConfirmacion = new Chart(ctx, {
-    type: "line",
-    data: {
-      labels: ["Lun", "Mar", "Mie", "Jue", "Vie", "Sab"],
-      datasets: [
-        {
-          label: "Confirmacion WhatsApp (%)",
-          data: [86, 89, 91, 90, 94, 92],
-          borderColor: "#3e5c76",
-          backgroundColor: gradArea,
-          borderWidth: 2.5,
-          tension: 0.36,
-          fill: true,
-          pointRadius: 4
-        },
-        {
-          label: "Ocupacion de Sillones (%)",
-          data: [78, 82, 85, 84, 91, 80],
-          borderColor: "#2f5d50",
-          borderWidth: 2.5,
-          borderDash: [5, 5],
-          tension: 0.36,
-          fill: false,
-          pointRadius: 4
-        }
-      ]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: {
-          position: "top",
-          labels: { color: colorTextoTema(), usePointStyle: true }
-        }
-      },
-      scales: {
-        x: { grid: { display: false }, ticks: { color: colorTextoTema() } },
-        y: {
-          min: 60,
-          max: 100,
-          grid: { color: colorGrillaTema() },
-          ticks: { color: colorTextoTema(), callback: (v) => `${v}%` }
         }
       }
     }

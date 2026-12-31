@@ -17,8 +17,8 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@fontsource/plus-jakarta-sans": "^6.0.2",
-    "@fontsource/source-sans-3": "^6.0.2",
+    "@fontsource/cormorant-garamond": "^6.0.2",
+    "@fontsource/inter": "^6.0.2",
     "chart.js": "^4.6.3",
     "jspdf": "^4.2.1",
     "lucide": "^1.90.0",

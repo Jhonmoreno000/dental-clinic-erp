@@ -1165,15 +1165,22 @@ function configurarModales(): void {
   const pregCitaEl = document.getElementById("cpac-pregunta-desafio");
   const respCitaInput = document.getElementById("cpac-respuesta-desafio") as HTMLInputElement | null;
 
-  const cargarDesafioCita = async (): Promise<void> => {
+  const btnRefrescarCita = document.getElementById("btn-refrescar-desafio-cita");
+  const cargarDesafioCita = async (reintento = false): Promise<void> => {
     if (pregCitaEl) pregCitaEl.textContent = "Cargando…";
+    if (btnRefrescarCita) btnRefrescarCita.textContent = "Cambiar pregunta";
     if (respCitaInput) respCitaInput.value = "";
     try {
       desafioCitaActual = await obtenerDesafioHumanoApi("cita");
       if (pregCitaEl) pregCitaEl.textContent = desafioCitaActual.pregunta;
     } catch {
+      if (!reintento) {
+        window.setTimeout(() => { void cargarDesafioCita(true); }, 1200);
+        return;
+      }
       desafioCitaActual = null;
-      if (pregCitaEl) pregCitaEl.textContent = "Sin conexión";
+      if (pregCitaEl) pregCitaEl.textContent = "API clínica detenida (puerto 5094)";
+      if (btnRefrescarCita) btnRefrescarCita.textContent = "Reintentar";
     }
   };
 

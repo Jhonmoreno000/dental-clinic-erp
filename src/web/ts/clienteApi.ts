@@ -304,13 +304,35 @@ async function leerErrorApi(respuesta: Response, respaldo: string): Promise<stri
 
 async function solicitudJson<T>(ruta: string, opciones: RequestInit = {}, mensajeError = "Error de comunicación con la API."): Promise<T> {
   const tieneCuerpo = opciones.body !== undefined;
-  const respuesta = await fetch(`${URL_BASE_API}${ruta}`, {
+  const init: RequestInit = {
     ...opciones,
     headers: {
       ...construirCabeceras(tieneCuerpo),
       ...(opciones.headers as Record<string, string> | undefined)
     }
-  });
+  };
+
+  const puedeReintentarLocal =
+    !import.meta.env.VITE_API_URL
+    && typeof window !== "undefined"
+    && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
+    && window.location.port !== "5094";
+
+  let respuesta: Response;
+  try {
+    respuesta = await fetch(`${URL_BASE_API}${ruta}`, init);
+  } catch (errorRed) {
+    if (!puedeReintentarLocal) throw errorRed;
+    respuesta = await fetch(`http://localhost:5094/api/v1${ruta}`, init);
+  }
+
+  if (puedeReintentarLocal && (respuesta.status === 502 || respuesta.status === 503 || respuesta.status === 504)) {
+    try {
+      respuesta = await fetch(`http://localhost:5094/api/v1${ruta}`, init);
+    } catch {
+      // Mantiene la respuesta original del proxy si el puerto local tampoco responde.
+    }
+  }
 
   if (!respuesta.ok) {
     const err = new Error(await leerErrorApi(respuesta, `${mensajeError} (HTTP ${respuesta.status})`));

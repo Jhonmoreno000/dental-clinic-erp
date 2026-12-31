@@ -16,6 +16,15 @@ export default defineConfig({
       }
     }
   },
+  preview: {
+    proxy: {
+      "/api": {
+        target: destinoApi,
+        changeOrigin: true,
+        secure: false
+      }
+    }
+  },
   build: {
     outDir: "dist",
     emptyOutDir: true,

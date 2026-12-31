@@ -2,6 +2,7 @@ using ClinicaDental.Aplicacion.Puertos;
 using ClinicaDental.Dominio.Agenda;
 using ClinicaDental.Dominio.Clinica;
 using ClinicaDental.Dominio.Facturacion;
+using ClinicaDental.Dominio.Inventario;
 using ClinicaDental.Dominio.Notificaciones;
 using ClinicaDental.Dominio.Seguridad;
 using Microsoft.EntityFrameworkCore;
@@ -16,14 +17,24 @@ public sealed class ClinicaDbContext : DbContext, IUnidadDeTrabajo
     public DbSet<RolPg> Roles => Set<RolPg>();
     public DbSet<UsuarioRolPg> UsuariosRoles => Set<UsuarioRolPg>();
     public DbSet<CodigoRecuperacion> CodigosRecuperacion => Set<CodigoRecuperacion>();
+    public DbSet<VerificacionCita> VerificacionesCita => Set<VerificacionCita>();
     public DbSet<OdontologoPg> Odontologos => Set<OdontologoPg>();
+    public DbSet<OperatorioPg> Operatorios => Set<OperatorioPg>();
     public DbSet<Paciente> Pacientes => Set<Paciente>();
+    public DbSet<HistoriaClinicaPg> HistoriasClinicas => Set<HistoriaClinicaPg>();
+    public DbSet<CatalogoProcedimientoPg> CatalogoProcedimientos => Set<CatalogoProcedimientoPg>();
+    public DbSet<RegistroOdontogramaPg> RegistrosOdontograma => Set<RegistroOdontogramaPg>();
+    public DbSet<SolicitudPqrsPg> SolicitudesPqrs => Set<SolicitudPqrsPg>();
     public DbSet<Cita> Citas => Set<Cita>();
     public DbSet<EncuentroClinico> EncuentrosClinicos => Set<EncuentroClinico>();
     public DbSet<Factura> Facturas => Set<Factura>();
+    public DbSet<LineaFactura> LineasFactura => Set<LineaFactura>();
+    public DbSet<Pago> Pagos => Set<Pago>();
+    public DbSet<CicloEsterilizacion> CiclosEsterilizacion => Set<CicloEsterilizacion>();
     public DbSet<NotificacionCita> Notificaciones => Set<NotificacionCita>();
     public DbSet<AlertaOperativa> AlertasOperativas => Set<AlertaOperativa>();
     public DbSet<RegistroCorreo> RegistrosCorreo => Set<RegistroCorreo>();
+    public DbSet<RegistroAuditoriaPg> RegistrosAuditoria => Set<RegistroAuditoriaPg>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -75,6 +86,40 @@ public sealed class ClinicaDbContext : DbContext, IUnidadDeTrabajo
             e.Property(c => c.CreadoEn).HasColumnName("creado_en");
         });
 
+        modelBuilder.Entity<VerificacionCita>(e =>
+        {
+            e.ToTable("verificaciones_cita", "seguridad");
+            e.HasKey(v => v.Id);
+            e.Property(v => v.Id).HasColumnName("id");
+            e.Property(v => v.UsuarioId).HasColumnName("usuario_id");
+            e.Property(v => v.Correo).HasColumnName("correo").HasMaxLength(255);
+            e.Property(v => v.Telefono).HasColumnName("telefono").HasMaxLength(32);
+            e.Property(v => v.CodigoHash).HasColumnName("codigo_hash").HasMaxLength(64);
+            e.Property(v => v.Intentos).HasColumnName("intentos");
+            e.Property(v => v.MaxIntentos).HasColumnName("max_intentos");
+            e.Property(v => v.Usado).HasColumnName("usado");
+            e.Property(v => v.ExpiraEn).HasColumnName("expira_en");
+            e.Property(v => v.IpOrigen).HasColumnName("ip_origen").HasMaxLength(64);
+            e.Property(v => v.CreadoEn).HasColumnName("creado_en");
+            e.Ignore(v => v.EstaBloqueada);
+        });
+
+        modelBuilder.Entity<RegistroAuditoriaPg>(e =>
+        {
+            e.ToTable("registros_auditoria", "seguridad");
+            e.HasKey(a => new { a.EventoId, a.OcurridoEnUtc });
+            e.Property(a => a.EventoId).HasColumnName("evento_id");
+            e.Property(a => a.OcurridoEnUtc).HasColumnName("ocurrido_en_utc");
+            e.Property(a => a.UsuarioActorId).HasColumnName("usuario_actor_id");
+            e.Property(a => a.RolActor).HasColumnName("rol_actor").HasMaxLength(32);
+            e.Property(a => a.Accion).HasColumnName("accion").HasMaxLength(32);
+            e.Property(a => a.TipoRecurso).HasColumnName("tipo_recurso").HasMaxLength(64);
+            e.Property(a => a.RecursoId).HasColumnName("recurso_id").HasMaxLength(64);
+            e.Property(a => a.DiferenciaJson).HasColumnName("diferencia_json").HasColumnType("jsonb");
+            e.Property(a => a.HashAnterior).HasColumnName("hash_anterior").HasMaxLength(64);
+            e.Property(a => a.HashEntrada).HasColumnName("hash_entrada").HasMaxLength(64);
+        });
+
         modelBuilder.Entity<OdontologoPg>(e =>
         {
             e.ToTable("odontologos", "agenda");
@@ -85,6 +130,17 @@ public sealed class ClinicaDbContext : DbContext, IUnidadDeTrabajo
             e.Property(o => o.Especialidad).HasColumnName("especialidad").HasMaxLength(64);
             e.Property(o => o.Activo).HasColumnName("activo");
         });
+
+        modelBuilder.Entity<OperatorioPg>(e =>
+        {
+            e.ToTable("operatorios", "agenda");
+            e.HasKey(o => o.Id);
+            e.Property(o => o.Id).HasColumnName("id");
+            e.Property(o => o.Codigo).HasColumnName("codigo").HasMaxLength(16);
+            e.Property(o => o.Nombre).HasColumnName("nombre").HasMaxLength(64);
+            e.Property(o => o.Activo).HasColumnName("activo");
+        });
+
         modelBuilder.Entity<Paciente>(e =>
         {
             e.ToTable("pacientes", "clinica");
@@ -106,6 +162,63 @@ public sealed class ClinicaDbContext : DbContext, IUnidadDeTrabajo
             e.Ignore(p => p.EventosDominio);
         });
 
+        modelBuilder.Entity<HistoriaClinicaPg>(e =>
+        {
+            e.ToTable("historias_clinicas", "clinica");
+            e.HasKey(h => h.Id);
+            e.Property(h => h.Id).HasColumnName("id");
+            e.Property(h => h.PacienteId).HasColumnName("paciente_id");
+            e.Property(h => h.AlergiasJson).HasColumnName("alergias").HasColumnType("jsonb");
+            e.Property(h => h.TieneAlertaRiesgo).HasColumnName("tiene_alerta_riesgo");
+            e.Property(h => h.ResumenAlerta).HasColumnName("resumen_alerta").HasMaxLength(500);
+            e.Property(h => h.ActualizadoPor).HasColumnName("actualizado_por");
+            e.Property(h => h.ActualizadoEn).HasColumnName("actualizado_en");
+            e.Property(h => h.Version).HasColumnName("version").IsConcurrencyToken();
+        });
+
+        modelBuilder.Entity<CatalogoProcedimientoPg>(e =>
+        {
+            e.ToTable("catalogo_procedimientos", "clinica");
+            e.HasKey(c => c.Id);
+            e.Property(c => c.Id).HasColumnName("id");
+            e.Property(c => c.CodigoEstandar).HasColumnName("codigo_estandar").HasMaxLength(24);
+            e.Property(c => c.Especialidad).HasColumnName("especialidad").HasMaxLength(48);
+            e.Property(c => c.Nombre).HasColumnName("nombre").HasMaxLength(160);
+            e.Property(c => c.DuracionBaseMin).HasColumnName("duracion_base_min");
+            e.Property(c => c.TarifaBase).HasColumnName("tarifa_base");
+            e.Property(c => c.RequiereConsentimiento).HasColumnName("requiere_consentimiento");
+            e.Property(c => c.Activo).HasColumnName("activo");
+        });
+
+        modelBuilder.Entity<RegistroOdontogramaPg>(e =>
+        {
+            e.ToTable("registros_odontograma", "clinica");
+            e.HasKey(r => r.Id);
+            e.Property(r => r.Id).HasColumnName("id");
+            e.Property(r => r.PacienteId).HasColumnName("paciente_id");
+            e.Property(r => r.EncuentroId).HasColumnName("encuentro_id");
+            e.Property(r => r.CodigoDienteFdi).HasColumnName("codigo_diente_fdi");
+            e.Property(r => r.Superficie).HasColumnName("superficie").HasMaxLength(12);
+            e.Property(r => r.CodigoCondicion).HasColumnName("codigo_condicion").HasMaxLength(32);
+            e.Property(r => r.NotasClinicas).HasColumnName("notas_clinicas").HasMaxLength(255);
+            e.Property(r => r.RegistradoEn).HasColumnName("registrado_en");
+        });
+
+        modelBuilder.Entity<SolicitudPqrsPg>(e =>
+        {
+            e.ToTable("solicitudes_pqrs", "clinica");
+            e.HasKey(p => p.Id);
+            e.Property(p => p.Id).HasColumnName("id");
+            e.Property(p => p.Radicado).HasColumnName("radicado").HasMaxLength(32);
+            e.Property(p => p.Tipo).HasColumnName("tipo").HasMaxLength(48);
+            e.Property(p => p.Area).HasColumnName("area").HasMaxLength(64);
+            e.Property(p => p.Nombre).HasColumnName("nombre").HasMaxLength(160);
+            e.Property(p => p.Correo).HasColumnName("correo").HasMaxLength(255);
+            e.Property(p => p.Detalle).HasColumnName("detalle");
+            e.Property(p => p.Estado).HasColumnName("estado").HasMaxLength(24);
+            e.Property(p => p.CreadoEn).HasColumnName("creado_en");
+        });
+
         modelBuilder.Entity<Cita>(e =>
         {
             e.ToTable("citas", "agenda");
@@ -124,6 +237,11 @@ public sealed class ClinicaDbContext : DbContext, IUnidadDeTrabajo
             e.Property(c => c.CorreoOdontologo).HasColumnName("correo_odontologo").HasMaxLength(255);
             e.Property(c => c.Estado).HasColumnName("estado").HasConversion<string>();
             e.Property(c => c.MotivoCancelacion).HasColumnName("motivo_cancelacion").HasMaxLength(255);
+            e.Property(c => c.VerificadaHumano).HasColumnName("verificada_humano");
+            e.Property(c => c.CanalVerificacion).HasColumnName("canal_verificacion").HasMaxLength(32);
+            e.Property(c => c.ConfirmarAntesDe).HasColumnName("confirmar_antes_de");
+            e.Property(c => c.CompromisoAsistenciaAceptado).HasColumnName("compromiso_asistencia_aceptado");
+            e.Property(c => c.ConfirmadaEn).HasColumnName("confirmada_en");
             e.Property(c => c.CreadoEn).HasColumnName("creado_en");
             e.Property(c => c.Version).HasColumnName("version").IsConcurrencyToken();
             e.Ignore(c => c.EventosDominio);
@@ -168,6 +286,47 @@ public sealed class ClinicaDbContext : DbContext, IUnidadDeTrabajo
             e.Ignore(f => f.EventosDominio);
             e.Ignore(f => f.Lineas);
             e.Ignore(f => f.Pagos);
+        });
+
+        modelBuilder.Entity<LineaFactura>(e =>
+        {
+            e.ToTable("lineas_factura", "facturacion");
+            e.HasKey(l => l.Id);
+            e.Property(l => l.Id).HasColumnName("id");
+            e.Property(l => l.FacturaId).HasColumnName("factura_id");
+            e.Property(l => l.ItemPlanId).HasColumnName("item_plan_id");
+            e.Property(l => l.Descripcion).HasColumnName("descripcion").HasMaxLength(200);
+            e.Property(l => l.Cantidad).HasColumnName("cantidad");
+            e.Property(l => l.PrecioUnitario).HasColumnName("precio_unitario");
+            e.Property(l => l.TotalLinea).HasColumnName("total_linea");
+        });
+
+        modelBuilder.Entity<Pago>(e =>
+        {
+            e.ToTable("pagos", "facturacion");
+            e.HasKey(p => p.Id);
+            e.Property(p => p.Id).HasColumnName("id");
+            e.Property(p => p.FacturaId).HasColumnName("factura_id");
+            e.Property(p => p.Metodo).HasColumnName("metodo_pago").HasConversion<string>();
+            e.Property(p => p.Monto).HasColumnName("monto");
+            e.Property(p => p.CodigoReferencia).HasColumnName("codigo_referencia").HasMaxLength(64);
+            e.Property(p => p.RecibidoPor).HasColumnName("recibido_por");
+            e.Property(p => p.RecibidoEn).HasColumnName("recibido_en");
+        });
+
+        modelBuilder.Entity<CicloEsterilizacion>(e =>
+        {
+            e.ToTable("ciclos_esterilizacion", "inventario");
+            e.HasKey(c => c.Id);
+            e.Property(c => c.Id).HasColumnName("id");
+            e.Property(c => c.CodigoAutoclave).HasColumnName("codigo_autoclave").HasMaxLength(32);
+            e.Property(c => c.CodigoLote).HasColumnName("codigo_lote").HasMaxLength(64);
+            e.Property(c => c.FechaCiclo).HasColumnName("fecha_ciclo");
+            e.Property(c => c.TemperaturaC).HasColumnName("temperatura_c");
+            e.Property(c => c.PresionKpa).HasColumnName("presion_kpa");
+            e.Property(c => c.IndicadorBiologicoOk).HasColumnName("indicador_biologico_ok");
+            e.Property(c => c.FechaExpiracion).HasColumnName("fecha_expiracion");
+            e.Property(c => c.UsuarioOperadorId).HasColumnName("usuario_operador_id");
         });
 
         modelBuilder.Entity<NotificacionCita>(e =>

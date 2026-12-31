@@ -5,6 +5,7 @@ using ClinicaDental.Aplicacion.Puertos;
 using ClinicaDental.Dominio.Agenda;
 using ClinicaDental.Infraestructura.Notificaciones;
 using ClinicaDental.Infraestructura.Persistencia;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
@@ -39,6 +40,7 @@ public sealed class AutomatizacionesController : ControllerBase
     }
 
     [HttpGet("alertas")]
+    [Authorize]
     public async Task<IActionResult> ObtenerAlertasSeguimiento(CancellationToken ct)
     {
         var limite24h = DateTimeOffset.UtcNow.AddHours(24);
@@ -60,7 +62,35 @@ public sealed class AutomatizacionesController : ControllerBase
         return Ok(new { citasSinConfirmar, alertasActivas, notificacionesPendientes });
     }
 
+    [HttpPatch("alertas/{alertaId:guid}/resolver")]
+    [Authorize]
+    public async Task<IActionResult> ResolverAlerta(Guid alertaId, CancellationToken ct)
+    {
+        var alerta = await _db.AlertasOperativas.FirstOrDefaultAsync(a => a.Id == alertaId, ct);
+        if (alerta is null)
+            return NotFound(new { codigo = "ALERTA_NO_ENCONTRADA" });
+
+        alerta.MarcarResuelta();
+        await _db.SaveChangesAsync(ct);
+        return Ok(new { alerta.Id, alerta.Resuelta, alerta.ResueltaEn });
+    }
+
+    [HttpPatch("alertas/resolver-todas")]
+    [Authorize]
+    public async Task<IActionResult> ResolverTodas(CancellationToken ct)
+    {
+        var activas = await _db.AlertasOperativas.Where(a => !a.Resuelta).ToListAsync(ct);
+        foreach (var alerta in activas)
+            alerta.MarcarResuelta();
+
+        if (activas.Count > 0)
+            await _db.SaveChangesAsync(ct);
+
+        return Ok(new { resueltas = activas.Count });
+    }
+
     [HttpPost("citas/{citaId:guid}/recordatorio-whatsapp")]
+    [Authorize]
     public async Task<IActionResult> ProgramarRecordatorio(
         Guid citaId,
         [FromBody] ProgramarRecordatorioSolicitud solicitud,
@@ -85,6 +115,7 @@ public sealed class AutomatizacionesController : ControllerBase
     }
 
     [HttpPost("cola/procesar")]
+    [Authorize(Roles = "ADMIN,ODONTOLOGO,RECEPCION")]
     public async Task<IActionResult> ProcesarColaManual(CancellationToken ct)
     {
         var procesadas = await _procesarCola.EjecutarLoteAsync(50, ct);
@@ -92,6 +123,7 @@ public sealed class AutomatizacionesController : ControllerBase
     }
 
     [HttpGet("webhook/whatsapp")]
+    [AllowAnonymous]
     public IActionResult VerificarWebhookMeta(
         [FromQuery(Name = "hub.mode")] string? mode,
         [FromQuery(Name = "hub.verify_token")] string? verifyToken,
@@ -107,6 +139,7 @@ public sealed class AutomatizacionesController : ControllerBase
     }
 
     [HttpPost("webhook/whatsapp")]
+    [AllowAnonymous]
     public async Task<IActionResult> RecibirRespuestaWhatsApp(CancellationToken ct)
     {
         using var reader = new StreamReader(Request.Body, Encoding.UTF8);

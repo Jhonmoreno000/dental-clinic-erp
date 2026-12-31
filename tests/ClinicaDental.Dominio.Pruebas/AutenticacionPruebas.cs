@@ -180,6 +180,7 @@ public sealed class AutenticacionPruebas
     {
         public string CalcularHashSha256(string valorPlano) => $"SHA::{valorPlano}";
         public byte[] Cifrar(string valorPlano) => System.Text.Encoding.UTF8.GetBytes(valorPlano);
+        public string Descifrar(byte[] valorCifrado) => System.Text.Encoding.UTF8.GetString(valorCifrado);
     }
 
     private sealed class AuditoriaFalsa : IServicioAuditoria

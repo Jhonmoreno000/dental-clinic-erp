@@ -14,7 +14,7 @@ public sealed class CabecerasSeguridadMiddleware
         headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
         headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=(self)";
         headers["Content-Security-Policy"] =
-            "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src https://www.openstreetmap.org;";
+            "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' https://challenges.cloudflare.com; frame-src https://www.openstreetmap.org https://challenges.cloudflare.com;";
 
         await _siguiente(contexto);
     }

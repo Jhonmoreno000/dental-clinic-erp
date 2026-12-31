@@ -1,3 +1,4 @@
+using ClinicaDental.Aplicacion.Agenda;
 using ClinicaDental.Aplicacion.Notificaciones;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -31,10 +32,16 @@ public sealed class WorkerRecordatoriosWhatsApp : BackgroundService
 
                 if (procesadas > 0)
                     _logger.LogInformation("Worker WhatsApp proceso {Cantidad} recordatorios.", procesadas);
+
+                var liberador = scope.ServiceProvider.GetRequiredService<LiberarCitasNoConfirmadasManejador>();
+                var liberadas = await liberador.EjecutarAsync(stoppingToken);
+
+                if (liberadas > 0)
+                    _logger.LogInformation("Worker Agenda libero {Cantidad} citas sin confirmar.", liberadas);
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
-                _logger.LogError(ex, "Error en el ciclo de envio automatico de recordatorios WhatsApp.");
+                _logger.LogError(ex, "Error en el ciclo de automatizaciones de agenda y WhatsApp.");
             }
 
             await Task.Delay(IntervaloEjecucion, stoppingToken);

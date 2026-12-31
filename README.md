@@ -4,13 +4,13 @@
 
 <p><strong>Sistema empresarial integral para consultorios y clínicas odontológicas multi-especialidad</strong></p>
 
-[![Versión](https://img.shields.io/badge/Versión-v1.9.0-2F5D50?style=for-the-badge)](#estado-del-proyecto)
-[![Arquitectura](https://img.shields.io/badge/Arquitectura-Clean%20Architecture%20%2B%20DDD-1B262C?style=for-the-badge)](docs/04-architecture-and-patterns.md)
+[![Versión](https://img.shields.io/badge/Versión-v2.1.0-164E73?style=for-the-badge)](#estado-del-proyecto)
+[![Arquitectura](https://img.shields.io/badge/Arquitectura-Clean%20Architecture%20%2B%20DDD-0F2740?style=for-the-badge)](docs/04-architecture-and-patterns.md)
 [![Backend](https://img.shields.io/badge/Backend-.NET%2010%20%7C%20C%23-512BD4?style=for-the-badge)](#stack-tecnológico)
 [![Base de Datos](https://img.shields.io/badge/PostgreSQL-16%20%7C%203FN-336791?style=for-the-badge)](docs/06-database-model.md)
-[![Frontend](https://img.shields.io/badge/Frontend-TypeScript%20%2B%20Vite-3E5C76?style=for-the-badge)](#stack-tecnológico)
-[![Seguridad](https://img.shields.io/badge/Seguridad-JWT%20%7C%20ISO%2027001-9C7A4C?style=for-the-badge)](docs/05-security-and-compliance.md)
-[![Licencia](https://img.shields.io/badge/Licencia-Propietaria%20(Todos%20los%20Derechos%20Reservados)-1B262C?style=for-the-badge)](LICENSE)
+[![Frontend](https://img.shields.io/badge/Frontend-TypeScript%20%2B%20Vite-2A7886?style=for-the-badge)](#stack-tecnológico)
+[![Seguridad](https://img.shields.io/badge/Seguridad-AES--256--GCM%20%7C%20OTP%20%7C%20ISO%2027001-1C6E55?style=for-the-badge)](docs/05-security-and-compliance.md)
+[![Licencia](https://img.shields.io/badge/Licencia-Propietaria%20(Todos%20los%20Derechos%20Reservados)-0F2740?style=for-the-badge)](LICENSE)
 
 [Alcance Clínico](#alcance-del-sistema) | [Arquitectura](#arquitectura-y-flujo-de-datos) | [Ejecución Local](#ejecución-local) | [Documentación](#mapa-de-documentación) | [Base de Datos](#modelo-de-datos) | [Licencia](#licencia-y-propiedad-intelectual)
 
@@ -32,9 +32,9 @@ Plataforma clínica, operativa y financiera diseñada bajo estándares de ingeni
 
 | Módulo | Capacidades Principales | Especialidades y Procesos Cubiertos |
 | :--- | :--- | :--- |
-| **Autenticación y Seguridad** | Inicio de sesión con JWT Bearer (HS256), registro de cuentas, recuperación por código de 6 dígitos y bloqueo temporal tras 5 intentos fallidos | Hashing `PBKDF2-HMAC-SHA512` (120.000 iteraciones), RBAC por perfil y pista de auditoría inmutable |
+| **Autenticación y Seguridad** | Inicio de sesión con JWT Bearer (HS256), cifrado `AES-256-GCM` de datos sensibles, recuperación por código de 6 dígitos, bloqueo tras 5 intentos fallidos y protección anti-bot (`HMAC-SHA256`, honeypot, rate limiting y Cloudflare Turnstile opcional) | Hashing `PBKDF2-HMAC-SHA512` (120.000 iteraciones), RBAC por perfil y pista de auditoría inmutable |
 | **Historia Clínica y Odontograma** | Registro de pacientes, alertas médicas, consentimiento informado digital y mapa dental interactivo de 32 piezas (ISO 3950 / FDI) | Alergias, patologías crónicas, evolución SOAP firmada e instantáneas clínicas por encuentro |
-| **Agenda, WhatsApp y Correos** | Prevención física de traslapes en base de datos, recordatorios automáticos por Meta WhatsApp Cloud API (24h y 2h) y envío dual de correos SMTP (`MailKit`) | Confirmación automática al paciente y notificación operativa al odontólogo asignado; respuestas `CONFIRMAR`, `POSPONER` y `RECHAZAR` vía webhook HMAC-SHA256 |
+| **Agenda Verificada, WhatsApp y Correos** | Prevención física de traslapes en base de datos, reserva de pacientes verificada por OTP de 6 dígitos, compromiso de asistencia, límite de 2 citas activas, control de inasistencias, liberación automática de cupos sin confirmar, recordatorios por Meta WhatsApp Cloud API (24h y 2h) y envío dual SMTP (`MailKit`) | Confirmación automática al paciente y notificación operativa al odontólogo asignado; respuestas `CONFIRMAR`, `POSPONER` y `RECHAZAR` vía webhook HMAC-SHA256 |
 | **Finanzas y Facturación PDF** | Proyección mensual en tiempo real por valor de consulta, métricas interactivas (`Chart.js`) y generación inmediata de comprobantes en PDF (`jsPDF`) | Pagos por tarjeta, transferencia, efectivo o aseguradora, producción por especialidad y conciliación |
 | **Esterilización e Inventario** | Trazabilidad de lotes de autoclave vinculados al encuentro clínico, alertas de vencimiento e indicadores biológicos | Control de caducidad, bioseguridad certificada y seguimiento de insumos clínicos |
 | **Atención al Paciente (PQRS)** | Canal institucional de quejas, reclamos, felicitaciones y propuestas de mejora con radicado automático y correo de confirmación | Seguimiento formal con SLA de 3 días hábiles y cumplimiento Ley 1581 de 2012 |
@@ -49,7 +49,7 @@ Plataforma clínica, operativa y financiera diseñada bajo estándares de ingeni
 | **Arquitectura** | **Clean Architecture + Monolito Modular + CQRS** | Inversión de dependencias, aislamiento por contextos delimitados y reglas de negocio encapsuladas en agregados DDD |
 | **Persistencia** | **PostgreSQL 16 + EF Core 10 (Npgsql)** | Integridad relacional en 3FN en 5 esquemas en español, restricciones `EXCLUDE USING gist`, triggers de inmutabilidad y concurrencia optimista |
 | **Notificaciones** | **MailKit 5.2.1 (SMTP) + Meta WhatsApp Cloud API v21.0** | Despacho real de correos HTML con `STARTTLS`/`SSL` y mensajería transaccional verificada con firma `X-Hub-Signature-256` |
-| **Frontend Web** | **HTML5 + CSS3 + TypeScript + Vite** | Paleta mate con modo claro/oscuro unificado, tipografía dual (`Plus Jakarta Sans` y `Source Sans 3`), `Chart.js`, `Lucide Icons`, `simple-icons`, `jsPDF` y `Notyf` |
+| **Frontend Web** | **HTML5 + CSS3 + TypeScript + Vite** | Diseño clínico de salud (sede El Poblado, Medellín) en modo claro/oscuro, tipografía `Cormorant Garamond` e `Inter`, 9 fotografías clínicas únicas, `Chart.js`, `Lucide Icons`, `simple-icons`, `jsPDF` y `Notyf` |
 | **CI/CD** | **GitHub Actions** | 4 pipelines automáticos: Calidad Documental, Migraciones PostgreSQL 16, Backend `.NET 10` + `xUnit` y Frontend `TypeScript`/`Vite` |
 
 ---
@@ -154,7 +154,7 @@ La base de datos separa los contextos en cinco esquemas lógicos dentro de Postg
 │   └── PULL_REQUEST_TEMPLATE.md
 ├── database/
 │   ├── init/
-│   ├── migrations/        # 001..010 migraciones modulares PostgreSQL 16
+│   ├── migrations/        # 001..012 migraciones modulares PostgreSQL 16
 │   └── seeds/             # 001..004 roles, operatorios, procedimientos y odontólogos
 ├── docs/
 │   ├── api/openapi.yaml
@@ -208,10 +208,11 @@ Consulta las reglas de ramas, formato de commits y lista de verificación de Pul
 | Fase | Estado | Entregable |
 | :--- | :--- | :--- |
 | **Fase 1: Ingeniería y Documentación** | Completada | SRS, Casos de Uso, Arquitectura C4, Seguridad, Modelo ER y OpenAPI v3.0 |
-| **Fase 2: Base de Datos PostgreSQL 16** | Completada | 10 migraciones modulares, 4 semillas, triggers de inmutabilidad y CI PostgreSQL |
-| **Fase 3: Backend .NET 10 + WhatsApp + SMTP** | Completada | Clean Architecture, JWT Bearer, Meta WhatsApp Cloud API, MailKit SMTP, PQRS y pruebas xUnit |
-| **Fase 4: Portal Web y Panel Clínico** | Completada | HTML5/CSS3/TypeScript + Vite, paleta mate, modo oscuro, `Chart.js`, `Lucide Icons`, `simple-icons`, `jsPDF` y `Notyf` |
-| **Fase 5: Gobierno, PQRS y Licenciamiento** | Completada | Pie institucional con redes sociales, canal PQRS conectado a API y licencia propietaria oficial |
+| **Fase 2: Base de Datos PostgreSQL 16** | Completada | 12 migraciones modulares, 4 semillas, triggers de inmutabilidad, tabla PQRS, verificaciones OTP y CI PostgreSQL |
+| **Fase 3: Backend .NET 10 + WhatsApp + SMTP** | Completada | Clean Architecture, JWT Bearer, cifrado AES-256-GCM, protección anti-bot/antifraude, Meta WhatsApp Cloud API, MailKit SMTP y pruebas xUnit |
+| **Fase 4: Portal Web y Panel Clínico** | Completada | HTML5/CSS3/TypeScript + Vite, diseño clínico de salud (Medellín), `Cormorant Garamond` + `Inter`, modo oscuro, reserva verificada OTP, `Chart.js`, `Lucide Icons`, `jsPDF` y `Notyf` |
+| **Fase 5: Gobierno, PQRS y Licenciamiento** | Completada | Pie institucional con redes sociales, canal PQRS persistido en PostgreSQL y licencia propietaria oficial |
+| **Fase 6: Seguridad Anti-Bot y Asistencia (`v2.1.0`)** | Completada | Desafío humano HMAC-SHA256, honeypot, rate limiting por IP, OTP de 6 dígitos en citas, límite por paciente, control de inasistencias y liberación automática de cupos sin confirmar |
 
 ---
 

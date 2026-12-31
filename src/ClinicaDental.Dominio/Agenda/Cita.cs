@@ -28,6 +28,11 @@ public sealed class Cita : RaizAgregado
     public string? CorreoOdontologo { get; private set; }
     public EstadoCita Estado { get; private set; }
     public string? MotivoCancelacion { get; private set; }
+    public bool VerificadaHumano { get; private set; }
+    public string CanalVerificacion { get; private set; } = "PERSONAL_CLINICO";
+    public DateTimeOffset? ConfirmarAntesDe { get; private set; }
+    public bool CompromisoAsistenciaAceptado { get; private set; }
+    public DateTimeOffset? ConfirmadaEn { get; private set; }
     public DateTimeOffset CreadoEn { get; private set; }
 
     private Cita() { }
@@ -44,7 +49,11 @@ public sealed class Cita : RaizAgregado
         string? nombrePaciente = null,
         string? correoPaciente = null,
         string? nombreOdontologo = null,
-        string? correoOdontologo = null)
+        string? correoOdontologo = null,
+        bool verificadaHumano = false,
+        string canalVerificacion = "PERSONAL_CLINICO",
+        DateTimeOffset? confirmarAntesDe = null,
+        bool compromisoAsistenciaAceptado = false)
     {
         if (fechaFin <= fechaInicio)
             throw new ExcepcionDominio("RANGO_HORARIO_INVALIDO", "RN-05: La fecha de fin debe ser posterior a la fecha de inicio.");
@@ -67,6 +76,10 @@ public sealed class Cita : RaizAgregado
             NombreOdontologo = string.IsNullOrWhiteSpace(nombreOdontologo) ? null : nombreOdontologo.Trim(),
             CorreoOdontologo = string.IsNullOrWhiteSpace(correoOdontologo) ? null : correoOdontologo.Trim().ToLowerInvariant(),
             Estado = EstadoCita.Programada,
+            VerificadaHumano = verificadaHumano,
+            CanalVerificacion = string.IsNullOrWhiteSpace(canalVerificacion) ? "PERSONAL_CLINICO" : canalVerificacion.Trim().ToUpperInvariant(),
+            ConfirmarAntesDe = confirmarAntesDe,
+            CompromisoAsistenciaAceptado = compromisoAsistenciaAceptado,
             CreadoEn = DateTimeOffset.UtcNow
         };
     }
@@ -76,6 +89,7 @@ public sealed class Cita : RaizAgregado
         if (Estado != EstadoCita.Programada)
             throw new ExcepcionDominio("TRANSICION_INVALIDA", "Solo una cita Programada puede confirmarse.");
         Estado = EstadoCita.Confirmada;
+        ConfirmadaEn = DateTimeOffset.UtcNow;
         Version++;
     }
 
@@ -103,6 +117,34 @@ public sealed class Cita : RaizAgregado
         Version++;
     }
 
+    public void Reprogramar(
+        DateTimeOffset nuevaFechaInicio,
+        DateTimeOffset nuevaFechaFin,
+        Guid? nuevoOdontologoId = null,
+        string? nombreOdontologo = null,
+        string? correoOdontologo = null,
+        Guid? nuevoOperatorioId = null)
+    {
+        if (Estado is EstadoCita.Completada or EstadoCita.Cancelada)
+            throw new ExcepcionDominio("TRANSICION_INVALIDA", "No se puede reprogramar una cita completada o cancelada.");
+        if (nuevaFechaFin <= nuevaFechaInicio)
+            throw new ExcepcionDominio("RANGO_HORARIO_INVALIDO", "RN-05: La fecha de fin debe ser posterior a la fecha de inicio.");
+
+        FechaInicio = nuevaFechaInicio;
+        FechaFin = nuevaFechaFin;
+        if (nuevoOdontologoId.HasValue && nuevoOdontologoId.Value != Guid.Empty)
+            OdontologoId = nuevoOdontologoId.Value;
+        if (!string.IsNullOrWhiteSpace(nombreOdontologo))
+            NombreOdontologo = nombreOdontologo.Trim();
+        if (!string.IsNullOrWhiteSpace(correoOdontologo))
+            CorreoOdontologo = correoOdontologo.Trim().ToLowerInvariant();
+        if (nuevoOperatorioId.HasValue && nuevoOperatorioId.Value != Guid.Empty)
+            OperatorioId = nuevoOperatorioId.Value;
+
+        Estado = EstadoCita.Programada;
+        Version++;
+    }
+
     public void Cancelar(string motivo)
     {
         if (Estado is EstadoCita.Completada or EstadoCita.Cancelada)
@@ -112,6 +154,18 @@ public sealed class Cita : RaizAgregado
 
         Estado = EstadoCita.Cancelada;
         MotivoCancelacion = motivo.Trim();
+        Version++;
+    }
+
+    public void RegistrarInasistencia(string? observacion = null)
+    {
+        if (Estado is not (EstadoCita.Programada or EstadoCita.Confirmada or EstadoCita.EnSala))
+            throw new ExcepcionDominio("TRANSICION_INVALIDA", "Solo una cita Programada, Confirmada o EnSala puede marcarse como inasistencia.");
+
+        Estado = EstadoCita.Inasistencia;
+        MotivoCancelacion = string.IsNullOrWhiteSpace(observacion)
+            ? "Inasistencia registrada en consultorio"
+            : observacion.Trim();
         Version++;
     }
 }

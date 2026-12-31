@@ -3,76 +3,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Recuperar Contrasena | Consultorio de Odontologia</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f5d50'/%3E%3Cpath d='M16 9v14M9 16h14' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f7fafc">
+  <title>Recuperar Contraseña | Consultorio de Odontología — Medellín</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f2740'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23f7fafc' stroke-width='2.2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/estilos/estilos.css">
 </head>
 <body>
-  <header class="encabezado">
-    <nav class="barra-navegacion" aria-label="Navegacion de recuperacion">
+  <header class="encabezado encabezado-flush">
+    <nav class="barra-navegacion" aria-label="Navegación de recuperación">
       <a href="index.html" class="marca-clinica">
-        <span class="marca-icono" aria-hidden="true"><i data-lucide="shield-plus"></i></span>
-        <span>Consultorio de Odontologia</span>
+        <span>Consultorio de Odontología</span>
+        <span class="marca-subtitulo">Medellín</span>
       </a>
       <div class="acciones-nav">
-        <button id="boton-tema" class="boton boton-secundario" type="button" aria-label="Alternar modo oscuro">
-          <i data-lucide="moon" class="icono-lucide"></i>
+        <button id="boton-tema" class="boton boton-secundario boton-sm" type="button" aria-label="Cambiar a modo oscuro" aria-pressed="false">
+          <i data-lucide="moon" class="icono-sm" aria-hidden="true"></i>
           <span class="texto-tema">Modo Oscuro</span>
         </button>
-        <a href="login.html" class="boton boton-secundario">
-          <i data-lucide="arrow-left" class="icono-lucide"></i>
-          <span>Volver</span>
-        </a>
+        <a href="login.html" class="boton boton-fantasma boton-sm">Volver</a>
       </div>
     </nav>
   </header>
 
   <main class="contenedor-login">
-    <section class="tarjeta-login revelar-scroll visible" aria-labelledby="titulo-recuperar">
-      <span class="etiqueta-clinica">Recuperacion de Acceso</span>
-      <h1 id="titulo-recuperar" style="font-size: 1.55rem; margin-bottom: 0.35rem;">Restablecer contrasena</h1>
-      <p style="color: var(--color-texto-secundario); font-size: 0.94rem; margin-bottom: 1.4rem;">
-        Ingresa tu correo o numero de WhatsApp registrado para recibir un codigo de verificacion de 6 digitos.
+    <section class="tarjeta-login" aria-labelledby="titulo-recuperar">
+      <span class="eyebrow-mono">Recuperación de Acceso</span>
+      <h1 id="titulo-recuperar">Restablecer contraseña</h1>
+      <p style="color: var(--color-texto-secundario); font-size: 0.92rem; margin-bottom: 1.4rem;">
+        Ingresa tu correo registrado para recibir un código de verificación de 6 dígitos en tu bandeja de entrada.
       </p>
 
       <form id="formulario-recuperar-paso1">
         <div class="campo-formulario">
-          <label for="rec-contacto" class="etiqueta-con-icono">
-            <i data-lucide="mail" class="icono-lucide"></i>
-            <span>Correo electronico o WhatsApp</span>
-          </label>
-          <input id="rec-contacto" type="text" required placeholder="nombre@correo.com o +57 300...">
+          <label for="rec-contacto">Correo electrónico</label>
+          <input id="rec-contacto" name="contacto" type="email" required spellcheck="false" autocomplete="email" placeholder="nombre@correo.com…">
         </div>
-        <button type="submit" class="boton boton-primario" style="width: 100%;">
-          <i data-lucide="send" class="icono-lucide"></i>
-          <span>Enviar Codigo de Verificacion</span>
-        </button>
+        <button type="submit" class="boton boton-primario boton-ancho">Enviar código</button>
       </form>
 
-      <form id="formulario-recuperar-paso2" style="display: none; margin-top: 1.25rem;">
+      <form id="formulario-recuperar-paso2" style="display: none; margin-top: 1.35rem;">
         <div class="campo-formulario">
-          <label for="rec-codigo" class="etiqueta-con-icono">
-            <i data-lucide="key-round" class="icono-lucide"></i>
-            <span>Codigo de 6 digitos</span>
-          </label>
-          <input id="rec-codigo" type="text" maxlength="6" required placeholder="Ej. 482910">
+          <label for="rec-codigo">Código de 6 dígitos</label>
+          <input id="rec-codigo" name="codigo" type="text" inputmode="numeric" maxlength="6" required spellcheck="false" autocomplete="one-time-code" placeholder="482910">
         </div>
         <div class="campo-formulario">
-          <label for="rec-nueva-clave" class="etiqueta-con-icono">
-            <i data-lucide="lock" class="icono-lucide"></i>
-            <span>Nueva contrasena</span>
-          </label>
-          <input id="rec-nueva-clave" type="password" minlength="8" required placeholder="Minimo 8 caracteres">
+          <label for="rec-nueva-clave">Nueva contraseña</label>
+          <div class="campo-clave-wrap">
+            <input id="rec-nueva-clave" name="nuevaClave" type="password" minlength="8" required autocomplete="new-password" placeholder="Mínimo 8 caracteres…">
+            <button type="button" class="boton-ver-clave" data-toggle-clave="rec-nueva-clave" aria-label="Mostrar nueva contraseña" aria-pressed="false">
+              <i data-lucide="eye" class="icono-lucide" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="medidor-fortaleza" aria-live="polite">
+            <div class="barra-fortaleza"><span id="rec-fortaleza-relleno" class="barra-fortaleza-relleno"></span></div>
+            <span id="rec-fortaleza-texto" class="texto-fortaleza">Sin clave</span>
+          </div>
         </div>
-        <button type="submit" class="boton boton-primario" style="width: 100%;">
-          <i data-lucide="check-circle-2" class="icono-lucide"></i>
-          <span>Guardar Nueva Contrasena</span>
-        </button>
+        <button type="submit" class="boton boton-primario boton-ancho">Guardar nueva contraseña</button>
       </form>
 
-      <p id="mensaje-recuperar" role="status" style="margin-top: 1rem; font-size: 0.9rem; color: var(--color-marca-primario);"></p>
-      <p style="margin-top: 1.25rem; text-align: center; font-size: 0.92rem; color: var(--color-texto-secundario);">
-        <a href="login.html" class="enlace-legal">Regresar al inicio de sesion</a>
+      <p id="mensaje-recuperar" class="mensaje-estado" role="status" aria-live="polite"></p>
+      <p style="margin-top: 1.15rem; text-align: center; font-size: 0.9rem; color: var(--color-texto-secundario);">
+        <a href="login.html" class="enlace-legal">Regresar al inicio de sesión</a>
       </p>
     </section>
   </main>

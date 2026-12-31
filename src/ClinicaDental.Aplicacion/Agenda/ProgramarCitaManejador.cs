@@ -20,7 +20,11 @@ public sealed record ProgramarCitaComando(
     string? NombreOdontologo = null,
     string? CorreoOdontologo = null,
     string? EspecialidadOdontologo = null,
-    string? NombreOperatorio = null);
+    string? NombreOperatorio = null,
+    bool VerificadaHumano = false,
+    string CanalVerificacion = "PERSONAL_CLINICO",
+    DateTimeOffset? ConfirmarAntesDe = null,
+    bool CompromisoAsistenciaAceptado = false);
 
 public sealed record DetalleEnvioCorreoCita(
     string CorreoDestino,
@@ -109,7 +113,11 @@ public sealed class ProgramarCitaManejador
             nombrePaciente,
             correoPaciente,
             nombreOdontologo,
-            correoOdontologo);
+            correoOdontologo,
+            comando.VerificadaHumano,
+            comando.CanalVerificacion,
+            comando.ConfirmarAntesDe,
+            comando.CompromisoAsistenciaAceptado);
 
         await _repositorio.AgregarAsync(cita, cancellationToken);
         await _unidadDeTrabajo.GuardarCambiosAsync(cancellationToken);
@@ -127,7 +135,8 @@ public sealed class ProgramarCitaManejador
             cita.ValorConsulta,
             cita.FechaInicio,
             cita.FechaFin,
-            nombreOperatorio);
+            nombreOperatorio,
+            ConfirmarAntesDe: cita.ConfirmarAntesDe);
 
         DetalleEnvioCorreoCita? resultadoPaciente = null;
         if (!string.IsNullOrWhiteSpace(correoPaciente))

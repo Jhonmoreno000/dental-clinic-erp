@@ -4,8 +4,11 @@ import {
   cerrarSesionJwt,
   enviarSolicitudPqrsApi,
   guardarSesionJwt,
+  obtenerDesafioHumanoApi,
   obtenerSesionJwt,
-  programarCitaConCorreosApi
+  programarCitaConCorreosApi,
+  reservarCitaPacienteApi,
+  solicitarVerificacionCitaApi
 } from "../clienteApi.js";
 
 describe("clienteApi - sesion JWT y solicitudes protegidas", () => {
@@ -116,5 +119,89 @@ describe("clienteApi - sesion JWT y solicitudes protegidas", () => {
         detalle: "Detalle de prueba para validacion."
       })
     ).rejects.toThrow("Debe indicar un correo valido.");
+  });
+
+  it("consume desafio humano, solicita verificacion OTP y reserva cita verificada con JWT", async () => {
+    guardarSesionJwt({
+      usuarioId: "u-pac",
+      nombreCompleto: "Mariana Lopez",
+      correo: "mariana@correo.co",
+      rol: "PACIENTE",
+      tokenJwt: "jwt-paciente-123",
+      expiraEnUtc: "2026-12-31T23:59:59Z"
+    });
+
+    const fetchMock = vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            desafioId: "des-1",
+            pregunta: "¿Cuánto es 4 + 5?",
+            emitidoEnUnix: 1798749000,
+            firmaHmac: "abc123",
+            turnstileHabilitado: false
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } }
+        )
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            verificacionId: "ver-1",
+            expiraEnUtc: "2026-12-31T21:00:00Z",
+            mensaje: "Codigo enviado."
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } }
+        )
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            id: "cita-ver-1",
+            estado: "Programada",
+            procedimiento: "Valoracion Odontologica",
+            valorConsulta: 90000
+          }),
+          { status: 201, headers: { "Content-Type": "application/json" } }
+        )
+      );
+
+    const desafio = await obtenerDesafioHumanoApi("cita");
+    expect(desafio.desafioId).toBe("des-1");
+
+    const ver = await solicitarVerificacionCitaApi({
+      documentoIdentidad: "1020304050",
+      telefonoWhatsapp: "+573004567890",
+      odontologoId: "o-1",
+      operatorioId: "op-1",
+      fechaInicio: "2027-01-05T14:00:00Z",
+      fechaFin: "2027-01-05T14:45:00Z",
+      procedimiento: "Valoracion Odontologica",
+      desafioId: desafio.desafioId,
+      desafioEmitidoEn: desafio.emitidoEnUnix,
+      desafioFirma: desafio.firmaHmac,
+      respuestaDesafio: "9",
+      campoTrampa: ""
+    });
+    expect(ver.verificacionId).toBe("ver-1");
+
+    const reserva = await reservarCitaPacienteApi({
+      verificacionId: ver.verificacionId,
+      codigoOtp: "482910",
+      aceptaCompromisoAsistencia: true,
+      documentoIdentidad: "1020304050",
+      telefonoWhatsapp: "+573004567890",
+      odontologoId: "o-1",
+      operatorioId: "op-1",
+      fechaInicio: "2027-01-05T14:00:00Z",
+      fechaFin: "2027-01-05T14:45:00Z",
+      procedimiento: "Valoracion Odontologica",
+      valorConsulta: 90000
+    });
+    expect(reserva.id).toBe("cita-ver-1");
+
+    const [, initReserva] = fetchMock.mock.calls[2];
+    const headersReserva = initReserva?.headers as Record<string, string>;
+    expect(headersReserva.Authorization).toBe("Bearer jwt-paciente-123");
   });
 });

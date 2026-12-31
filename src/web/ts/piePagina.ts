@@ -6,7 +6,7 @@ import {
   siYoutube
 } from "simple-icons";
 import { enviarSolicitudPqrsApi } from "./clienteApi.js";
-import { notificarExito } from "./notificaciones.js";
+import { notificarAlerta, notificarExito } from "./notificaciones.js";
 
 const ICONOS_REDES: Record<string, { path: string; title: string }> = {
   instagram: siInstagram,
@@ -39,7 +39,10 @@ function configurarModalPqrs(): void {
 
   const abrir = (e: Event): void => {
     e.preventDefault();
-    if (mensajeEstado) mensajeEstado.textContent = "";
+    if (mensajeEstado) {
+      mensajeEstado.classList.remove("error");
+      mensajeEstado.textContent = "";
+    }
     modal.showModal();
   };
 
@@ -50,27 +53,41 @@ function configurarModalPqrs(): void {
     btn.addEventListener("click", () => modal.close());
   });
 
+  modal.addEventListener("click", (ev) => {
+    if (ev.target === modal) modal.close();
+  });
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    const boton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    boton?.classList.add("cargando");
+    if (boton) boton.disabled = true;
+
     const tipo = (document.getElementById("pqrs-tipo") as HTMLSelectElement).value;
     const area = (document.getElementById("pqrs-area") as HTMLSelectElement).value;
-    const nombre = (document.getElementById("pqrs-nombre") as HTMLInputElement).value.trim() || "Anonimo";
+    const nombre = (document.getElementById("pqrs-nombre") as HTMLInputElement).value.trim() || "Anónimo";
     const correo = (document.getElementById("pqrs-correo") as HTMLInputElement).value.trim();
     const detalle = (document.getElementById("pqrs-mensaje") as HTMLTextAreaElement).value.trim();
-
-    let radicado = `PQRS-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+    const campoTrampa = (document.getElementById("pqrs-sitio-web") as HTMLInputElement | null)?.value ?? "";
 
     try {
-      const resp = await enviarSolicitudPqrsApi({ tipo, area, nombre, correo, detalle });
-      radicado = resp.radicado;
-    } catch {
-      // Mantiene radicado local si el servidor API no responde
+      const resp = await enviarSolicitudPqrsApi({ tipo, area, nombre, correo, detalle, campoTrampa });
+      if (mensajeEstado) {
+        mensajeEstado.classList.remove("error");
+        mensajeEstado.textContent = `Radicado oficial ${resp.radicado} registrado correctamente. Responderemos a ${correo} en un máximo de 3 días hábiles.`;
+      }
+      notificarExito(`Radicado ${resp.radicado} creado correctamente.`);
+      form.reset();
+    } catch (error) {
+      const msg = error instanceof Error ? error.message : "No fue posible radicar la solicitud.";
+      if (mensajeEstado) {
+        mensajeEstado.classList.add("error");
+        mensajeEstado.textContent = msg;
+      }
+      notificarAlerta("Error al radicar PQRS en el servidor.");
+    } finally {
+      boton?.classList.remove("cargando");
+      if (boton) boton.disabled = false;
     }
-
-    if (mensajeEstado) {
-      mensajeEstado.textContent = `Solicitud registrada con radicado ${radicado}. Enviaremos respuesta a ${correo} en maximo 3 dias habiles.`;
-    }
-    notificarExito(`Radicado ${radicado} registrado correctamente.`);
-    form.reset();
   });
 }

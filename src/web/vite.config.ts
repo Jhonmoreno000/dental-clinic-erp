@@ -3,9 +3,19 @@ import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 
 const raiz = dirname(fileURLToPath(import.meta.url));
+const destinoApi = process.env.VITE_API_PROXY_TARGET || "http://localhost:5094";
 
 export default defineConfig({
   base: "./",
+  server: {
+    proxy: {
+      "/api": {
+        target: destinoApi,
+        changeOrigin: true,
+        secure: false
+      }
+    }
+  },
   build: {
     outDir: "dist",
     emptyOutDir: true,

@@ -3,101 +3,109 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Crear Cuenta | Consultorio de Odontologia</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f5d50'/%3E%3Cpath d='M16 9v14M9 16h14' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f7fafc">
+  <title>Crear Cuenta | Consultorio de Odontología — Medellín</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f2740'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23f7fafc' stroke-width='2.2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/estilos/estilos.css">
 </head>
 <body>
-  <header class="encabezado">
-    <nav class="barra-navegacion" aria-label="Navegacion de registro">
+  <header class="encabezado encabezado-flush">
+    <nav class="barra-navegacion" aria-label="Navegación de registro">
       <a href="index.html" class="marca-clinica">
-        <span class="marca-icono" aria-hidden="true"><i data-lucide="shield-plus"></i></span>
-        <span>Consultorio de Odontologia</span>
+        <span>Consultorio de Odontología</span>
+        <span class="marca-subtitulo">Medellín</span>
       </a>
       <div class="acciones-nav">
-        <button id="boton-tema" class="boton boton-secundario" type="button" aria-label="Alternar modo oscuro">
-          <i data-lucide="moon" class="icono-lucide"></i>
+        <button id="boton-tema" class="boton boton-secundario boton-sm" type="button" aria-label="Cambiar a modo oscuro" aria-pressed="false">
+          <i data-lucide="moon" class="icono-sm" aria-hidden="true"></i>
           <span class="texto-tema">Modo Oscuro</span>
         </button>
-        <a href="login.html" class="boton boton-secundario">
-          <i data-lucide="log-in" class="icono-lucide"></i>
-          <span>Ingresar</span>
-        </a>
+        <a href="login.html" class="boton boton-fantasma boton-sm">Ingresar</a>
       </div>
     </nav>
   </header>
 
   <main class="rejilla-login-dividida">
-    <section class="panel-visual-login" aria-label="Registro en el Consultorio">
-      <img src="assets/imagenes/microdiseno-dental.jpg" alt="Atencion dental especializada">
+    <section class="panel-visual-login" aria-label="Sala de consulta para pacientes en Medellín">
+      <img src="assets/imagenes/registro-consulta-paciente.jpg" width="1152" height="864" alt="Sala de consulta del Consultorio de Odontología en Medellín">
+      <div class="panel-visual-scrim" aria-hidden="true"></div>
       <div class="panel-visual-contenido">
-        <span class="etiqueta-clinica">Registro de Usuarios</span>
-        <h2 style="font-size: 1.8rem; line-height: 1.2; margin-bottom: 0.75rem;">
-          Tu historial odontologico y citas siempre disponibles
-        </h2>
-        <p style="font-size: 0.96rem; opacity: 0.92;">
-          Registra tu cuenta para programar valoraciones, confirmar asistencia desde WhatsApp y descargar comprobantes de pago en PDF.
-        </p>
+        <span class="eyebrow-mono">Portal de Pacientes</span>
+        <h2>Tus citas y comprobantes clínicos en un solo expediente.</h2>
+        <p>Las cuentas públicas se crean únicamente con perfil de paciente y custodia confidencial bajo la Ley 1581 de 2012.</p>
       </div>
     </section>
 
     <section class="panel-formulario-login" aria-labelledby="titulo-registro">
-      <div class="tarjeta-login revelar-scroll visible">
-        <span class="etiqueta-clinica">Nueva Cuenta</span>
-        <h1 id="titulo-registro" style="font-size: 1.6rem; margin-bottom: 0.35rem;">Crear cuenta</h1>
-        <p style="color: var(--color-texto-secundario); font-size: 0.93rem; margin-bottom: 1.35rem;">
-          Completa los siguientes datos para activar tu acceso.
+      <div class="tarjeta-login">
+        <span class="eyebrow-mono">Registro de Paciente</span>
+        <h1 id="titulo-registro">Crear cuenta</h1>
+        <p style="color: var(--color-texto-secundario); font-size: 0.92rem; margin-bottom: 1.35rem;">
+          Completa tus datos para activar tu acceso y gestionar tus citas en nuestra sede de Medellín.
         </p>
 
         <form id="formulario-registro">
           <div class="campo-formulario">
-            <label for="reg-nombre" class="etiqueta-con-icono">
-              <i data-lucide="user" class="icono-lucide"></i>
-              <span>Nombre completo</span>
-            </label>
-            <input id="reg-nombre" type="text" required placeholder="Ej. Mariana Lopez Silva">
+            <label for="reg-nombre">Nombre completo</label>
+            <input id="reg-nombre" name="nombre" type="text" required autocomplete="name" placeholder="Mariana López Silva…">
           </div>
           <div class="campo-formulario">
-            <label for="reg-correo" class="etiqueta-con-icono">
-              <i data-lucide="mail" class="icono-lucide"></i>
-              <span>Correo electronico</span>
-            </label>
-            <input id="reg-correo" type="email" required placeholder="nombre@correo.com">
+            <label for="reg-correo">Correo electrónico</label>
+            <input id="reg-correo" name="correo" type="email" required spellcheck="false" autocomplete="email" placeholder="nombre@correo.com…">
           </div>
           <div class="campo-formulario">
-            <label for="reg-whatsapp" class="etiqueta-con-icono">
-              <i data-lucide="phone" class="icono-lucide"></i>
-              <span>Numero de WhatsApp</span>
-            </label>
-            <input id="reg-whatsapp" type="tel" required placeholder="Ej. +57 300 456 7890">
+            <label for="reg-whatsapp">Número de WhatsApp</label>
+            <input id="reg-whatsapp" name="whatsapp" type="tel" required autocomplete="tel" placeholder="+57 300 456 7890…">
           </div>
           <div class="campo-formulario">
-            <label for="reg-clave" class="etiqueta-con-icono">
-              <i data-lucide="lock" class="icono-lucide"></i>
-              <span>Contrasena</span>
-            </label>
-            <input id="reg-clave" type="password" minlength="8" required placeholder="Minimo 8 caracteres">
+            <label for="reg-clave">Contraseña</label>
+            <div class="campo-clave-wrap">
+              <input id="reg-clave" name="clave" type="password" minlength="8" required autocomplete="new-password" placeholder="Mínimo 8 caracteres…">
+              <button type="button" class="boton-ver-clave" data-toggle-clave="reg-clave" aria-label="Mostrar contraseña" aria-pressed="false">
+                <i data-lucide="eye" class="icono-lucide" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="medidor-fortaleza" aria-live="polite">
+              <div class="barra-fortaleza"><span id="reg-fortaleza-relleno" class="barra-fortaleza-relleno"></span></div>
+              <span id="reg-fortaleza-texto" class="texto-fortaleza">Sin clave</span>
+            </div>
           </div>
           <div class="campo-formulario">
-            <label for="reg-confirmar" class="etiqueta-con-icono">
-              <i data-lucide="shield-check" class="icono-lucide"></i>
-              <span>Confirmar contrasena</span>
-            </label>
-            <input id="reg-confirmar" type="password" minlength="8" required placeholder="Repite tu contrasena">
+            <label for="reg-confirmar">Confirmar contraseña</label>
+            <div class="campo-clave-wrap">
+              <input id="reg-confirmar" name="confirmar" type="password" minlength="8" required autocomplete="new-password" placeholder="Repite tu contraseña…">
+              <button type="button" class="boton-ver-clave" data-toggle-clave="reg-confirmar" aria-label="Mostrar confirmación" aria-pressed="false">
+                <i data-lucide="eye" class="icono-lucide" aria-hidden="true"></i>
+              </button>
+            </div>
           </div>
-          <label style="display: flex; align-items: flex-start; gap: 0.55rem; font-size: 0.86rem; color: var(--color-texto-secundario); margin-bottom: 1.1rem;">
+          <div class="campo-trampa-bot" aria-hidden="true">
+            <label for="reg-sitio-web">No completar este campo</label>
+            <input id="reg-sitio-web" name="sitioWeb" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div id="bloque-desafio-registro" class="bloque-verificacion-humana">
+            <div class="bloque-verificacion-cabecera">
+              <span class="bloque-verificacion-titulo">
+                <i data-lucide="shield-check" class="icono-sm" aria-hidden="true"></i>
+                <span>Verificación de seguridad</span>
+              </span>
+              <button id="btn-refrescar-desafio-reg" type="button" class="boton boton-fantasma boton-sm">Cambiar pregunta</button>
+            </div>
+            <div class="bloque-verificacion-fila">
+              <span id="reg-pregunta-desafio" class="pregunta-desafio-texto">Cargando…</span>
+              <input id="reg-respuesta-desafio" name="respuestaDesafio" type="text" inputmode="numeric" required autocomplete="off" placeholder="Respuesta">
+            </div>
+          </div>
+          <label style="display: flex; align-items: flex-start; gap: 0.55rem; font-size: 0.85rem; color: var(--color-texto-secundario); margin-bottom: 1.15rem; cursor: pointer;">
             <input id="reg-politicas" type="checkbox" required style="margin-top: 0.25rem;">
-            <span>Acepto la <a href="privacidad.html" class="enlace-legal">Politica de Privacidad</a> y los <a href="terminos.html" class="enlace-legal">Terminos de Uso</a>.</span>
+            <span>Acepto la <a href="privacidad.html" class="enlace-legal">Política de Privacidad</a> y los <a href="terminos.html" class="enlace-legal">Términos de Uso</a>.</span>
           </label>
-          <button type="submit" class="boton boton-primario" style="width: 100%;">
-            <i data-lucide="user-plus" class="icono-lucide"></i>
-            <span>Registrar Cuenta</span>
-          </button>
+          <button type="submit" class="boton boton-primario boton-ancho">Registrar cuenta</button>
         </form>
 
-        <p id="mensaje-registro" role="status" style="margin-top: 1rem; font-size: 0.9rem; color: var(--color-marca-primario);"></p>
-        <p style="margin-top: 1.15rem; text-align: center; font-size: 0.92rem; color: var(--color-texto-secundario);">
-          ¿Ya tienes una cuenta? <a href="login.html" class="enlace-legal">Iniciar sesion</a>
+        <p id="mensaje-registro" class="mensaje-estado" role="status" aria-live="polite"></p>
+        <p style="margin-top: 1.1rem; text-align: center; font-size: 0.9rem; color: var(--color-texto-secundario);">
+          ¿Ya tienes cuenta? <a href="login.html" class="enlace-legal">Iniciar sesión</a>
         </p>
       </div>
     </section>

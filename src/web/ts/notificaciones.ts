@@ -10,18 +10,9 @@ function obtenerNotyf(): Notyf {
       position: { x: "right", y: "bottom" },
       dismissible: true,
       types: [
-        {
-          type: "success",
-          background: "#2f5d50"
-        },
-        {
-          type: "error",
-          background: "#9e4747"
-        },
-        {
-          type: "info",
-          background: "#3e5c76"
-        }
+        { type: "success", background: "#164e73" },
+        { type: "error", background: "#a8323c" },
+        { type: "info", background: "#2a7886" }
       ]
     });
   }

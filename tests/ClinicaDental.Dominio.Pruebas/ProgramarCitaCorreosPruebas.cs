@@ -114,6 +114,18 @@ public sealed class ProgramarCitaCorreosPruebas
         public Task<bool> ExisteTraslapeAsync(Guid odontologoId, Guid operatorioId, DateTimeOffset inicio, DateTimeOffset fin, CancellationToken cancellationToken = default)
             => Task.FromResult(SimularTraslape);
 
+        public Task<bool> ExisteTraslapeExcluyendoAsync(Guid citaIdExcluir, Guid odontologoId, Guid operatorioId, DateTimeOffset inicio, DateTimeOffset fin, CancellationToken cancellationToken = default)
+            => Task.FromResult(SimularTraslape);
+
+        public Task<int> ContarActivasFuturasPorPacienteAsync(Guid pacienteId, DateTimeOffset ahora, CancellationToken cancellationToken = default)
+            => Task.FromResult(0);
+
+        public Task<int> ContarInasistenciasRecientesAsync(Guid pacienteId, DateTimeOffset desde, CancellationToken cancellationToken = default)
+            => Task.FromResult(0);
+
+        public Task<IReadOnlyList<Cita>> ListarSinConfirmarVencidasAsync(DateTimeOffset ahora, TimeSpan margenAntesCita, CancellationToken cancellationToken = default)
+            => Task.FromResult<IReadOnlyList<Cita>>([]);
+
         public Task AgregarAsync(Cita cita, CancellationToken cancellationToken = default)
         {
             _lista.Add(cita);

@@ -3,162 +3,238 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Panel Clinico | Consultorio de Odontologia</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f5d50'/%3E%3Cpath d='M16 9v14M9 16h14' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f7fafc">
+  <title>Panel Clínico | Consultorio de Odontología — Medellín</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f2740'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23f7fafc' stroke-width='2.2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/estilos/estilos.css">
 </head>
 <body>
-  <header class="encabezado">
-    <nav class="barra-navegacion" aria-label="Navegacion del panel">
-      <a href="index.html" class="marca-clinica">
-        <span class="marca-icono" aria-hidden="true"><i data-lucide="shield-plus"></i></span>
-        <span>Consultorio de Odontologia</span>
-      </a>
+  <a href="#contenido-dashboard" class="enlace-saltar">Saltar al panel clínico</a>
+
+  <header class="encabezado encabezado-panel">
+    <nav class="barra-navegacion" aria-label="Navegación del panel">
+      <div class="panel-nav-izq">
+        <button id="boton-sidebar-movil" class="boton boton-secundario boton-icono boton-sidebar-movil" type="button" aria-label="Abrir menú lateral" aria-expanded="false">
+          <i data-lucide="panel-left" class="icono-lucide" aria-hidden="true"></i>
+        </button>
+        <a href="index.html" class="marca-clinica">
+          <span>Consultorio</span>
+          <span class="marca-subtitulo">Medellín</span>
+        </a>
+      </div>
+
       <div class="acciones-nav">
-        <span id="etiqueta-rol-activo" class="etiqueta-clinica ocultar-movil" style="margin: 0;">Perfil: Odontologo</span>
+        <button id="btn-abrir-paleta" type="button" class="boton-paleta-comandos" aria-label="Búsqueda rápida (Ctrl+K)">
+          <span class="boton-paleta-comandos-izq">
+            <i data-lucide="search" class="icono-sm" aria-hidden="true"></i>
+            <span class="texto-paleta">Buscar…</span>
+          </span>
+          <span class="tecla-kbd">Ctrl K</span>
+        </button>
+
+        <span id="estado-conexion-api" class="pildora-conexion" role="status" aria-live="polite">
+          <i data-lucide="wifi" class="icono-sm" aria-hidden="true"></i>
+          <span>Verificando…</span>
+        </span>
+
+        <span id="etiqueta-rol-activo" class="etiqueta-clinica pildora-rol">Validando sesión…</span>
+
         <div class="contenedor-notificaciones">
-          <button id="boton-campana-alertas" class="boton boton-secundario boton-campana" type="button" aria-label="Abrir centro de alertas y notificaciones" aria-expanded="false">
-            <i data-lucide="bell" class="icono-lucide"></i>
-            <span id="contador-alertas" class="contador-alertas">3</span>
+          <button id="boton-campana-alertas" class="boton boton-secundario boton-campana" type="button" aria-label="Alertas y notificaciones" aria-expanded="false">
+            <i data-lucide="bell" class="icono-lucide" aria-hidden="true"></i>
+            <span id="contador-alertas" class="contador-alertas" style="display: none;">0</span>
           </button>
           <div id="panel-notificaciones" class="panel-notificaciones" role="region" aria-label="Centro de alertas">
             <div style="display: flex; justify-content: space-between; align-items: center;">
-              <strong style="font-family: var(--fuente-titulos); font-size: 0.95rem;">Alertas y Notificaciones</strong>
-              <button id="btn-limpiar-alertas" type="button" class="boton-frame">Marcar todas</button>
+              <strong style="font-family: var(--fuente-editorial); font-size: 1.05rem;">Alertas activas</strong>
+              <button id="btn-limpiar-alertas" type="button" class="boton-frame">Resolver todas</button>
             </div>
             <div id="lista-alertas-panel" class="lista-alertas"></div>
           </div>
         </div>
-        <button id="boton-tema" class="boton boton-secundario" type="button" aria-label="Alternar modo oscuro">
-          <i data-lucide="moon" class="icono-lucide"></i>
+
+        <button id="boton-tema" class="boton boton-secundario boton-sm" type="button" aria-label="Cambiar a modo oscuro" aria-pressed="false">
+          <i data-lucide="moon" class="icono-sm" aria-hidden="true"></i>
           <span class="texto-tema">Modo Oscuro</span>
         </button>
-        <a href="login.html" id="boton-cerrar-sesion" class="boton boton-secundario">
-          <i data-lucide="log-out" class="icono-lucide"></i>
+
+        <a href="login.html" id="boton-cerrar-sesion" class="boton boton-secundario boton-sm" aria-label="Cerrar sesión">
+          <i data-lucide="log-out" class="icono-sm" aria-hidden="true"></i>
           <span class="ocultar-movil">Salir</span>
         </a>
       </div>
     </nav>
   </header>
 
+  <div id="overlay-sidebar" class="overlay-sidebar" aria-hidden="true"></div>
+
   <div class="layout-dashboard">
-    <aside class="barra-lateral" aria-label="Menu del consultorio">
-      <span class="barra-lateral-titulo">Gestion Clinica</span>
-      <button type="button" class="nav-lateral-btn activo" data-vista="vista-resumen">
-        <i data-lucide="layout-dashboard" class="icono-lucide"></i><span>Resumen General</span>
+    <aside id="barra-lateral-panel" class="barra-lateral" aria-label="Menú del consultorio">
+      <div class="barra-lateral-cabecera-movil">
+        <strong style="font-family: var(--fuente-editorial); font-size: 1.15rem;">Menú Clínico</strong>
+        <button id="btn-cerrar-sidebar" type="button" class="boton boton-secundario boton-icono-sm" aria-label="Cerrar menú lateral">
+          <i data-lucide="x" class="icono-sm" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <span class="barra-lateral-titulo">Clínica</span>
+      <button type="button" class="nav-lateral-btn activo" data-vista="vista-resumen" aria-current="page">
+        <span class="nav-lateral-btn-izq"><i data-lucide="layout-dashboard" class="icono-lucide" aria-hidden="true"></i><span>Resumen</span></span>
       </button>
       <button type="button" class="nav-lateral-btn" data-vista="vista-citas">
-        <i data-lucide="calendar-clock" class="icono-lucide"></i><span>Agenda y WhatsApp</span>
+        <span class="nav-lateral-btn-izq"><i data-lucide="calendar-clock" class="icono-lucide" aria-hidden="true"></i><span>Agenda</span></span>
+        <span id="badge-nav-citas" class="badge-nav">0</span>
       </button>
-      <button type="button" class="nav-lateral-btn" data-vista="vista-pacientes">
-        <i data-lucide="users" class="icono-lucide"></i><span>Pacientes e Historias</span>
+      <button type="button" class="nav-lateral-btn" data-vista="vista-pacientes" data-solo-staff>
+        <span class="nav-lateral-btn-izq"><i data-lucide="users" class="icono-lucide" aria-hidden="true"></i><span>Pacientes</span></span>
+        <span id="badge-nav-pacientes" class="badge-nav">0</span>
       </button>
+      <button type="button" class="nav-lateral-btn" data-vista="vista-odontograma" data-solo-staff>
+        <span class="nav-lateral-btn-izq"><i data-lucide="smile" class="icono-lucide" aria-hidden="true"></i><span>Odontograma</span></span>
+      </button>
+
+      <span class="barra-lateral-titulo">Operación</span>
       <button type="button" class="nav-lateral-btn" data-vista="vista-finanzas">
-        <i data-lucide="wallet" class="icono-lucide"></i><span>Finanzas y Facturas</span>
+        <span class="nav-lateral-btn-izq"><i data-lucide="wallet" class="icono-lucide" aria-hidden="true"></i><span>Finanzas</span></span>
+        <span id="badge-nav-facturas" class="badge-nav">0</span>
       </button>
-      <button type="button" class="nav-lateral-btn" data-vista="vista-inventario">
-        <i data-lucide="shield-check" class="icono-lucide"></i><span>Esterilizacion</span>
+      <button type="button" class="nav-lateral-btn" data-vista="vista-inventario" data-solo-staff>
+        <span class="nav-lateral-btn-izq"><i data-lucide="shield-check" class="icono-lucide" aria-hidden="true"></i><span>Esterilización</span></span>
+        <span id="badge-nav-esterilizacion" class="badge-nav">0</span>
       </button>
-      <button type="button" class="nav-lateral-btn" data-vista="vista-odontograma">
-        <i data-lucide="smile" class="icono-lucide"></i><span>Mapa Dental</span>
-      </button>
-      <hr style="border: 0; border-top: 1px solid var(--color-borde); margin: 0.5rem 0;">
-      <button id="btn-abrir-modal-cita" class="boton boton-panel-acento" type="button">
-        <i data-lucide="calendar-plus" class="icono-lucide"></i><span>Agendar Cita</span>
-      </button>
-      <button id="btn-abrir-modal-paciente" class="boton boton-secundario" type="button">
-        <i data-lucide="user-plus" class="icono-lucide"></i><span>Nuevo Paciente</span>
-      </button>
+
+      <hr class="divisor-sidebar" data-solo-staff>
+      <div class="acciones-sidebar" data-solo-staff>
+        <button id="btn-abrir-modal-cita" class="boton boton-panel-acento boton-ancho boton-sm" type="button">
+          <i data-lucide="calendar-plus" class="icono-sm" aria-hidden="true"></i><span>Agendar cita</span>
+        </button>
+        <button id="btn-abrir-modal-paciente" class="boton boton-secundario boton-ancho boton-sm" type="button">
+          <i data-lucide="user-plus" class="icono-sm" aria-hidden="true"></i><span>Nuevo paciente</span>
+        </button>
+      </div>
+      <div class="acciones-sidebar" data-solo-paciente style="display: none;">
+        <button id="btn-abrir-modal-cita-paciente" class="boton boton-panel-acento boton-ancho boton-sm" type="button">
+          <i data-lucide="shield-check" class="icono-sm" aria-hidden="true"></i><span>Agendar mi cita</span>
+        </button>
+      </div>
     </aside>
 
-    <main class="contenido-dashboard">
-      <!-- VISTA 1: RESUMEN GENERAL -->
+    <main id="contenido-dashboard" class="contenido-dashboard">
+      <!-- RESUMEN -->
       <section id="vista-resumen" class="vista-panel activa" aria-label="Resumen general">
+        <div class="cabecera-vista">
+          <div>
+            <span class="eyebrow-mono">Gestión Clínica · Sede Medellín</span>
+            <h1>Resumen del consultorio</h1>
+            <p>Panorama diario de agenda, recaudo y seguimiento de pacientes.</p>
+          </div>
+          <button id="boton-cargar-alertas" class="boton boton-secundario boton-sm" type="button">
+            <i data-lucide="refresh-cw" class="icono-sm" aria-hidden="true"></i><span>Sincronizar</span>
+          </button>
+        </div>
+
+        <p id="resultado-alertas" class="mensaje-estado" style="margin-top: 0;" aria-live="polite"></p>
+
         <div class="rejilla-kpis">
           <article class="tarjeta-kpi">
-            <span class="kpi-titulo">Ingresos Cobrados</span>
-            <span id="kpi-ingresos" class="kpi-numero">$18.450.000</span>
-            <span class="metrica-etiqueta">Recaudo acumulado del mes</span>
+            <span class="kpi-titulo">Ingresos cobrados</span>
+            <span id="kpi-ingresos" class="kpi-numero">$0</span>
+            <span class="metrica-etiqueta">Recaudo real del mes en curso</span>
           </article>
           <article class="tarjeta-kpi kpi-con-anillo">
             <div>
-              <span class="kpi-titulo">Proyeccion Citas</span>
-              <span id="kpi-proyeccion" class="kpi-numero">$24.000.000</span>
-              <span class="metrica-etiqueta">Valor agendado en consulta</span>
+              <span class="kpi-titulo">Proyección agenda</span>
+              <span id="kpi-proyeccion" class="kpi-numero">$0</span>
+              <span class="metrica-etiqueta">Citas activas del mes</span>
             </div>
-            <div id="anillo-meta" class="anillo-progreso" data-objetivo="77%" data-etiqueta="77%" aria-label="Progreso de meta"></div>
+            <div id="anillo-meta" class="anillo-progreso" data-objetivo="0%" data-etiqueta="0%"></div>
           </article>
           <article class="tarjeta-kpi kpi-con-anillo">
             <div>
-              <span class="kpi-titulo">Confirmacion WhatsApp</span>
-              <span id="kpi-confirmacion" class="kpi-numero">92%</span>
-              <span class="metrica-etiqueta">Recordatorios 24h y 2h</span>
+              <span class="kpi-titulo">Confirmación</span>
+              <span id="kpi-confirmacion" class="kpi-numero">0%</span>
+              <span class="metrica-etiqueta">Citas confirmadas / atendidas</span>
             </div>
-            <div class="anillo-progreso" data-objetivo="92%" data-etiqueta="92%" aria-label="Confirmacion WhatsApp"></div>
+            <div id="anillo-whatsapp" class="anillo-progreso" data-objetivo="0%" data-etiqueta="0%"></div>
           </article>
           <article class="tarjeta-kpi">
-            <span class="kpi-titulo">Alertas Activas</span>
-            <span id="kpi-alertas-activas" class="kpi-numero">3</span>
-            <span class="metrica-etiqueta">Seguimientos pendientes hoy</span>
+            <span class="kpi-titulo">Alertas activas</span>
+            <span id="kpi-alertas-activas" class="kpi-numero">0</span>
+            <span class="metrica-etiqueta">Pendientes de seguimiento</span>
           </article>
         </div>
 
-        <div class="rejilla-graficas">
+        <div class="rejilla-graficas" data-solo-staff>
           <article class="tarjeta">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem;">
-              <div>
-                <span class="insignia-especialidad">Proyeccion Financiera</span>
-                <h2>Ingresos Cobrados vs Proyeccion</h2>
-              </div>
-              <button id="boton-cargar-alertas" class="boton boton-secundario" type="button">
-                <i data-lucide="refresh-cw" class="icono-lucide"></i><span>Actualizar</span>
-              </button>
-            </div>
-            <p id="resultado-alertas" style="font-size: 0.88rem; color: var(--color-marca-primario); margin-bottom: 0.75rem;"></p>
-            <div class="contenedor-grafica">
+            <span class="insignia-especialidad">Serie 6 Meses</span>
+            <h2>Recaudo real vs proyección</h2>
+            <div class="contenedor-grafica" style="margin-top: 0.75rem;">
               <canvas id="grafica-proyeccion" class="lienzo-grafica"></canvas>
             </div>
           </article>
-
           <article class="tarjeta">
-            <span class="insignia-especialidad">Desempeno Semanal</span>
-            <h2 style="margin-bottom: 0.75rem;">WhatsApp y Ocupacion</h2>
-            <div class="contenedor-grafica">
-              <canvas id="grafica-confirmacion" class="lienzo-grafica"></canvas>
+            <span class="insignia-especialidad">Distribución</span>
+            <h2>Ingresos por especialidad</h2>
+            <div class="contenedor-grafica" style="margin-top: 0.75rem;">
+              <canvas id="grafica-especialidades" class="lienzo-grafica"></canvas>
             </div>
           </article>
         </div>
+
+        <article class="tarjeta">
+          <div class="barra-filtros" style="margin-bottom: 0.25rem;">
+            <div>
+              <span class="insignia-especialidad">Próximas citas</span>
+              <h2>Agenda pendiente</h2>
+            </div>
+            <button type="button" class="boton boton-secundario boton-sm" data-vista="vista-citas">Ver agenda</button>
+          </div>
+          <div id="lista-proximas-citas" class="lista-agenda-rapida"></div>
+        </article>
       </section>
 
-      <!-- VISTA 2: AGENDA Y WHATSAPP -->
-      <section id="vista-citas" class="vista-panel" aria-label="Agenda y recordatorios WhatsApp">
+      <!-- AGENDA -->
+      <section id="vista-citas" class="vista-panel" aria-label="Agenda de citas">
         <article class="tarjeta">
           <div class="barra-filtros">
             <div>
               <span class="insignia-especialidad">Control de Agenda</span>
-              <h2>Citas Programadas y Valor por Consulta</h2>
+              <h2>Citas programadas</h2>
             </div>
-            <button id="btn-abrir-modal-cita-2" class="boton boton-panel-acento" type="button">
-              <i data-lucide="calendar-plus" class="icono-lucide"></i><span>Nueva Cita</span>
-            </button>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button id="btn-exportar-citas-csv" class="boton boton-secundario boton-sm" type="button">Exportar CSV</button>
+              <button id="btn-abrir-modal-cita-2" class="boton boton-panel-acento boton-sm" type="button" data-solo-staff>Nueva cita</button>
+              <button id="btn-abrir-modal-cita-paciente-2" class="boton boton-panel-acento boton-sm" type="button" data-solo-paciente style="display: none;">Agendar mi cita</button>
+            </div>
           </div>
+
           <div class="barra-filtros">
-            <input id="buscador-citas" class="buscador-panel" type="search" placeholder="Buscar cita por paciente o tratamiento...">
-            <div class="lista-frames-btn" role="group" aria-label="Filtrar por estado de cita">
+            <div class="grupo-filtros-izq">
+              <div class="buscador-panel-wrap">
+                <i data-lucide="search" aria-hidden="true"></i>
+                <input id="buscador-citas" class="buscador-panel" type="search" placeholder="Buscar paciente, odontólogo o tratamiento…">
+              </div>
+              <select id="filtro-odontologo-citas" class="selector-panel selector-filtro" aria-label="Filtrar por odontólogo">
+                <option value="Todos">Todos los odontólogos</option>
+              </select>
+            </div>
+            <div class="lista-frames-btn" role="group" aria-label="Filtrar por estado">
               <button type="button" class="boton-frame activo" data-filtro-cita="Todas">Todas</button>
               <button type="button" class="boton-frame" data-filtro-cita="Programada">Programadas</button>
               <button type="button" class="boton-frame" data-filtro-cita="Confirmada">Confirmadas</button>
-              <button type="button" class="boton-frame" data-filtro-cita="Pagada">Pagadas</button>
+              <button type="button" class="boton-frame" data-filtro-cita="Completada">Completadas</button>
+              <button type="button" class="boton-frame" data-filtro-cita="Cancelada">Canceladas</button>
             </div>
           </div>
+
           <div class="tabla-clinica-contenedor">
             <table class="tabla-clinica">
               <thead>
                 <tr>
                   <th>Paciente</th>
-                  <th>Odontologo</th>
+                  <th>Odontólogo</th>
                   <th>Procedimiento</th>
-                  <th>Valor Consulta</th>
+                  <th>Valor</th>
                   <th>Fecha / Hora</th>
                   <th>Estado</th>
                   <th>Acciones</th>
@@ -170,14 +246,9 @@
         </article>
 
         <article class="tarjeta">
-          <div class="barra-filtros">
-            <div>
-              <span class="insignia-especialidad">Notificaciones Automaticas por Correo</span>
-              <h2>Correos Enviados al Paciente y al Odontologo</h2>
-              <p>Cada cita agendada genera un correo de confirmacion para el paciente y un aviso completo para el odontologo asignado.</p>
-            </div>
-          </div>
-          <div class="tabla-clinica-contenedor">
+          <span class="insignia-especialidad">Notificaciones por correo</span>
+          <h2>Correos registrados</h2>
+          <div class="tabla-clinica-contenedor" style="margin-top: 0.9rem;">
             <table class="tabla-clinica">
               <thead>
                 <tr>
@@ -186,7 +257,7 @@
                   <th>Asunto</th>
                   <th>Estado</th>
                   <th>Enviado</th>
-                  <th>Vista Previa</th>
+                  <th>Detalle</th>
                 </tr>
               </thead>
               <tbody id="tabla-correos-body"></tbody>
@@ -195,19 +266,33 @@
         </article>
       </section>
 
-      <!-- VISTA 3: PACIENTES E HISTORIAS -->
-      <section id="vista-pacientes" class="vista-panel" aria-label="Directorio de pacientes e historias">
+      <!-- PACIENTES -->
+      <section id="vista-pacientes" class="vista-panel" aria-label="Pacientes e historias">
         <article class="tarjeta">
           <div class="barra-filtros">
             <div>
-              <span class="insignia-especialidad">Historia Clinica</span>
-              <h2>Directorio de Pacientes y Alertas Medicas</h2>
+              <span class="insignia-especialidad">Custodia de Historia Clínica</span>
+              <h2>Directorio de pacientes</h2>
             </div>
-            <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
-              <input id="buscador-pacientes" class="buscador-panel" type="search" placeholder="Buscar por nombre o documento...">
-              <button id="btn-abrir-modal-paciente-2" class="boton boton-primario" type="button">+ Registrar Paciente</button>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button id="btn-exportar-pacientes-csv" class="boton boton-secundario boton-sm" type="button">Exportar CSV</button>
+              <button id="btn-abrir-modal-paciente-2" class="boton boton-primario boton-sm" type="button">Registrar paciente</button>
             </div>
           </div>
+
+          <div class="barra-filtros">
+            <div class="grupo-filtros-izq">
+              <div class="buscador-panel-wrap">
+                <i data-lucide="search" aria-hidden="true"></i>
+                <input id="buscador-pacientes" class="buscador-panel" type="search" placeholder="Buscar por nombre o documento…">
+              </div>
+              <label class="interruptor-filtro">
+                <input id="filtro-solo-alertas" type="checkbox">
+                <span>Solo con alertas médicas</span>
+              </label>
+            </div>
+          </div>
+
           <div class="tabla-clinica-contenedor">
             <table class="tabla-clinica">
               <thead>
@@ -215,8 +300,9 @@
                   <th>Paciente</th>
                   <th>Documento</th>
                   <th>WhatsApp</th>
-                  <th>Alerta Medica</th>
-                  <th>Ultimo Control</th>
+                  <th>Alerta médica</th>
+                  <th>Fecha alta</th>
+                  <th>Expediente</th>
                 </tr>
               </thead>
               <tbody id="tabla-pacientes-body"></tbody>
@@ -225,32 +311,52 @@
         </article>
       </section>
 
-      <!-- VISTA 4: FINANZAS Y FACTURAS PDF -->
-      <section id="vista-finanzas" class="vista-panel" aria-label="Finanzas y facturacion PDF">
-        <div class="rejilla-graficas">
-          <article class="tarjeta">
-            <span class="insignia-especialidad">Rentabilidad</span>
-            <h2>Produccion por Especialidad</h2>
-            <p style="margin-bottom: 1rem;">Distribucion de ingresos segun los tratamientos ejecutados en el consultorio.</p>
-            <div class="contenedor-grafica">
-              <canvas id="grafica-especialidades" class="lienzo-grafica"></canvas>
+      <!-- FINANZAS -->
+      <section id="vista-finanzas" class="vista-panel" aria-label="Finanzas y facturas">
+        <article class="tarjeta" data-solo-staff>
+          <span class="insignia-especialidad">Caja y Comprobantes</span>
+          <h2>Resumen financiero y emisión PDF</h2>
+          <div class="metricas-caja-grid">
+            <div class="metrica-caja metrica-caja-ancha">
+              <span>Recaudo del mes</span>
+              <strong id="finanzas-total-mes">$0</strong>
             </div>
-          </article>
-          <article class="tarjeta" style="display: flex; flex-direction: column; justify-content: space-between;">
-            <div>
-              <span class="insignia-especialidad">Caja y Comprobantes</span>
-              <h2>Emision de Facturas en PDF</h2>
-              <p style="margin-bottom: 1.25rem;">Registra los pagos recibidos en consulta y genera el comprobante PDF oficial de inmediato.</p>
+            <div class="metrica-caja">
+              <span>Facturas emitidas</span>
+              <strong id="finanzas-count-facturas">0</strong>
             </div>
-            <button id="btn-abrir-modal-pago" class="boton boton-panel-acento" type="button" style="width: 100%;">
-              <i data-lucide="file-plus-2" class="icono-lucide"></i><span>Registrar Pago y Generar PDF</span>
-            </button>
-          </article>
-        </div>
+            <div class="metrica-caja">
+              <span>Ticket promedio</span>
+              <strong id="finanzas-ticket-promedio">$0</strong>
+            </div>
+          </div>
+          <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+            <button id="btn-abrir-modal-pago" class="boton boton-panel-acento boton-sm" type="button">Emitir factura y pago PDF</button>
+            <button id="btn-exportar-facturas-csv" class="boton boton-secundario boton-sm" type="button">Exportar CSV</button>
+          </div>
+        </article>
 
         <article class="tarjeta">
-          <span class="insignia-especialidad">Historial Financiero</span>
-          <h2 style="margin-bottom: 1rem;">Facturas Emitidas</h2>
+          <div class="barra-filtros">
+            <div>
+              <span class="insignia-especialidad">Historial</span>
+              <h2>Facturas emitidas</h2>
+            </div>
+            <div class="grupo-filtros-izq" style="justify-content: flex-end;">
+              <div class="buscador-panel-wrap">
+                <i data-lucide="search" aria-hidden="true"></i>
+                <input id="buscador-facturas" class="buscador-panel" type="search" placeholder="Buscar factura o paciente…">
+              </div>
+              <select id="filtro-metodo-pago" class="selector-panel selector-filtro" aria-label="Método de pago">
+                <option value="Todos">Todos los métodos</option>
+                <option value="Tarjeta">Tarjeta</option>
+                <option value="Transferencia">Transferencia</option>
+                <option value="Efectivo">Efectivo</option>
+                <option value="Aseguradora">Aseguradora</option>
+              </select>
+            </div>
+          </div>
+
           <div class="tabla-clinica-contenedor">
             <table class="tabla-clinica">
               <thead>
@@ -258,10 +364,10 @@
                   <th>Factura</th>
                   <th>Paciente</th>
                   <th>Procedimiento</th>
-                  <th>Metodo</th>
-                  <th>Monto Pagado</th>
+                  <th>Método</th>
+                  <th>Total</th>
                   <th>Estado</th>
-                  <th>Comprobante</th>
+                  <th>PDF</th>
                 </tr>
               </thead>
               <tbody id="tabla-facturas-body"></tbody>
@@ -270,27 +376,33 @@
         </article>
       </section>
 
-      <!-- VISTA 5: ESTERILIZACION E INSUMOS -->
-      <section id="vista-inventario" class="vista-panel" aria-label="Bioseguridad y esterilizacion">
+      <!-- ESTERILIZACIÓN -->
+      <section id="vista-inventario" class="vista-panel" aria-label="Esterilización">
         <article class="tarjeta">
           <div class="barra-filtros">
             <div>
-              <span class="insignia-especialidad">Control de Bioseguridad</span>
-              <h2>Bitacora de Ciclos de Esterilizacion</h2>
-              <p>Trazabilidad de lotes de autoclave vinculados a cada atencion clinica.</p>
+              <span class="insignia-especialidad">Bioseguridad</span>
+              <h2>Ciclos de esterilización en autoclave</h2>
             </div>
-            <button id="btn-abrir-modal-esterilizacion" class="boton boton-primario" type="button">+ Registrar Ciclo</button>
+            <button id="btn-abrir-modal-esterilizacion" class="boton boton-primario boton-sm" type="button">Registrar ciclo</button>
           </div>
+
+          <div class="resumen-mini-grid">
+            <div class="resumen-mini"><span>Lotes vigentes</span><strong id="est-count-vigentes">0</strong></div>
+            <div class="resumen-mini"><span>Lotes vencidos</span><strong id="est-count-vencer">0</strong></div>
+          </div>
+
           <div class="tabla-clinica-contenedor">
             <table class="tabla-clinica">
               <thead>
                 <tr>
                   <th>Lote</th>
-                  <th>Equipo Autoclave</th>
-                  <th>Temperatura</th>
-                  <th>Indicador Biologico</th>
-                  <th>Vencimiento</th>
+                  <th>Autoclave</th>
+                  <th>Parámetros</th>
+                  <th>Indicador</th>
+                  <th>Vence</th>
                   <th>Estado</th>
+                  <th>Acción</th>
                 </tr>
               </thead>
               <tbody id="tabla-esterilizacion-body"></tbody>
@@ -299,199 +411,304 @@
         </article>
       </section>
 
-      <!-- VISTA 6: MAPA DENTAL -->
-      <section id="vista-odontograma" class="vista-panel" aria-label="Mapa dental interactivo">
+      <!-- ODONTOGRAMA FDI -->
+      <section id="vista-odontograma" class="vista-panel" aria-label="Odontograma FDI">
         <article class="tarjeta">
-          <span class="insignia-especialidad">Historia Dental</span>
-          <h2>Mapa Dental Interactivo (32 Piezas)</h2>
-          <p>Selecciona cualquier pieza dental para registrar su condicion clinica o tratamiento por cara.</p>
-          <div id="contenedor-odontograma" class="rejilla-odontograma" role="group" aria-label="Mapa dental completo"></div>
-          <p id="diente-seleccionado" style="margin-top: 1.25rem; font-weight: 600; color: var(--color-marca-primario);">
-            Pieza seleccionada: Ninguna
-          </p>
+          <div class="odontograma-controles">
+            <div>
+              <span class="insignia-especialidad">ISO 3950 / FDI</span>
+              <h2>Odontograma clínico persistente</h2>
+              <p>Selecciona una superficie dental para registrar o actualizar hallazgos en la historia clínica del paciente.</p>
+            </div>
+            <div class="campo-formulario odontograma-selector-wrap">
+              <label for="odontograma-paciente">Paciente activo</label>
+              <select id="odontograma-paciente"></select>
+            </div>
+          </div>
+
+          <div class="paleta-odontograma" role="group" aria-label="Condición dental">
+            <button type="button" class="btn-condicion activa" data-condicion-odo="CARIES" aria-pressed="true"><span class="muestra-color" style="background-color: var(--odo-caries);"></span>Caries</button>
+            <button type="button" class="btn-condicion" data-condicion-odo="RESINA" aria-pressed="false"><span class="muestra-color" style="background-color: var(--odo-resina);"></span>Resina</button>
+            <button type="button" class="btn-condicion" data-condicion-odo="CARILLA" aria-pressed="false"><span class="muestra-color" style="background-color: var(--odo-carilla);"></span>Carilla</button>
+            <button type="button" class="btn-condicion" data-condicion-odo="ENDODONCIA" aria-pressed="false"><span class="muestra-color" style="background-color: var(--odo-endodoncia);"></span>Endodoncia</button>
+            <button type="button" class="btn-condicion" data-condicion-odo="IMPLANTE" aria-pressed="false"><span class="muestra-color" style="background-color: var(--odo-implante);"></span>Implante</button>
+            <button type="button" class="btn-condicion" data-condicion-odo="CORONA" aria-pressed="false"><span class="muestra-color" style="background-color: var(--odo-corona);"></span>Corona</button>
+            <button type="button" class="btn-condicion" data-condicion-odo="AUSENTE" aria-pressed="false"><span class="muestra-color" style="background-color: var(--odo-ausente);"></span>Ausente</button>
+            <button type="button" class="btn-condicion" data-condicion-odo="BORRAR" aria-pressed="false">Borrar cara</button>
+          </div>
+
+          <div class="tabs-arcada">
+            <button type="button" class="boton-frame activo" data-arcada-odo="completa">Completa</button>
+            <button type="button" class="boton-frame" data-arcada-odo="superior">Superior</button>
+            <button type="button" class="boton-frame" data-arcada-odo="inferior">Inferior</button>
+          </div>
+
+          <div id="contenedor-odontograma" class="odontograma-mapa"></div>
+          <p id="diente-seleccionado" class="mensaje-estado" aria-live="polite"></p>
+
+          <div class="hallazgos-panel">
+            <div class="hallazgos-cabecera">
+              <strong>Hallazgos (<span id="conteo-hallazgos-odontograma">0</span>)</strong>
+              <button id="btn-limpiar-odontograma" type="button" class="boton boton-secundario boton-sm">Limpiar mapa</button>
+            </div>
+            <div id="lista-hallazgos-paciente" class="lista-hallazgos"></div>
+          </div>
         </article>
       </section>
     </main>
   </div>
 
-  <!-- MODALES -->
+  <nav class="nav-inferior-movil" aria-label="Navegación móvil">
+    <button type="button" class="nav-inferior-btn activo" data-vista="vista-resumen"><i data-lucide="layout-dashboard" aria-hidden="true"></i><span>Resumen</span></button>
+    <button type="button" class="nav-inferior-btn" data-vista="vista-citas"><i data-lucide="calendar-clock" aria-hidden="true"></i><span>Agenda</span></button>
+    <button type="button" class="nav-inferior-btn" data-vista="vista-pacientes" data-solo-staff><i data-lucide="users" aria-hidden="true"></i><span>Pacientes</span></button>
+    <button type="button" class="nav-inferior-btn" data-vista="vista-finanzas"><i data-lucide="wallet" aria-hidden="true"></i><span>Finanzas</span></button>
+    <button type="button" class="nav-inferior-btn" data-vista="vista-odontograma" data-solo-staff><i data-lucide="smile" aria-hidden="true"></i><span>Dental</span></button>
+  </nav>
+
+  <!-- MODALES REALES -->
   <dialog id="modal-paciente" class="modal-clinico" aria-labelledby="titulo-modal-paciente">
     <div class="modal-cabecera">
-      <h2 id="titulo-modal-paciente">Registrar Nuevo Paciente</h2>
-      <button type="button" class="boton boton-secundario" data-cerrar-modal="modal-paciente">Cerrar</button>
+      <h2 id="titulo-modal-paciente">Registrar paciente</h2>
+      <button type="button" class="boton boton-secundario boton-sm" data-cerrar-modal="modal-paciente">Cerrar</button>
     </div>
     <form id="form-modal-paciente">
-      <div class="campo-formulario">
-        <label for="pac-nombre">Nombre completo</label>
-        <input id="pac-nombre" required placeholder="Ej. Camila Andrea Restrepo">
+      <div class="campo-fila-2">
+        <div class="campo-formulario"><label for="pac-nombres">Nombres</label><input id="pac-nombres" required></div>
+        <div class="campo-formulario"><label for="pac-apellidos">Apellidos</label><input id="pac-apellidos" required></div>
       </div>
-      <div class="campo-formulario">
-        <label for="pac-doc">Documento de identidad</label>
-        <input id="pac-doc" required placeholder="Ej. 1020304050">
+      <div class="campo-fila-2">
+        <div class="campo-formulario"><label for="pac-doc">Documento</label><input id="pac-doc" required></div>
+        <div class="campo-formulario"><label for="pac-nacimiento">Nacimiento</label><input id="pac-nacimiento" type="date" required></div>
       </div>
-      <div class="campo-formulario">
-        <label for="pac-wa">Numero de WhatsApp</label>
-        <input id="pac-wa" required placeholder="Ej. +57 300 123 4567">
+      <div class="campo-fila-2">
+        <div class="campo-formulario">
+          <label for="pac-sexo">Sexo biológico</label>
+          <select id="pac-sexo">
+            <option value="Femenino">Femenino</option>
+            <option value="Masculino">Masculino</option>
+            <option value="Intersexual">Intersexual</option>
+            <option value="NoEspecificado">No especificado</option>
+          </select>
+        </div>
+        <div class="campo-formulario"><label for="pac-wa">WhatsApp</label><input id="pac-wa" type="tel" required placeholder="+57 300…"></div>
       </div>
-      <div class="campo-formulario">
-        <label for="pac-alergias">Alertas medicas o alergias</label>
-        <input id="pac-alergias" placeholder="Ej. Alergia a penicilina / Sin alergias">
-      </div>
-      <button type="submit" class="boton boton-primario" style="width: 100%;">Guardar Paciente</button>
+      <div class="campo-formulario"><label for="pac-correo">Correo electrónico</label><input id="pac-correo" type="email" spellcheck="false"></div>
+      <div class="campo-formulario"><label for="pac-alergias">Alertas médicas o alergias</label><input id="pac-alergias" placeholder="Ej. Alergia a penicilina…"></div>
+      <button type="submit" class="boton boton-primario boton-ancho">Guardar paciente</button>
     </form>
   </dialog>
 
   <dialog id="modal-cita" class="modal-clinico" aria-labelledby="titulo-modal-cita">
     <div class="modal-cabecera">
-      <h2 id="titulo-modal-cita">Agendar Cita y Notificar por Correo</h2>
-      <button type="button" class="boton boton-secundario" data-cerrar-modal="modal-cita">Cerrar</button>
+      <h2 id="titulo-modal-cita">Agendar cita</h2>
+      <button type="button" class="boton boton-secundario boton-sm" data-cerrar-modal="modal-cita">Cerrar</button>
     </div>
     <form id="form-modal-cita">
-      <div class="campo-formulario">
-        <label for="cita-paciente">Nombre del paciente</label>
-        <input id="cita-paciente" required placeholder="Ej. Sofia Ramirez">
+      <div class="campo-formulario"><label for="cita-paciente-id">Paciente registrado</label><select id="cita-paciente-id" required></select></div>
+      <div class="campo-formulario"><label for="cita-odontologo">Odontólogo</label><select id="cita-odontologo" required></select></div>
+      <div class="campo-formulario"><label for="cita-operatorio">Operatorio</label><select id="cita-operatorio" required></select></div>
+      <div class="campo-fila-2">
+        <div class="campo-formulario"><label for="cita-fecha">Fecha y hora</label><input id="cita-fecha" type="datetime-local" required></div>
+        <div class="campo-formulario"><label for="cita-proc">Procedimiento</label><select id="cita-proc" required></select></div>
       </div>
-      <div class="campo-formulario">
-        <label for="cita-correo-paciente">Correo electronico del paciente</label>
-        <input id="cita-correo-paciente" type="email" required placeholder="paciente@correo.com">
-      </div>
-      <div class="campo-formulario">
-        <label for="cita-whatsapp-paciente">WhatsApp del paciente</label>
-        <input id="cita-whatsapp-paciente" type="tel" placeholder="Ej. +57 315 802 4412">
-      </div>
-      <div class="campo-formulario">
-        <label for="cita-odontologo">Odontologo asignado (recibe correo de nueva cita)</label>
-        <select id="cita-odontologo">
-          <option value="01950000-0000-7000-8000-000000000201|Dra. Carolina Valencia|dra.valencia@consultorioodontologia.co|Rehabilitacion Oral y Estetica">
-            Dra. Carolina Valencia — Rehabilitacion Oral (dra.valencia@consultorioodontologia.co)
-          </option>
-          <option value="01950000-0000-7000-8000-000000000202|Dr. Andres Felipe Rojas|dr.rojas@consultorioodontologia.co|Endodoncia Microscopica">
-            Dr. Andres Felipe Rojas — Endodoncia (dr.rojas@consultorioodontologia.co)
-          </option>
-          <option value="01950000-0000-7000-8000-000000000203|Dr. Mateo Cardenas|dr.cardenas@consultorioodontologia.co|Implantologia Guiada 3D">
-            Dr. Mateo Cardenas — Implantologia 3D (dr.cardenas@consultorioodontologia.co)
-          </option>
-        </select>
-      </div>
-      <div class="campo-formulario">
-        <label for="cita-operatorio">Consultorio / Operatorio</label>
-        <select id="cita-operatorio">
-          <option value="01950000-0000-7000-8000-000000000101|Operatorio 1 - Odontologia General">Operatorio 1 - Odontologia General</option>
-          <option value="01950000-0000-7000-8000-000000000102|Operatorio 2 - Endodoncia y Rehabilitacion">Operatorio 2 - Endodoncia y Rehabilitacion</option>
-          <option value="01950000-0000-7000-8000-000000000103|Operatorio 3 - Cirugia Oral e Implantologia">Operatorio 3 - Cirugia Oral e Implantologia</option>
-          <option value="01950000-0000-7000-8000-000000000104|Operatorio 4 - Ortodoncia y Odontopediatria">Operatorio 4 - Ortodoncia y Odontopediatria</option>
-        </select>
-      </div>
-      <div class="campo-formulario">
-        <label for="cita-fecha">Fecha y hora</label>
-        <input id="cita-fecha" type="datetime-local" required>
-      </div>
-      <div class="campo-formulario">
-        <label for="cita-proc">Procedimiento y valor de consulta</label>
-        <select id="cita-proc">
-          <option value="Micro-Diseno Estetico|1250000">Micro-Diseno Estetico ($1.250.000)</option>
-          <option value="Endodoncia Unirradicular|420000">Endodoncia Unirradicular ($420.000)</option>
-          <option value="Implantologia Guiada 3D|2400000">Implantologia Guiada 3D ($2.400.000)</option>
-          <option value="Valoracion Odontologica|80000">Valoracion Odontologica ($80.000)</option>
-        </select>
-      </div>
-      <p style="font-size: 0.84rem; color: var(--color-texto-secundario); margin-bottom: 1rem;">
-        Al confirmar, el sistema enviara un correo al odontologo con los datos de la nueva cita y un correo de confirmacion al paciente.
-      </p>
-      <button type="submit" class="boton boton-primario" style="width: 100%;">Agendar y Enviar Correos</button>
+      <button type="submit" class="boton boton-primario boton-ancho">Programar y notificar</button>
     </form>
   </dialog>
 
-  <dialog id="modal-vista-correo" class="modal-clinico" aria-labelledby="titulo-vista-correo">
+  <dialog id="modal-cita-paciente" class="modal-clinico" aria-labelledby="titulo-modal-cita-paciente">
     <div class="modal-cabecera">
-      <h2 id="titulo-vista-correo">Detalle del Correo Enviado</h2>
-      <button type="button" class="boton boton-secundario" data-cerrar-modal="modal-vista-correo">Cerrar</button>
+      <h2 id="titulo-modal-cita-paciente">Reserva verificada de cita</h2>
+      <button type="button" class="boton boton-secundario boton-sm" data-cerrar-modal="modal-cita-paciente">Cerrar</button>
     </div>
-    <div id="contenido-vista-correo" style="font-size: 0.92rem; line-height: 1.55;"></div>
+    <p class="nota-formulario">
+      Para proteger la disponibilidad de los especialistas frente a citas falsas, validamos tu identidad mediante verificación humana y un código único enviado a tu correo.
+    </p>
+    <form id="form-cita-paciente-paso1">
+      <div class="campo-fila-2">
+        <div class="campo-formulario"><label for="cpac-doc">Documento de identidad</label><input id="cpac-doc" required minlength="6" maxlength="20" placeholder="Ej. 1020304050"></div>
+        <div class="campo-formulario"><label for="cpac-wa">WhatsApp de confirmación</label><input id="cpac-wa" type="tel" required placeholder="+57 300 456 7890"></div>
+      </div>
+      <div class="campo-formulario"><label for="cpac-odontologo">Odontólogo</label><select id="cpac-odontologo" required></select></div>
+      <div class="campo-formulario"><label for="cpac-operatorio">Operatorio</label><select id="cpac-operatorio" required></select></div>
+      <div class="campo-fila-2">
+        <div class="campo-formulario"><label for="cpac-fecha">Fecha y hora</label><input id="cpac-fecha" type="datetime-local" required></div>
+        <div class="campo-formulario"><label for="cpac-proc">Procedimiento</label><select id="cpac-proc" required></select></div>
+      </div>
+      <div class="campo-trampa-bot" aria-hidden="true">
+        <label for="cpac-sitio-web">No completar este campo</label>
+        <input id="cpac-sitio-web" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <div class="bloque-verificacion-humana">
+        <div class="bloque-verificacion-cabecera">
+          <span class="bloque-verificacion-titulo">
+            <i data-lucide="shield-check" class="icono-sm" aria-hidden="true"></i>
+            <span>Verificación de seguridad</span>
+          </span>
+          <button id="btn-refrescar-desafio-cita" type="button" class="boton boton-fantasma boton-sm">Cambiar pregunta</button>
+        </div>
+        <div class="bloque-verificacion-fila">
+          <span id="cpac-pregunta-desafio" class="pregunta-desafio-texto">Cargando…</span>
+          <input id="cpac-respuesta-desafio" type="text" inputmode="numeric" required autocomplete="off" placeholder="Respuesta">
+        </div>
+      </div>
+      <label class="caja-compromiso-asistencia">
+        <input id="cpac-compromiso" type="checkbox" required>
+        <span>Me comprometo a asistir puntualmente a mi cita o cancelar con al menos 12 horas de anticipación. Entiendo que si no confirmo mi asistencia dentro del plazo, el cupo podrá liberarse automáticamente.</span>
+      </label>
+      <button type="submit" class="boton boton-primario boton-ancho">Enviar código de verificación</button>
+    </form>
+
+    <form id="form-cita-paciente-paso2" style="display: none; margin-top: 1.25rem;">
+      <div class="campo-formulario">
+        <label for="cpac-codigo-otp">Código de 6 dígitos enviado a tu correo</label>
+        <input id="cpac-codigo-otp" type="text" inputmode="numeric" minlength="6" maxlength="6" required autocomplete="one-time-code" placeholder="482910">
+      </div>
+      <button type="submit" class="boton boton-primario boton-ancho">Confirmar código y reservar cita</button>
+    </form>
+
+    <p id="mensaje-cita-paciente" class="mensaje-estado" role="status" aria-live="polite"></p>
+  </dialog>
+
+  <dialog id="modal-reprogramar" class="modal-clinico" aria-labelledby="titulo-modal-reprogramar">
+    <div class="modal-cabecera">
+      <h2 id="titulo-modal-reprogramar">Reprogramar cita</h2>
+      <button type="button" class="boton boton-secundario boton-sm" data-cerrar-modal="modal-reprogramar">Cerrar</button>
+    </div>
+    <p id="reprog-paciente-label" class="nota-formulario" style="font-weight: 600; color: var(--color-texto-primario);"></p>
+    <form id="form-modal-reprogramar">
+      <div class="campo-formulario"><label for="reprog-fecha">Nueva fecha y hora</label><input id="reprog-fecha" type="datetime-local" required></div>
+      <div class="campo-formulario"><label for="reprog-odontologo">Odontólogo</label><select id="reprog-odontologo"></select></div>
+      <div class="campo-formulario"><label for="reprog-nota">Motivo o nota</label><input id="reprog-nota"></div>
+      <button type="submit" class="boton boton-primario boton-ancho">Guardar reprogramación</button>
+    </form>
   </dialog>
 
   <dialog id="modal-pago" class="modal-clinico" aria-labelledby="titulo-modal-pago">
     <div class="modal-cabecera">
-      <h2 id="titulo-modal-pago">Registrar Pago y Emitir Factura PDF</h2>
-      <button type="button" class="boton boton-secundario" data-cerrar-modal="modal-pago">Cerrar</button>
+      <h2 id="titulo-modal-pago">Emitir factura y pago</h2>
+      <button type="button" class="boton boton-secundario boton-sm" data-cerrar-modal="modal-pago">Cerrar</button>
     </div>
     <form id="form-modal-pago">
-      <div class="campo-formulario">
-        <label for="pago-paciente">Paciente</label>
-        <input id="pago-paciente" required placeholder="Nombre del paciente">
+      <div class="campo-formulario"><label for="pago-paciente-id">Paciente</label><select id="pago-paciente-id" required></select></div>
+      <div class="campo-formulario"><label for="pago-procedimiento">Concepto / procedimiento</label><input id="pago-procedimiento" required></div>
+      <div class="campo-fila-2">
+        <div class="campo-formulario"><label for="pago-monto">Monto (COP)</label><input id="pago-monto" type="number" min="1000" step="1000" required></div>
+        <div class="campo-formulario">
+          <label for="pago-metodo">Método de pago</label>
+          <select id="pago-metodo">
+            <option value="Tarjeta">Tarjeta</option>
+            <option value="Transferencia">Transferencia</option>
+            <option value="Efectivo">Efectivo</option>
+            <option value="Aseguradora">Aseguradora</option>
+          </select>
+        </div>
       </div>
-      <div class="campo-formulario">
-        <label for="pago-procedimiento">Procedimiento realizado</label>
-        <input id="pago-procedimiento" required placeholder="Ej. Endodoncia Unirradicular">
-      </div>
-      <div class="campo-formulario">
-        <label for="pago-monto">Monto pagado (COP)</label>
-        <input id="pago-monto" type="number" min="1000" step="1000" required placeholder="420000">
-      </div>
-      <div class="campo-formulario">
-        <label for="pago-metodo">Metodo de pago</label>
-        <select id="pago-metodo">
-          <option value="Tarjeta">Tarjeta</option>
-          <option value="Transferencia">Transferencia</option>
-          <option value="Efectivo">Efectivo</option>
-          <option value="Aseguradora">Aseguradora</option>
-        </select>
-      </div>
-      <button type="submit" class="boton boton-primario" style="width: 100%;">Guardar Pago y Descargar PDF</button>
+      <button type="submit" class="boton boton-primario boton-ancho">Registrar pago y descargar PDF</button>
     </form>
   </dialog>
 
   <dialog id="modal-esterilizacion" class="modal-clinico" aria-labelledby="titulo-modal-est">
     <div class="modal-cabecera">
-      <h2 id="titulo-modal-est">Registrar Ciclo de Autoclave</h2>
-      <button type="button" class="boton boton-secundario" data-cerrar-modal="modal-esterilizacion">Cerrar</button>
+      <h2 id="titulo-modal-est">Registrar ciclo de autoclave</h2>
+      <button type="button" class="boton boton-secundario boton-sm" data-cerrar-modal="modal-esterilizacion">Cerrar</button>
     </div>
     <form id="form-modal-esterilizacion">
-      <div class="campo-formulario">
-        <label for="est-lote">Codigo de lote</label>
-        <input id="est-lote" required placeholder="Ej. LOTE-2026-094">
+      <div class="campo-fila-2">
+        <div class="campo-formulario"><label for="est-lote">Código de lote</label><input id="est-lote" required placeholder="LOTE-2027-001"></div>
+        <div class="campo-formulario"><label for="est-equipo">Autoclave</label><input id="est-equipo" required value="AUT-B-01"></div>
       </div>
-      <div class="campo-formulario">
-        <label for="est-equipo">Equipo autoclave</label>
-        <input id="est-equipo" required value="Autoclave Clase B - Unidad 1">
+      <div class="campo-fila-2">
+        <div class="campo-formulario"><label for="est-temp">Temperatura (°C)</label><input id="est-temp" type="number" step="0.1" value="134" required></div>
+        <div class="campo-formulario"><label for="est-presion">Presión (kPa)</label><input id="est-presion" type="number" step="0.1" value="210" required></div>
       </div>
-      <div class="campo-formulario">
-        <label for="est-vence">Fecha de vencimiento</label>
-        <input id="est-vence" type="date" required>
+      <div class="campo-fila-2">
+        <div class="campo-formulario">
+          <label for="est-biologico">Indicador biológico</label>
+          <select id="est-biologico">
+            <option value="true">Aprobado (negativo)</option>
+            <option value="false">Fallido (cuarentena)</option>
+          </select>
+        </div>
+        <div class="campo-formulario"><label for="est-vence">Fecha de vencimiento</label><input id="est-vence" type="date" required></div>
       </div>
-      <button type="submit" class="boton boton-primario" style="width: 100%;">Registrar Lote Certificado</button>
+      <button type="submit" class="boton boton-primario boton-ancho">Certificar ciclo</button>
     </form>
   </dialog>
 
   <dialog id="modal-odontograma" class="modal-clinico" aria-labelledby="titulo-modal-odontograma">
     <div class="modal-cabecera">
-      <h2 id="titulo-modal-odontograma">Pieza Dental <span id="modal-diente-codigo"></span></h2>
-      <button type="button" class="boton boton-secundario" data-cerrar-modal="modal-odontograma">Cerrar</button>
+      <h2 id="titulo-modal-odontograma">Pieza FDI <span id="modal-diente-codigo"></span></h2>
+      <button type="button" class="boton boton-secundario boton-sm" data-cerrar-modal="modal-odontograma">Cerrar</button>
     </div>
     <form id="form-modal-odontograma">
       <div class="campo-formulario">
-        <label for="odo-superficie">Cara o zona dental</label>
+        <label for="odo-superficie">Superficie</label>
         <select id="odo-superficie">
-          <option value="O">Cara Masticatoria (O/I)</option>
-          <option value="M">Lado Mesial (M)</option>
-          <option value="D">Lado Distal (D)</option>
-          <option value="V">Cara Frontal (V)</option>
-          <option value="L">Cara Interna (L)</option>
-          <option value="COMPLETO">Pieza Completa</option>
+          <option value="O">Oclusal / Incisal (O)</option>
+          <option value="M">Mesial (M)</option>
+          <option value="D">Distal (D)</option>
+          <option value="V">Vestibular (V)</option>
+          <option value="L">Lingual / Palatina (L)</option>
+          <option value="COMPLETO">Pieza completa</option>
         </select>
       </div>
       <div class="campo-formulario">
-        <label for="odo-condicion">Condicion o tratamiento</label>
+        <label for="odo-condicion">Condición</label>
         <select id="odo-condicion">
-          <option value="CARIES">Caries por tratar</option>
-          <option value="RESINA">Restauracion en resina</option>
-          <option value="CARILLA">Carilla ceramica</option>
-          <option value="ENDODONCIA">Tratamiento de conductos</option>
-          <option value="IMPLANTE">Implante dental</option>
+          <option value="CARIES">Caries</option>
+          <option value="RESINA">Resina</option>
+          <option value="CARILLA">Carilla</option>
+          <option value="ENDODONCIA">Endodoncia</option>
+          <option value="IMPLANTE">Implante</option>
+          <option value="CORONA">Corona</option>
+          <option value="AUSENTE">Ausente</option>
         </select>
       </div>
-      <button type="submit" class="boton boton-primario" style="width: 100%;">Guardar Hallazgo</button>
+      <div class="campo-formulario"><label for="odo-nota">Nota clínica</label><input id="odo-nota"></div>
+      <button type="submit" class="boton boton-primario boton-ancho">Guardar hallazgo</button>
     </form>
+  </dialog>
+
+  <dialog id="modal-confirmar" class="modal-clinico" aria-labelledby="titulo-modal-confirmar">
+    <div class="modal-cabecera">
+      <h2 id="titulo-modal-confirmar">Confirmar</h2>
+      <button type="button" class="boton boton-secundario boton-sm" data-cerrar-modal="modal-confirmar">Cerrar</button>
+    </div>
+    <p id="mensaje-modal-confirmar" style="color: var(--color-texto-secundario);"></p>
+    <div class="modal-acciones-pie">
+      <button type="button" class="boton boton-secundario" data-cerrar-modal="modal-confirmar">Cancelar</button>
+      <button id="btn-confirmar-accion" type="button" class="boton boton-peligro">Confirmar</button>
+    </div>
+  </dialog>
+
+  <dialog id="drawer-paciente" class="modal-clinico modal-drawer" aria-labelledby="titulo-drawer-paciente">
+    <div class="modal-cabecera">
+      <h2 id="titulo-drawer-paciente">Expediente clínico</h2>
+      <button type="button" class="boton boton-secundario boton-sm" data-cerrar-modal="drawer-paciente">Cerrar</button>
+    </div>
+    <div id="drawer-paciente-contenido"></div>
+  </dialog>
+
+  <dialog id="modal-comandos" class="modal-clinico modal-comandos" aria-label="Búsqueda rápida">
+    <div class="comandos-entrada-wrap">
+      <i data-lucide="search" class="icono-lucide" aria-hidden="true"></i>
+      <input id="input-comandos" type="search" autocomplete="off" placeholder="Ir a módulo o buscar paciente…">
+      <button type="button" class="boton boton-fantasma boton-sm" data-cerrar-modal="modal-comandos">Esc</button>
+    </div>
+    <div id="lista-comandos" class="comandos-lista" role="listbox"></div>
+    <div class="comandos-pie">
+      <span><span class="tecla-kbd">↑</span> <span class="tecla-kbd">↓</span> · <span class="tecla-kbd">Enter</span></span>
+      <span><span class="tecla-kbd">Esc</span></span>
+    </div>
+  </dialog>
+
+  <dialog id="modal-vista-correo" class="modal-clinico" aria-labelledby="titulo-vista-correo">
+    <div class="modal-cabecera">
+      <h2 id="titulo-vista-correo">Registro de correo</h2>
+      <button type="button" class="boton boton-secundario boton-sm" data-cerrar-modal="modal-vista-correo">Cerrar</button>
+    </div>
+    <div id="contenido-vista-correo"></div>
   </dialog>
 
   <script type="module" src="/ts/aplicacion.ts"></script>

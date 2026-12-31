@@ -1,92 +1,128 @@
-/* Propiedades CSS Houdini (@property) para animaciones de indicadores y paneles */
+/* Propiedades CSS Houdini (@property) para anillos de progreso y transiciones */
 @property --progreso-anillo {
   syntax: "<percentage>";
   inherits: false;
   initial-value: 0%;
 }
 
-@property --angulo-borde {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
-@property --angulo-boton {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 135deg;
-}
-
-/* Consultorio de Odontologia - Paleta Clinica Mate y Dos Tipografias Exclusivas */
+/* Consultorio de Odontología (Medellín) — Teoría del Color Clínica de Salud
+   60% Blanco Clínico Puro / 30% Azul Marino Oxford y Pizarra / 10% Cerúleo y Agua Glaciar */
 :root {
-  --fuente-titulos: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --fuente-texto: "Source Sans 3", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
 
-  --color-fondo-primario: #f3f4f2;
+  /* Emparejamiento tipográfico: Serif seria con trazo artístico + Sans clínica de alta legibilidad */
+  --fuente-editorial: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --fuente-ui: "Inter", system-ui, -apple-system, sans-serif;
+  --fuente-titulos: var(--fuente-editorial);
+  --fuente-texto: var(--fuente-ui);
+  --fuente-mono: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Superficies luminosas de salud (60%) */
+  --color-fondo-primario: #f7fafc;
   --color-fondo-secundario: #ffffff;
-  --color-fondo-banda: #e9eeeb;
-  --color-fondo-institucional: #1f2d33;
-  --color-texto-institucional: #eef2f1;
-  --color-texto-institucional-suave: #b8c4c8;
+  --color-fondo-banda: #eef4f8;
+  --color-fondo-sutil: #e6eff5;
   --color-fondo-solido: #ffffff;
-  --color-fondo-acento: #e2ebe7;
+  --color-fondo-acento: #e2f0f4;
+  --color-fondo-institucional: #0f2740;
+  --color-texto-institucional: #f4f8fb;
+  --color-texto-institucional-suave: #b8cde0;
 
-  --color-texto-primario: #1b262c;
-  --color-texto-secundario: #526066;
-  --color-borde: #d8e0dc;
+  /* Tintas y reglas médicas (30%) */
+  --color-texto-primario: #0f2740;
+  --color-texto-secundario: #425b73;
+  --color-texto-terciario: #5e7790;
+  --color-borde: #d8e3ec;
+  --color-borde-fuerte: #b8cad9;
 
-  --vidrio-fondo: rgba(255, 255, 255, 0.84);
-  --vidrio-borde: rgba(216, 224, 220, 0.9);
-  --vidrio-desenfoque: blur(18px) saturate(125%);
+  /* Marca serena de salud: Azul Marino Médico + Agua Glaciar (10%) */
+  --color-marca-primario: #164e73;
+  --color-marca-primario-hover: #0f3b58;
+  --color-marca-brillo: #1d648f;
+  --color-marca-secundario: #2a7886;
+  --color-acento-calido: #2a7886;
+  --color-oro-precision: #2a7886;
+  --color-menta-suave: rgba(22, 78, 115, 0.08);
+  --color-azul-suave: rgba(42, 120, 134, 0.1);
 
-  --color-marca-primario: #2f5d50;
-  --color-marca-primario-hover: #244a40;
-  --color-marca-secundario: #3e5c76;
-  --color-marca-profundo: #1b262c;
-  --color-oro-precision: #9c7a4c;
-  --color-menta-suave: rgba(47, 93, 80, 0.1);
+  /* Estados clínicos equilibrados */
+  --color-estado-exito: #1c6e55;
+  --color-estado-exito-bg: rgba(28, 110, 85, 0.1);
+  --color-estado-alerta: #9c621b;
+  --color-estado-alerta-bg: rgba(156, 98, 27, 0.11);
+  --color-estado-peligro: #a8323c;
+  --color-estado-peligro-bg: rgba(168, 50, 60, 0.1);
+  --color-estado-info: #1d648f;
+  --color-estado-info-bg: rgba(29, 100, 143, 0.1);
 
-  --color-estado-exito: #2e6f5e;
-  --color-estado-alerta: #9c7435;
-  --color-estado-peligro: #9e4747;
+  /* Tintas médicas de odontograma (ficha clínica FDI) */
+  --odo-caries: #c23b45;
+  --odo-resina: #25689e;
+  --odo-carilla: #5c63a2;
+  --odo-endodoncia: #c47a2b;
+  --odo-implante: #1f7a73;
+  --odo-corona: #6f7c8c;
+  --odo-ausente: #7e8d9c;
+  --odo-sano: #ffffff;
+  --odo-trazo: #8ca0b5;
 
-  --sombra-suave: 0 4px 18px rgba(27, 38, 44, 0.05);
-  --sombra-elevada: 0 14px 36px rgba(27, 38, 44, 0.1);
-  --radio-tarjeta: 16px;
-  --radio-boton: 10px;
-  --transicion-base: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  /* Elevación limpia y radios arquitectónicos */
+  --sombra-xs: 0 1px 2px rgba(15, 39, 64, 0.05);
+  --sombra-suave: 0 8px 24px rgba(15, 39, 64, 0.07);
+  --sombra-elevada: 0 20px 44px rgba(15, 39, 64, 0.16);
+  --radio-sm: 4px;
+  --radio-boton: 4px;
+  --radio-tarjeta: 6px;
+  --radio-lg: 8px;
+  --radio-pill: 999px;
+  --anillo-foco: 0 0 0 2px #f7fafc, 0 0 0 4px #1d648f;
+  --transicion-rapida: 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  --transicion-base: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Modo Oscuro Mate de Alto Confort Visual */
+/* Modo Oscuro — Azul Noche Clínico descansado (cero café/carbón, cero neón) */
 [data-tema="oscuro"] {
-  --color-fondo-primario: #111618;
-  --color-fondo-secundario: #192023;
-  --color-fondo-banda: #151c1f;
-  --color-fondo-institucional: #151c1f;
-  --color-texto-institucional: #e6ebea;
-  --color-texto-institucional-suave: #9ba8ad;
-  --color-fondo-solido: #192023;
-  --color-fondo-acento: #1f2e2a;
+  color-scheme: dark;
 
-  --color-texto-primario: #e6ebea;
-  --color-texto-secundario: #9ba8ad;
-  --color-borde: #2b363b;
+  --color-fondo-primario: #0b1622;
+  --color-fondo-secundario: #112030;
+  --color-fondo-banda: #0e1b29;
+  --color-fondo-sutil: #172a3e;
+  --color-fondo-solido: #132334;
+  --color-fondo-acento: #163042;
+  --color-fondo-institucional: #08111b;
+  --color-texto-institucional: #f0f5fa;
+  --color-texto-institucional-suave: #a6bdd3;
 
-  --vidrio-fondo: rgba(26, 33, 36, 0.86);
-  --vidrio-borde: rgba(255, 255, 255, 0.09);
-  --vidrio-desenfoque: blur(20px) saturate(120%);
+  --color-texto-primario: #f0f5fa;
+  --color-texto-secundario: #a3bacf;
+  --color-texto-terciario: #7a95ae;
+  --color-borde: #20364d;
+  --color-borde-fuerte: #2f4b68;
 
-  --color-marca-primario: #5c9484;
-  --color-marca-primario-hover: #4d8072;
-  --color-marca-secundario: #6d8da8;
-  --color-marca-profundo: #0e1315;
-  --color-oro-precision: #bfa074;
-  --color-menta-suave: rgba(92, 148, 132, 0.16);
+  --color-marca-primario: #1f648e;
+  --color-marca-primario-hover: #2878a8;
+  --color-marca-brillo: #76b8de;
+  --color-marca-secundario: #6ebac0;
+  --color-acento-calido: #6ebac0;
+  --color-oro-precision: #6ebac0;
+  --color-menta-suave: rgba(118, 184, 222, 0.13);
+  --color-azul-suave: rgba(110, 186, 192, 0.14);
 
-  --color-estado-exito: #63a693;
-  --color-estado-alerta: #cba463;
-  --color-estado-peligro: #c97373;
+  --color-estado-exito: #6cc2a4;
+  --color-estado-exito-bg: rgba(108, 194, 164, 0.14);
+  --color-estado-alerta: #dfb06c;
+  --color-estado-alerta-bg: rgba(223, 176, 108, 0.14);
+  --color-estado-peligro: #e07d85;
+  --color-estado-peligro-bg: rgba(224, 125, 133, 0.15);
+  --color-estado-info: #76b8de;
+  --color-estado-info-bg: rgba(118, 184, 222, 0.14);
 
-  --sombra-suave: 0 6px 22px rgba(0, 0, 0, 0.34);
-  --sombra-elevada: 0 18px 44px rgba(0, 0, 0, 0.52);
+  --odo-sano: #182b3e;
+  --odo-trazo: #4d6b87;
+
+  --sombra-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --sombra-suave: 0 8px 24px rgba(0, 0, 0, 0.38);
+  --sombra-elevada: 0 22px 48px rgba(0, 0, 0, 0.62);
+  --anillo-foco: 0 0 0 2px #0b1622, 0 0 0 4px #76b8de;
 }

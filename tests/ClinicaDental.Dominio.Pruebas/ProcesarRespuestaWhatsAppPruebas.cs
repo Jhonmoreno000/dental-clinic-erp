@@ -100,6 +100,14 @@ public sealed class ProcesarRespuestaWhatsAppPruebas
             => Task.FromResult<IReadOnlyList<Cita>>([cita]);
         public Task<bool> ExisteTraslapeAsync(Guid o, Guid op, DateTimeOffset i, DateTimeOffset f, CancellationToken ct = default)
             => Task.FromResult(false);
+        public Task<bool> ExisteTraslapeExcluyendoAsync(Guid e, Guid o, Guid op, DateTimeOffset i, DateTimeOffset f, CancellationToken ct = default)
+            => Task.FromResult(false);
+        public Task<int> ContarActivasFuturasPorPacienteAsync(Guid pacienteId, DateTimeOffset ahora, CancellationToken ct = default)
+            => Task.FromResult(0);
+        public Task<int> ContarInasistenciasRecientesAsync(Guid pacienteId, DateTimeOffset desde, CancellationToken ct = default)
+            => Task.FromResult(0);
+        public Task<IReadOnlyList<Cita>> ListarSinConfirmarVencidasAsync(DateTimeOffset ahora, TimeSpan margenAntesCita, CancellationToken ct = default)
+            => Task.FromResult<IReadOnlyList<Cita>>([]);
         public Task AgregarAsync(Cita c, CancellationToken ct = default) => Task.CompletedTask;
     }
 

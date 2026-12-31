@@ -1,4 +1,5 @@
 using System.Text;
+using System.Threading.RateLimiting;
 using ClinicaDental.Api.Middleware;
 using ClinicaDental.Aplicacion.Agenda;
 using ClinicaDental.Aplicacion.Clinica;
@@ -7,10 +8,12 @@ using ClinicaDental.Aplicacion.Notificaciones;
 using ClinicaDental.Aplicacion.Pacientes;
 using ClinicaDental.Aplicacion.Puertos;
 using ClinicaDental.Aplicacion.Seguridad;
+using ClinicaDental.Dominio.Seguridad;
 using ClinicaDental.Infraestructura.Notificaciones;
 using ClinicaDental.Infraestructura.Persistencia;
 using ClinicaDental.Infraestructura.Seguridad;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 
@@ -39,8 +42,48 @@ builder.Services.AddScoped<IUnidadDeTrabajo>(sp => sp.GetRequiredService<Clinica
 builder.Services.Configure<OpcionesWhatsApp>(builder.Configuration.GetSection(OpcionesWhatsApp.Seccion));
 builder.Services.Configure<OpcionesCorreo>(builder.Configuration.GetSection(OpcionesCorreo.Seccion));
 builder.Services.Configure<OpcionesJwt>(builder.Configuration.GetSection(OpcionesJwt.Seccion));
+builder.Services.Configure<OpcionesVerificacionHumana>(builder.Configuration.GetSection(OpcionesVerificacionHumana.Seccion));
+
+builder.Services.AddRateLimiter(opts =>
+{
+    opts.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    opts.OnRejected = async (ctx, ct) =>
+    {
+        ctx.HttpContext.Response.ContentType = "application/json";
+        await ctx.HttpContext.Response.WriteAsync(
+            "{\"codigo\":\"RATE_LIMIT\",\"mensaje\":\"Demasiadas solicitudes en poco tiempo. Espera un minuto e intenta nuevamente.\"}",
+            ct);
+    };
+    opts.AddPolicy("anti-bot-publico", httpContext =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            partitionKey: httpContext.Connection.RemoteIpAddress?.ToString() ?? "desconocida",
+            factory: _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 10,
+                Window = TimeSpan.FromMinutes(1),
+                QueueLimit = 0,
+                AutoReplenishment = true
+            }));
+});
 
 var opcionesJwt = builder.Configuration.GetSection(OpcionesJwt.Seccion).Get<OpcionesJwt>() ?? new OpcionesJwt();
+if (!builder.Environment.IsDevelopment())
+{
+    if (string.IsNullOrWhiteSpace(opcionesJwt.ClaveSecreta)
+        || opcionesJwt.ClaveSecreta.Length < 32
+        || opcionesJwt.ClaveSecreta.Contains("CambiarEnProduccion", StringComparison.OrdinalIgnoreCase))
+    {
+        throw new InvalidOperationException(
+            "Jwt:ClaveSecreta debe configurarse mediante entorno con al menos 32 caracteres aleatorios en produccion.");
+    }
+
+    if (string.IsNullOrWhiteSpace(builder.Configuration["Seguridad:ClaveCifradoBase64"]))
+    {
+        throw new InvalidOperationException(
+            "Seguridad:ClaveCifradoBase64 (32 bytes en Base64) es obligatoria en produccion.");
+    }
+}
+
 var llaveJwt = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(opcionesJwt.ClaveSecreta));
 
 builder.Services
@@ -64,6 +107,7 @@ builder.Services.AddAuthorization();
 
 builder.Services.AddScoped<IRepositorioUsuarios, RepositorioUsuariosPg>();
 builder.Services.AddScoped<IRepositorioCodigosRecuperacion, RepositorioCodigosRecuperacionPg>();
+builder.Services.AddScoped<IRepositorioVerificacionesCita, RepositorioVerificacionesCitaPg>();
 builder.Services.AddScoped<IRepositorioOdontologos, RepositorioOdontologosPg>();
 builder.Services.AddScoped<IRepositorioCorreos, RepositorioCorreosPg>();
 builder.Services.AddScoped<IRepositorioPacientes, RepositorioPacientesPg>();
@@ -76,9 +120,10 @@ builder.Services.AddScoped<IRepositorioAlertas, RepositorioAlertasPg>();
 builder.Services.AddSingleton<IServicioCifrado, ServicioCifradoSha>();
 builder.Services.AddSingleton<IHashContrasena, HashContrasenaPbkdf2>();
 builder.Services.AddSingleton<IGeneradorTokenJwt, GeneradorTokenJwt>();
+builder.Services.AddHttpClient<IServicioVerificacionHumana, ServicioVerificacionHumanaHmac>();
 builder.Services.AddScoped<IServicioCorreoElectronico, ServicioCorreoSmtp>();
 builder.Services.AddHttpClient<IServicioWhatsApp, ServicioWhatsAppCloudApi>();
-builder.Services.AddScoped<IServicioAuditoria, ServicioAuditoriaLog>();
+builder.Services.AddScoped<IServicioAuditoria, ServicioAuditoriaPg>();
 
 builder.Services.AddScoped<RegistrarUsuarioManejador>();
 builder.Services.AddScoped<IniciarSesionManejador>();
@@ -86,6 +131,9 @@ builder.Services.AddScoped<SolicitarRecuperacionManejador>();
 builder.Services.AddScoped<RestablecerContrasenaManejador>();
 builder.Services.AddScoped<RegistrarPacienteManejador>();
 builder.Services.AddScoped<ProgramarCitaManejador>();
+builder.Services.AddScoped<SolicitarVerificacionCitaManejador>();
+builder.Services.AddScoped<ConfirmarYReservarCitaPacienteManejador>();
+builder.Services.AddScoped<LiberarCitasNoConfirmadasManejador>();
 builder.Services.AddScoped<FirmarEncuentroManejador>();
 builder.Services.AddScoped<RegistrarPagoManejador>();
 builder.Services.AddScoped<ProgramarRecordatoriosCitaManejador>();
@@ -96,6 +144,24 @@ builder.Services.AddHostedService<WorkerRecordatoriosWhatsApp>();
 
 var app = builder.Build();
 
+// Bootstrap opcional de administrador inicial via variables de entorno seguras.
+var adminCorreo = app.Configuration["Bootstrap:AdminCorreo"];
+var adminClave = app.Configuration["Bootstrap:AdminContrasena"];
+if (!string.IsNullOrWhiteSpace(adminCorreo) && !string.IsNullOrWhiteSpace(adminClave) && adminClave.Length >= 8)
+{
+    using var scope = app.Services.CreateScope();
+    var db = scope.ServiceProvider.GetRequiredService<ClinicaDbContext>();
+    var usuarios = scope.ServiceProvider.GetRequiredService<IRepositorioUsuarios>();
+    var hasher = scope.ServiceProvider.GetRequiredService<IHashContrasena>();
+    var correoNorm = adminCorreo.Trim().ToLowerInvariant();
+    if (!await usuarios.ExisteCorreoAsync(correoNorm))
+    {
+        var admin = Usuario.Crear(Guid.NewGuid(), correoNorm, "Administrador de Clínica", hasher.GenerarHash(adminClave));
+        await usuarios.AgregarAsync(admin, "ADMIN");
+        await db.SaveChangesAsync();
+    }
+}
+
 app.UseMiddleware<CabecerasSeguridadMiddleware>();
 app.UseMiddleware<ManejadorExcepcionesMiddleware>();
 
@@ -105,6 +171,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseCors("PortalClinico");
+app.UseRateLimiter();
 app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();

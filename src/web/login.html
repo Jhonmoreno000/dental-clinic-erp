@@ -3,95 +3,75 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Iniciar Sesion | Consultorio de Odontologia</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f5d50'/%3E%3Cpath d='M16 9v14M9 16h14' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f7fafc">
+  <title>Iniciar Sesión | Consultorio de Odontología — Medellín</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f2740'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23f7fafc' stroke-width='2.2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/estilos/estilos.css">
 </head>
 <body>
-  <header class="encabezado">
-    <nav class="barra-navegacion" aria-label="Navegacion de acceso">
+  <a href="#formulario-login" class="enlace-saltar">Ir al formulario de acceso</a>
+
+  <header class="encabezado encabezado-flush">
+    <nav class="barra-navegacion" aria-label="Navegación de acceso">
       <a href="index.html" class="marca-clinica">
-        <span class="marca-icono" aria-hidden="true"><i data-lucide="shield-plus"></i></span>
-        <span>Consultorio de Odontologia</span>
+        <span>Consultorio de Odontología</span>
+        <span class="marca-subtitulo">Medellín</span>
       </a>
       <div class="acciones-nav">
-        <button id="boton-tema" class="boton boton-secundario" type="button" aria-label="Alternar modo oscuro">
-          <i data-lucide="moon" class="icono-lucide"></i>
+        <button id="boton-tema" class="boton boton-secundario boton-sm" type="button" aria-label="Cambiar a modo oscuro" aria-pressed="false">
+          <i data-lucide="moon" class="icono-sm" aria-hidden="true"></i>
           <span class="texto-tema">Modo Oscuro</span>
         </button>
-        <a href="index.html" class="boton boton-secundario">
-          <i data-lucide="arrow-left" class="icono-lucide"></i>
-          <span>Inicio</span>
-        </a>
+        <a href="index.html" class="boton boton-fantasma boton-sm">Inicio</a>
       </div>
     </nav>
   </header>
 
   <main class="rejilla-login-dividida">
-    <section class="panel-visual-login" aria-label="Consultorio de Odontologia">
-      <img src="assets/imagenes/clinica-operatorio.jpg" alt="Sala clinica del Consultorio de Odontologia">
+    <section class="panel-visual-login" aria-label="Recepción del Consultorio de Odontología en Medellín">
+      <img src="assets/imagenes/acceso-recepcion-medellin.jpg" width="1152" height="864" alt="Recepción del Consultorio de Odontología en El Poblado, Medellín">
+      <div class="panel-visual-scrim" aria-hidden="true"></div>
       <div class="panel-visual-contenido">
-        <span class="etiqueta-clinica">Portal del Consultorio</span>
-        <h2 style="font-size: 1.85rem; line-height: 1.2; margin-bottom: 0.75rem;">
-          Gestion clinica ordenada para profesionales y pacientes
-        </h2>
-        <p style="font-size: 0.96rem; opacity: 0.92;">
-          Consulta la agenda diaria, el estado de tus citas confirmadas por WhatsApp, la evolucion dental y los comprobantes de pago en un solo espacio.
-        </p>
+        <span class="eyebrow-mono">Portal Clínico · Medellín</span>
+        <h2>Historia clínica, agenda y seguimiento en un mismo lugar.</h2>
+        <p>Acceso protegido por perfil profesional y de paciente, con custodia confidencial de la historia clínica y trazabilidad médica.</p>
       </div>
     </section>
 
     <section class="panel-formulario-login" aria-labelledby="titulo-login">
-      <div class="tarjeta-login revelar-scroll visible">
-        <span class="etiqueta-clinica">Acceso Seguro</span>
-        <h1 id="titulo-login" style="font-size: 1.6rem; margin-bottom: 0.35rem;">Iniciar sesion</h1>
-        <p style="color: var(--color-texto-secundario); font-size: 0.94rem; margin-bottom: 1.45rem;">
-          Ingresa tus credenciales para acceder al panel del consultorio.
+      <div class="tarjeta-login">
+        <span class="eyebrow-mono">Portal Clínico</span>
+        <h1 id="titulo-login">Iniciar sesión</h1>
+        <p style="color: var(--color-texto-secundario); font-size: 0.92rem; margin-bottom: 1.5rem;">
+          Ingresa tus credenciales registradas para acceder al sistema.
         </p>
 
         <form id="formulario-login">
           <div class="campo-formulario">
-            <label for="correo" class="etiqueta-con-icono">
-              <i data-lucide="mail" class="icono-lucide"></i>
-              <span>Correo electronico</span>
-            </label>
-            <input id="correo" name="correo" type="email" required placeholder="nombre@correo.com" autocomplete="username">
+            <label for="correo">Correo electrónico</label>
+            <input id="correo" name="correo" type="email" required spellcheck="false" autocomplete="username" placeholder="nombre@correo.com…">
           </div>
+
           <div class="campo-formulario">
-            <label for="contrasena" class="etiqueta-con-icono">
-              <i data-lucide="lock" class="icono-lucide"></i>
-              <span>Contrasena</span>
-            </label>
-            <input id="contrasena" name="contrasena" type="password" required placeholder="Escribe tu contrasena" autocomplete="current-password">
+            <label for="contrasena">Contraseña</label>
+            <div class="campo-clave-wrap">
+              <input id="contrasena" name="contrasena" type="password" required autocomplete="current-password" placeholder="Tu contraseña…">
+              <button type="button" class="boton-ver-clave" data-toggle-clave="contrasena" aria-label="Mostrar contraseña" aria-pressed="false">
+                <i data-lucide="eye" class="icono-lucide" aria-hidden="true"></i>
+              </button>
+            </div>
           </div>
-          <div class="campo-formulario">
-            <label for="rol" class="etiqueta-con-icono">
-              <i data-lucide="user-check" class="icono-lucide"></i>
-              <span>Tipo de usuario</span>
-            </label>
-            <select id="rol" name="rol">
-              <option value="Odontologo">Odontologo / Especialista</option>
-              <option value="Recepcion">Recepcion y Agenda</option>
-              <option value="Auxiliar">Auxiliar de Odontologia</option>
-              <option value="Administracion">Administracion y Finanzas</option>
-              <option value="Paciente">Paciente</option>
-            </select>
+
+          <div style="display: flex; justify-content: flex-end; margin-bottom: 1.15rem;">
+            <a href="recuperar.html" class="enlace-legal" style="font-size: 0.85rem;">¿Olvidaste tu contraseña?</a>
           </div>
-          <div style="display: flex; justify-content: flex-end; margin-bottom: 1rem;">
-            <a href="recuperar.html" class="enlace-legal etiqueta-con-icono" style="font-size: 0.88rem;">
-              <i data-lucide="key-round" class="icono-lucide"></i>
-              <span>¿Olvidaste tu contrasena?</span>
-            </a>
-          </div>
-          <button type="submit" class="boton boton-primario" style="width: 100%;">
-            <i data-lucide="log-in" class="icono-lucide"></i>
-            <span>Ingresar al Consultorio</span>
-          </button>
+
+          <button type="submit" class="boton boton-primario boton-ancho">Ingresar al sistema</button>
         </form>
 
-        <p id="mensaje-login" role="status" style="margin-top: 1rem; font-size: 0.9rem; color: var(--color-marca-primario);"></p>
-        <p style="margin-top: 1.2rem; text-align: center; font-size: 0.92rem; color: var(--color-texto-secundario);">
-          ¿Aun no tienes cuenta? <a href="registro.html" class="enlace-legal">Crear cuenta</a>
+        <p id="mensaje-login" class="mensaje-estado" role="status" aria-live="polite"></p>
+        <p style="margin-top: 1.2rem; text-align: center; font-size: 0.9rem; color: var(--color-texto-secundario);">
+          ¿Eres paciente nuevo? <a href="registro.html" class="enlace-legal">Crear cuenta</a>
         </p>
       </div>
     </section>

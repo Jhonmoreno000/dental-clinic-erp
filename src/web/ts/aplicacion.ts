@@ -222,15 +222,21 @@ function inicializarRegistro(): void {
   const btnRefrescar = document.getElementById("btn-refrescar-desafio-reg");
   let desafioActual: DesafioHumanoApi | null = null;
 
-  const cargarDesafio = async (): Promise<void> => {
+  const cargarDesafio = async (reintento = false): Promise<void> => {
     if (preguntaEl) preguntaEl.textContent = "Cargando…";
+    if (btnRefrescar) btnRefrescar.textContent = "Cambiar pregunta";
     if (respuestaInput) respuestaInput.value = "";
     try {
       desafioActual = await obtenerDesafioHumanoApi("registro");
       if (preguntaEl) preguntaEl.textContent = desafioActual.pregunta;
     } catch {
+      if (!reintento) {
+        window.setTimeout(() => { void cargarDesafio(true); }, 1200);
+        return;
+      }
       desafioActual = null;
-      if (preguntaEl) preguntaEl.textContent = "Sin conexión";
+      if (preguntaEl) preguntaEl.textContent = "API clínica detenida (puerto 5094)";
+      if (btnRefrescar) btnRefrescar.textContent = "Reintentar";
     }
   };
 

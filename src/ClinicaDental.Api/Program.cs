@@ -23,7 +23,7 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 var origenesPermitidos = builder.Configuration.GetSection("Cors:Origenes").Get<string[]>()
-    ?? ["http://127.0.0.1:4173", "http://localhost:4173", "http://localhost:5173"];
+    ?? ["http://127.0.0.1:4173", "http://localhost:4173", "http://localhost:5173", "http://127.0.0.1:5173"];
 
 builder.Services.AddCors(opts =>
 {
@@ -172,7 +172,10 @@ if (app.Environment.IsDevelopment())
 
 app.UseCors("PortalClinico");
 app.UseRateLimiter();
-app.UseHttpsRedirection();
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();

@@ -26,8 +26,10 @@ public sealed class ManejadorExcepcionesMiddleware
             var estado = ex.Codigo switch
             {
                 "CREDENCIALES_INVALIDAS" => HttpStatusCode.Unauthorized,
-                "CUENTA_BLOQUEADA" => HttpStatusCode.TooManyRequests,
-                "DOCUMENTO_DUPLICADO" or "CORREO_DUPLICADO" or "HORARIO_OCUPADO" => HttpStatusCode.Conflict,
+                "ACCESO_DENEGADO" or "BLOQUEADO_POR_INASISTENCIAS" => HttpStatusCode.Forbidden,
+                "CUENTA_BLOQUEADA" or "COOLDOWN_OTP" or "OTP_BLOQUEADO" => HttpStatusCode.TooManyRequests,
+                "DOCUMENTO_DUPLICADO" or "CORREO_DUPLICADO" or "HORARIO_OCUPADO" or "LIMITE_CITAS_ACTIVAS" => HttpStatusCode.Conflict,
+                "BOT_DETECTADO" or "ENVIO_AUTOMATIZADO" or "DESAFIO_INVALIDO" or "DESAFIO_EXPIRADO" or "OTP_INVALIDO" or "COMPROMISO_REQUERIDO" => HttpStatusCode.BadRequest,
                 "ENCUENTRO_NO_ENCONTRADO" or "FACTURA_NO_ENCONTRADA" or "CITA_NO_ENCONTRADA" => HttpStatusCode.NotFound,
                 _ => HttpStatusCode.UnprocessableEntity
             };

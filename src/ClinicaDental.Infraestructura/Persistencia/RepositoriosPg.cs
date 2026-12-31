@@ -2,6 +2,7 @@ using ClinicaDental.Aplicacion.Puertos;
 using ClinicaDental.Dominio.Agenda;
 using ClinicaDental.Dominio.Clinica;
 using ClinicaDental.Dominio.Facturacion;
+using ClinicaDental.Dominio.Seguridad;
 using Microsoft.EntityFrameworkCore;
 
 namespace ClinicaDental.Infraestructura.Persistencia;
@@ -51,8 +52,78 @@ public sealed class RepositorioCitasPg : IRepositorioCitas
                  && c.FechaFin > inicio,
             cancellationToken);
 
+    public Task<bool> ExisteTraslapeExcluyendoAsync(
+        Guid citaIdExcluir,
+        Guid odontologoId,
+        Guid operatorioId,
+        DateTimeOffset inicio,
+        DateTimeOffset fin,
+        CancellationToken cancellationToken = default)
+        => _db.Citas.AnyAsync(
+            c => c.Id != citaIdExcluir
+                 && c.Estado != EstadoCita.Cancelada
+                 && c.Estado != EstadoCita.Inasistencia
+                 && (c.OdontologoId == odontologoId || c.OperatorioId == operatorioId)
+                 && c.FechaInicio < fin
+                 && c.FechaFin > inicio,
+            cancellationToken);
+
+    public Task<int> ContarActivasFuturasPorPacienteAsync(
+        Guid pacienteId,
+        DateTimeOffset ahora,
+        CancellationToken cancellationToken = default)
+        => _db.Citas.CountAsync(
+            c => c.PacienteId == pacienteId
+                 && (c.Estado == EstadoCita.Programada || c.Estado == EstadoCita.Confirmada || c.Estado == EstadoCita.EnSala)
+                 && c.FechaFin > ahora,
+            cancellationToken);
+
+    public Task<int> ContarInasistenciasRecientesAsync(
+        Guid pacienteId,
+        DateTimeOffset desde,
+        CancellationToken cancellationToken = default)
+        => _db.Citas.CountAsync(
+            c => c.PacienteId == pacienteId
+                 && c.Estado == EstadoCita.Inasistencia
+                 && c.FechaInicio >= desde,
+            cancellationToken);
+
+    public async Task<IReadOnlyList<Cita>> ListarSinConfirmarVencidasAsync(
+        DateTimeOffset ahora,
+        TimeSpan margenAntesCita,
+        CancellationToken cancellationToken = default)
+    {
+        var limiteInicio = ahora.Add(margenAntesCita);
+        return await _db.Citas
+            .Where(c => c.Estado == EstadoCita.Programada
+                        && c.ConfirmarAntesDe != null
+                        && c.ConfirmarAntesDe <= ahora
+                        && c.FechaInicio <= limiteInicio
+                        && c.FechaInicio > ahora)
+            .ToListAsync(cancellationToken);
+    }
+
     public Task AgregarAsync(Cita cita, CancellationToken cancellationToken = default)
         => _db.Citas.AddAsync(cita, cancellationToken).AsTask();
+}
+
+public sealed class RepositorioVerificacionesCitaPg : IRepositorioVerificacionesCita
+{
+    private readonly ClinicaDbContext _db;
+
+    public RepositorioVerificacionesCitaPg(ClinicaDbContext db) => _db = db;
+
+    public Task<VerificacionCita?> ObtenerPorIdAsync(Guid id, CancellationToken cancellationToken = default)
+        => _db.VerificacionesCita.FirstOrDefaultAsync(v => v.Id == id, cancellationToken);
+
+    public Task<VerificacionCita?> ObtenerUltimaPorUsuarioAsync(Guid usuarioId, CancellationToken cancellationToken = default)
+        => _db.VerificacionesCita
+            .Where(v => v.UsuarioId == usuarioId)
+            .OrderByDescending(v => v.CreadoEn)
+            .FirstOrDefaultAsync(cancellationToken);
+
+    public Task AgregarAsync(VerificacionCita verificacion, CancellationToken cancellationToken = default)
+        => _db.VerificacionesCita.AddAsync(verificacion, cancellationToken).AsTask();
 }
 
 public sealed class RepositorioEncuentrosPg : IRepositorioEncuentros
